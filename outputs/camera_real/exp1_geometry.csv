@@ -1,0 +1,9 @@
+approach,geometry,contrast,M_avg_max,t_at_max
+fast 1.5s,centred,dark -0.27 (synthetic-like),0.008039607300320932,3.110784051378111
+fast 1.5s,centred,faint +0.05 (real-like),0.00101767346644001,3.110784051378111
+fast 1.5s,from below,dark -0.27 (synthetic-like),0.0004602158407137411,3.445276960128445
+fast 1.5s,from below,faint +0.05 (real-like),0.00023682018512114806,3.1442333422531443
+slow 5s,centred,dark -0.27 (synthetic-like),0.003220324837825526,5.6863794487556865
+slow 5s,centred,faint +0.05 (real-like),0.00037916400911783873,5.6863794487556865
+slow 5s,from below,dark -0.27 (synthetic-like),0.00028521911315996623,6.756756756756757
+slow 5s,from below,faint +0.05 (real-like),8.678081510354298e-05,5.753278030505753

@@ -1,0 +1,2 @@
+radial: B_med mean (hfov 67) 2.77e-03 | H at 61 deg: B/H = 3.23x | H at 67 deg: B/H = 3.18x | H at 67 deg: B/H = 2.69x | H at 75 deg: B/H = 2.02x | H at 83 deg: B/H = 1.98x
+radial+norm: B_med mean (hfov 67) 2.48e-03 | H at 61 deg: B/H = 3.20x | H at 67 deg: B/H = 3.25x | H at 67 deg: B/H = 2.62x | H at 75 deg: B/H = 1.84x | H at 83 deg: B/H = 1.59x

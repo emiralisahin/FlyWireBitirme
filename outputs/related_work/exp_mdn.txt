@@ -1,0 +1,74 @@
+W: (139255, 139255), nnz 3732460, weight range -2.63e+03..1.87e+03 (signed), integers: True
+MDN neurons: 4 (all in the descending-neuron set: True); sides {'right': 2, 'left': 2}
+
+Total input weight onto MDN: 2670 from 288 presynaptic neurons; from descending neurons: 949 (32 DNs)
+
+Top presynaptic cell types onto MDN (weight, n neurons, is DN):
+              w  n     dn
+type                     
+DNpe023     617  2   True
+LAL160      457  4  False
+AN_LAL_1    328  2  False
+LAL162      313  2  False
+PS183       256  2  False
+LAL181      254  2  False
+LAL144a     241  2  False
+LAL171      224  4  False
+AN_multi_63 221  2  False
+IB023       219  2  False
+DNpe022     214  2   True
+PLP012      173  2  False
+
+Direct weight onto MDN from the DN types asked about:
+  DNp01  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp02  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp04  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp11  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp03  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp05  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp06  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp07  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp09  neurons in W:  2 (DN set: 2) | weight onto MDN:      5.0
+  DNp10  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+  DNp12  neurons in W:  2 (DN set: 2) | weight onto MDN:      0.0
+
+All DN types with a direct synapse onto MDN (17 types):
+          w  n    dn
+type                
+DNpe023 617  2  True
+DNpe022 214  2  True
+DNge124 129  2  True
+MDN      57  4  True
+DNa03    49  2  True
+DNae005  31  2  True
+DNae007  21  2  True
+DNde003  15  2  True
+DNc02    12  2  True
+DNpe024   7  1  True
+DNp45     7  1  True
+DNge132   7  1  True
+DNge121   5  1  True
+DNp09     5  1  True
+DNg102  -15  3  True
+
+2-hop weight (DN -> X -> MDN), DN types asked about:
+  DNp01         0.0
+  DNp02      3163.0
+  DNp04       723.0
+  DNp11    -25431.0
+  DNp01 -> X -> MDN, top intermediates: none
+  DNp02 -> X -> MDN, top intermediates: DNge124(1755), DNge124(1408)
+  DNp04 -> X -> MDN, top intermediates: PVLP141(693), CB3114(30)
+  DNp11 -> X -> MDN, top intermediates: none
+
+Looming pathway (LC4 / LPLC2) -> MDN: total path weight over 1 / 2 / 3 hops (paths of that exact length):
+  LC4    (104 neurons):          0.0 /      62108.0 /    -11841770.0
+  LPLC2  (210 neurons):          0.0 /       6616.0 /      9266946.0
+  2-hop LC4/LPLC2 -> DN -> MDN, intermediate DN types: DNpe023(10253070), DNpe023(6706944), DNge124(6150365), DNge124(5126016), DNpe022(4168813), DNpe022(2607720)
+  strongest direct targets of LC4/LPLC2 among DNs (weight): DNp04(3599), DNp04(3310), DNp01(2361), DNp103(1967), DNp01(1896), DNp103(1774), DNp11(1157), DNp02(1118)
+
+2-hop LC4/LPLC2 -> X -> MDN, strongest intermediates X (type, is DN, path weight), per source:
+  LC4: net 62108; excitatory paths 62108, inhibitory paths 0; via DN intermediates: 0
+     top +: PVLP141(60633), PVLP137(959), CB3114(516)   | top -: 
+  LPLC2: net 6616; excitatory paths 6616, inhibitory paths 0; via DN intermediates: 0
+     top +: PVLP141(6273), PVLP137(343)   | top -: 

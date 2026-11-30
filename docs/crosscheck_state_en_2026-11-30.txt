@@ -1,0 +1,81 @@
+lines: Turkish 120, English 118 (limit 150)
+title: TR '# flysim: Final state as of 2026-11-30' | EN '# flysim: Final state as of 2026-11-30'
+sections: Turkish 10, English 10; numbering identical: True
+
+section titles (TR -> EN):
+   1. 1. Proje özeti (README ile aynı)  ->  1. Project overview (same as the README)
+   2. 2. Durum tablosu (README ile aynı)  ->  2. Status table (same as the README)
+   3. 3. Ne yapıldı (kronolojik, her deney bir satır)  ->  3. What was done (chronological, one line per experiment)
+   4. 4. Ne bulundu (anahtar sonuçlar)  ->  4. What was found (key results)
+   5. 5. Ne bırakıldı (nedenleriyle)  ->  5. What was dropped (with reasons)
+   6. 6. Dosyalar ve klasörler  ->  6. Files and folders
+   7. 7. Nasıl çalıştırılır  ->  7. How to run
+   8. 8. Bilinen sınırlamalar  ->  8. Known limitations
+   9. 9. Sıradaki adımlar  ->  9. Next steps
+  10. 10. Açık sorular  ->  10. Open questions
+
+bullets / numbered items / table rows per section (TR vs EN):
+   1: 0 vs 0 items, 0 vs 0 rows
+   2: 0 vs 0 items, 7 vs 7 rows
+   3: 17 vs 17 items, 0 vs 0 rows
+   4: 12 vs 12 items, 0 vs 0 rows
+   5: 9 vs 9 items, 0 vs 0 rows
+   6: 5 vs 5 items, 0 vs 0 rows
+   7: 7 vs 7 items, 0 vs 0 rows
+   8: 8 vs 8 items, 0 vs 0 rows
+   9: 4 vs 4 items, 0 vs 0 rows
+  10: 6 vs 6 items, 0 vs 0 rows
+
+numbers per section (multiset comparison, signs ignored):
+   1: 7 numbers in TR, 7 in EN; missing in EN: none; extra in EN: none
+   2: 13 numbers in TR, 13 in EN; missing in EN: none; extra in EN: none
+   3: 38 numbers in TR, 38 in EN; missing in EN: none; extra in EN: none
+   4: 82 numbers in TR, 82 in EN; missing in EN: none; extra in EN: none
+   5: 19 numbers in TR, 19 in EN; missing in EN: none; extra in EN: none
+   6: 3 numbers in TR, 3 in EN; missing in EN: none; extra in EN: none
+   7: 10 numbers in TR, 10 in EN; missing in EN: none; extra in EN: none
+   8: 22 numbers in TR, 22 in EN; missing in EN: none; extra in EN: none
+   9: 4 numbers in TR, 4 in EN; missing in EN: none; extra in EN: none
+  10: 5 numbers in TR, 5 in EN; missing in EN: none; extra in EN: none
+  whole file: TR 216, EN 216; missing in EN: none; extra in EN: none
+
+backticked paths/commands: TR 45, EN 46
+  in TR but not EN: ['--real <klasör> --hfov 60']
+  in EN but not TR: ['--real <folder> --hfov 60', 'PROJECT_STATE_tr.md']
+
+limitations (section 8) coverage in EN:
+  [ok] latency 217 ms vs 27 ms
+  [ok] thin real-world evidence (one phone, one session, 3 approaches, edge speed 1-5 deg/s, no moving light)
+  [ok] thresholds per camera/lighting/noise; FOV estimate 60/67/68.2
+  [ok] light detector unusable on real video / wall-gradient blocker / demo 2 turn 0
+  [ok] 1-D representation (12-24 of 72 columns)
+  [ok] LIF point-neuron (looming not computed, loom -> MDN silent)
+  [ok] collision test caveats (clean, one scenario, thorax centre, R side 4/5, -0.05, virtual disc)
+  [ok] real time (~64 ms, 12-18 fps)
+  items in TR section 8: 8, in EN: 8
+
+next steps / open questions / dropped counts (TR vs EN): 5: 9 vs 9, 9: 4 vs 4, 10: 6 vs 6
+
+terminology shared with the README (case-insensitive; count in EN / count in README):
+  pass-through             EN  2 | README  3
+  radial opponency         EN  3 | README  5
+  hybrid-B trigger         EN  3 | README  3
+  hybrid B                 EN  4 | README  9
+  wall-gradient blocker    EN  3 | README  0
+  cumulative channel       EN  4 | README  8
+  rate channel             EN  4 | README  7
+  unprotected expansion    EN  2 | README  1
+  legacy front-end         EN  3 | README 10
+  light detector           EN  4 | README  4
+  preliminary support      EN  3 | README  2
+  motion-inclusive         EN  1 | README  3
+  faint disc               EN  1 | README  1
+  black paper              EN  3 | README  1
+  elbow arc                EN  1 | README  0
+  summed path weight       EN  1 | README  2
+  not a synapse count      EN  1 | README  1
+  dendritic computation    EN  1 | README  2
+  chapter closed           EN  1 | README  1
+
+Turkish residue check in the English file:
+  Turkish letters: 0; Turkish words: none

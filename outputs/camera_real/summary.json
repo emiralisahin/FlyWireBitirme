@@ -1,0 +1,198 @@
+{
+ "hfov_deg": 60.0,
+ "timing": {
+  "A": {
+   "fps": 30.04,
+   "nominal_fps": 30.04,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.28894806924243,
+   "capture": {
+    "frames": 242,
+    "fps": 30.04,
+    "median_dt_ms": 31.9,
+    "worst_gap_ms": 88.3,
+    "dropped": 54,
+    "size": [
+     480,
+     640
+    ]
+   }
+  },
+  "B_fast": {
+   "fps": 29.902,
+   "nominal_fps": 29.902,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.442579091700786,
+   "capture": {
+    "frames": 182,
+    "fps": 29.9,
+    "median_dt_ms": 9.3,
+    "worst_gap_ms": 90.4,
+    "dropped": 474,
+    "size": [
+     480,
+     640
+    ]
+   }
+  },
+  "B_med": {
+   "fps": 30.0,
+   "nominal_fps": 30.0,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.3333333333341,
+   "capture": {
+    "frames": 241,
+    "fps": 30.0,
+    "median_dt_ms": 9.4,
+    "worst_gap_ms": 89.7,
+    "dropped": 618,
+    "size": [
+     480,
+     640
+    ]
+   }
+  },
+  "B_slow": {
+   "fps": 29.98,
+   "nominal_fps": 29.98,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.35557038025527,
+   "capture": {
+    "frames": 301,
+    "fps": 29.98,
+    "median_dt_ms": 9.4,
+    "worst_gap_ms": 90.2,
+    "dropped": 765,
+    "size": [
+     480,
+     640
+    ]
+   }
+  },
+  "C": {
+   "fps": 29.896,
+   "nominal_fps": 29.896,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.449290875033455,
+   "capture": {
+    "frames": 240,
+    "fps": 29.9,
+    "median_dt_ms": 9.4,
+    "worst_gap_ms": 91.1,
+    "dropped": 619,
+    "size": [
+     480,
+     640
+    ]
+   }
+  },
+  "H": {
+   "fps": 30.01,
+   "nominal_fps": 30.01,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.322225924695914,
+   "capture": {
+    "frames": 751,
+    "fps": 30.01,
+    "median_dt_ms": 9.5,
+    "worst_gap_ms": 93.2,
+    "dropped": 1892,
+    "size": [
+     480,
+     640
+    ]
+   }
+  },
+  "M": {
+   "fps": 30.023000000000003,
+   "nominal_fps": 30.023,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.307797355366375,
+   "capture": {
+    "frames": 753,
+    "fps": 30.02,
+    "median_dt_ms": 32.1,
+    "worst_gap_ms": 80.5,
+    "dropped": 157,
+    "size": [
+     480,
+     640
+    ]
+   }
+  }
+ },
+ "thresholds": {
+  "plain": {
+   "M_max": 0.015967688883753803,
+   "M_p95": 0.009052027861332487,
+   "C+H_max": 0.005155086580402405
+  },
+  "satmask": {
+   "M_max": 0.02405215665455895,
+   "M_p95": 0.009386220025349425,
+   "C+H_max": 0.005155086580402405
+  }
+ },
+ "A": {
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "max_M_avg": 0.007200638937020373,
+  "theta": 0.015967688883753803,
+  "ms_per_frame_mean": 23.216061977176995,
+  "ms_per_frame_worst": 137.63389992527664,
+  "effective_fps": 43.07362725784716,
+  "frame_budget_ms": 33.288948069241016,
+  "turn_sign_matches_light_frac": 0.7846153846153846
+ },
+ "B_fast": {
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "max_M_avg": 0.0023265625539913852,
+  "theta": 0.015967688883753803,
+  "ms_per_frame_mean": 22.78769065774363,
+  "ms_per_frame_worst": 70.48210012726486,
+  "effective_fps": 43.883341011573,
+  "frame_budget_ms": 33.44257909169955,
+  "turn_sign_matches_light_frac": 0.8095238095238095
+ },
+ "B_med": {
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "max_M_avg": 0.0013304944545597696,
+  "theta": 0.015967688883753803,
+  "ms_per_frame_mean": 12.604928626659563,
+  "ms_per_frame_worst": 79.61640018038452,
+  "effective_fps": 79.33404699214155,
+  "frame_budget_ms": 33.333333333333336,
+  "turn_sign_matches_light_frac": 0.7252747252747253
+ },
+ "B_slow": {
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "max_M_avg": 0.001949884428207572,
+  "theta": 0.015967688883753803,
+  "ms_per_frame_mean": 19.960544181158426,
+  "ms_per_frame_worst": 78.91969988122582,
+  "effective_fps": 50.09883452696349,
+  "frame_budget_ms": 33.3555703802535,
+  "turn_sign_matches_light_frac": 0.8697478991596639
+ },
+ "C": {
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "max_M_avg": 6.705764806987742e-05,
+  "theta": 0.015967688883753803,
+  "ms_per_frame_mean": 23.172383750594843,
+  "ms_per_frame_worst": 86.11210016533732,
+  "effective_fps": 43.154817854003895,
+  "frame_budget_ms": 33.44929087503345,
+  "turn_sign_matches_light_frac": 0.985781990521327
+ }
+}

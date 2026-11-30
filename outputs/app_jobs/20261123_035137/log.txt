@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\emira\Desktop\bitirme\flysim\job.py", line 54, in <module>
+    main(Path(sys.argv[1]))
+  File "C:\Users\emira\Desktop\bitirme\flysim\job.py", line 41, in main
+    r = run("vision", cfg, record=bool(job["record"]), verbose=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\flysim\sim.py", line 96, in run
+    world.step(steer.left_amp, steer.right_amp)
+  File "C:\Users\emira\Desktop\bitirme\flysim\world.py", line 101, in step
+    self.controller.step(np.array([[left_amp], [right_amp]]))
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\examples\locomotion\turning_controller.py", line 455, in step
+    obs, reward, terminated, truncated, info = super().step(action)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\simulation.py", line 451, in step
+    obs, reward, terminated, truncated, info = super().step({key: action})
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\simulation.py", line 224, in step
+    obs_, reward_, terminated_, truncated_, info_ = fly.post_step(self)
+                                                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\fly.py", line 1378, in post_step
+    obs = self.get_observation(sim)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\fly.py", line 1155, in get_observation
+    ).sensordata
+      ^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\dm_control\mjcf\physics.py", line 320, in __getattr__
+    out._synchronize_from_backing_array()  # pylint: disable=protected-access
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\dm_control\mjcf\physics.py", line 191, in _synchronize_from_backing_array
+    self._physics.forward()
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\dm_control\mjcf\physics.py", line 512, in forward
+    super().forward()
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\dm_control\mujoco\engine.py", line 321, in forward
+    mujoco.mj_forward(self.model.ptr, self.data.ptr)
+KeyboardInterrupt
+  [vision] bearing table: 53 points, left eye sees -15..141 deg, monotonic=False
+  [vision] distance table: d=1.0..12, area at 0deg: 57505 -> 609

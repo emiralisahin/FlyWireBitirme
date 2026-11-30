@@ -1,0 +1,178 @@
+PASS README.md: all 73 referenced files/dirs exist
+PASS PROJECT_STATE.md: all 24 referenced files/dirs exist
+PASS README_DEMO.md: all 4 referenced files/dirs exist
+PASS collision: control 9/10
+PASS collision: freeze 0/10
+PASS collision: rate 0/10
+PASS collision: cumulative 0/10
+PASS collision: hybrid_b 0/10
+PASS README: mean clearance control -0.43
+PASS clearance control equals -0.43
+PASS README: mean clearance freeze +1.52
+PASS clearance freeze equals +1.52
+PASS README: mean clearance rate +1.15
+PASS clearance rate equals +1.15
+PASS README: mean clearance cumulative +0.58
+PASS clearance cumulative equals +0.58
+PASS README: mean clearance hybrid_b +0.61
+PASS clearance hybrid_b equals +0.61
+PASS worst clearance control -0.91
+PASS worst clearance freeze +1.46
+PASS worst clearance rate +1.02
+PASS worst clearance cumulative +0.32
+PASS worst clearance hybrid_b +0.37
+PASS first freeze freeze ~27 ms
+PASS first freeze rate ~114 ms
+PASS first freeze cumulative ~221 ms
+PASS first freeze hybrid_b ~217 ms
+PASS frozen s freeze 0.64
+PASS frozen s rate 0.77
+PASS frozen s cumulative 0.98
+PASS frozen s hybrid_b 0.68
+PASS released at freeze 0.67
+PASS released at rate 0.89
+PASS released at hybrid_b 0.9
+PASS control L 5/5 and R 4/5 collisions
+PASS control R mean clearance -0.05
+PASS latency: 13x at 0.1 s, 2.7x at peak
+PASS latency: crossings 28/104/206
+PASS README: latency text 0.355 against 0.028
+PASS README: latency text 1.38 against 0.51
+PASS README: latency text 28 ms (legacy), 104 ms (rate) and 206 ms (cumulative)
+PASS README: latency text 13x the rate channel
+PASS README: latency text 2.7x
+PASS threshold rate 0.0280
+PASS threshold cumulative 0.0113
+PASS 1b legacy mean 1.66 min 0.82 max 2.53
+PASS 1b radial mean 4.88 min 2.95 max 7.91
+PASS translation falls 1.8-6.6x, median 2.9x
+PASS expansion 0.89-1.07x
+PASS static control 0.7-1.3e-4
+PASS README: 1b row 2.00 / 0.96 | 5.04 / 3.68
+PASS README: 1b row 1.83 / 0.91 | 4.88 / 4.18
+PASS README: 1b row 1.62 / 0.82 | 4.85 / 4.80
+PASS README: 1b row 2.20 / 1.55 | 6.83 / 2.95
+PASS README: 1b row 2.53 / 1.57 | 7.91 / 3.11
+PASS README: 1b row 2.45 / 1.46 | 7.26 / 3.07
+PASS 1b rows match the csv
+PASS phone ratio old 0.77x/0.57x
+PASS README: phone ratio 0.77x
+PASS phone ratio radial 3.18x/2.15x
+PASS README: phone ratio 3.18x
+PASS phone ratio radial+norm 3.25x/2.21x
+PASS README: phone ratio 3.25x
+PASS phone signal C radial 2.4e-4
+PASS README: phone signal 2.4e-4
+PASS phone signal H_clean_v2 radial 8.7e-4
+PASS README: phone signal 8.7e-4
+PASS phone signal H_clean_v2 old 4.2e-3
+PASS README: phone signal 4.2e-3
+PASS phone signal H_clean_v2 radial+norm 7.6e-4
+PASS README: phone signal 7.6e-4
+PASS phone signal C old 7.2e-4
+PASS README: phone signal 7.2e-4
+PASS combine phone 4.38x
+PASS README: combine phone 4.38x
+PASS combine phone 5.84x
+PASS README: combine phone 5.84x
+PASS combine phone 6.16x
+PASS README: combine phone 6.16x
+PASS combine webcam 4.55x
+PASS README: combine webcam 4.55x
+PASS combine webcam 3.86x
+PASS README: combine webcam 3.86x
+PASS combine webcam 4.88x
+PASS README: combine webcam 4.88x
+PASS combine webcam 4.45x
+PASS README: combine webcam 4.45x
+PASS worst take 3.12x
+PASS worst take 2.98x
+PASS median phone 3.61x, coherence 1.48x, all 0.99x
+PASS median webcam 2.72x
+PASS README: dropped-table 3.61x
+PASS README: dropped-table 1.48x
+PASS README: dropped-table 2.72x
+PASS README: dropped-table 0.99x
+PASS README: dropped-table 3.69x
+PASS README: dropped-table 0.63 against 0.67
+PASS coherence 0.5/0.6 gives 3.69x phone
+PASS coherence fraction 0.63 vs 0.67
+PASS hybrid B longest 2.0/0.4/2.0
+PASS hybrid B total 3.2/0.8/2.5
+PASS cumulative longest 3.8/1.0/3.8
+PASS cumulative total 4.5/2.4/3.8
+PASS rate longest 2.0/0.4/2.0 total 3.2/0.7/2.5
+PASS hybrid A longest 2.0/0.4/0.5 total 2.2/0.8/0.5
+PASS hybrid B unprotected <= 0.03 s
+PASS hybrid A B_med_3 unprotected 1.8 s
+PASS hybrid B delays 0.7/2.8/0.2
+PASS hybrid B B_med_2 first 4.8 vs rate 6.0
+PASS webcam longest rate 0.4/1.3/0.6, cum 2.1/2.0/1.2, hybrid B 0.4/1.2/0.6
+PASS hfov 65/70 radial 3.57/2.57, norm 3.27/2.89, worst radial@70 1.69
+PASS B_slow 65->70: +33% radial, +42% norm
+PASS fov bound 75/83: radial 2.02/1.98, norm 1.84/1.59
+PASS fov cross-check 68.2, 81 cm, 106 deg, 36.6%, 27.8%
+PASS floor floor 0.01 Bavg/H 2.51
+PASS floor floor 0.03 Bavg/H 2.47
+PASS floor floor 0.05 Bavg/H 2.31
+PASS floor floor 0.10 Bavg/H 2.62
+PASS floor plain radial Bavg/H 1.44
+PASS floor worst B/H 1.22/1.21/0.88/0.92
+PASS floor Bavg/A 19.1/18.8/17.6/19.9
+PASS floor A/C 27.9, plain 21.1
+PASS paper Bavg/H 0.87/1.44/2.47, Bavg/A 1.78/4.55/18.8
+PASS paper B norm gain x3.1/5.3/3.6, H x2.5
+PASS hand clips norm/plain B 0.76-0.84, H 1.19
+PASS saturation mask A 7.2e-3->1.59e-2, M 1.23e-2->1.85e-2, M_max theta 1.6e-2
+PASS webcam hand: A 7.2e-3->1.07e-3, lateral 4.0e-3->1.47e-3, approach 5.8e-4..7.6e-4
+PASS exp1 table values
+PASS flashlight approach 1.14e-2
+PASS synthetic: theta 9.54e-5, A 3 freezes/220 frames, B 2.68e-2, A 5.66e-4, 47x, phototaxis 0.62/81%
+PASS motion-inclusive 8.78e-4
+PASS adaptive: converges 8.33e-4, 2.94e-2 after B
+PASS phototaxis table: final distance
+PASS phototaxis table: steps
+PASS phototaxis table: bearing err
+PASS phototaxis table: dist err %
+PASS README: phototaxis row
+PASS README: phototaxis row
+PASS README: phototaxis row
+PASS README: phototaxis row
+PASS decoder gain 12/200: R2 0.84, sign 0.94
+PASS viz stats: 14.9x, 39%, 0.88, 94%
+PASS README: viz text 14.9x the threshold
+PASS README: viz text 39% of frames
+PASS README: viz text 0.88 with -sin(true bearing)
+PASS README: viz text 94% of frames
+PASS fps test: 64 ms, 12 fps
+PASS light gate: C 100%, H_clean_v2 96%, B_med_1 42%, B_med_2 100%, B_med_3 39%
+PASS light gate contrast 0.07-0.08
+PASS webcam H_clean: 129%, height 88..137
+PASS phone baseline: 14%, 1.13x, x RMS 0.10, r=-0.02, p50 4 / p95 10
+PASS MDN: DNpe023 617, DNpe022 214, DNge124 129, DNa03 49, MDN 57
+PASS MDN: 2-hop DNp02 3163, DNp04 723, DNp11 -25431
+PASS MDN: LC4 60633 / LPLC2 6273 via PVLP141
+PASS MDN why: 1.6%, 7447/183, -4777/105, 492 and 630, 101 of 314
+PASS MDN lif: PVLP141 605-985 Hz, MDN <= 38 Hz
+PASS MDN why: direct PVLP141 drive MDN 1-85 Hz at 510-1000 Hz
+PASS demo results: 03a +0.37/210 ms/0.71 s, 03c -0.93, 03b 0.67
+PASS demo 2: 2.0 s first freeze, 4 episodes 3.2 s; H, C none
+PASS README_DEMO: min clearance +0.37
+PASS README_DEMO 0.21 s (demo-3 text) vs 210 ms in demo_results
+PASS README_DEMO: 0.67 from
+PASS latency 217 ms present in README and STATE
+PASS README latency numbers only 217/27/190 (61 ms is the unrelated pass-through DNp01 delay)
+PASS 0/10 in README and STATE
+PASS 9/10 in README and STATE
+PASS STATE and README agree on 5.84x/3.18x/0.77x
+PASS STATE and README agree on clearance +0.61/+1.52 and 217/27
+PASS no 'validated' used for real-world results
+PASS README states phototaxis wall-gradient limitation
+PASS STATE states phototaxis wall-gradient limitation
+PASS README says '66.9k' as summed path weight (not synapses)
+PASS README flags dendritic computation as hypothesis
+PASS README: not evidence of biological absence
+PASS README: Fly Rig Anatomy caveat (hobbyist, AI-written, not peer reviewed)
+PASS README order of sections
+
+176 / 176 checks passed

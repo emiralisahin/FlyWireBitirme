@@ -1,0 +1,33 @@
+{
+ "threshold": 9.539718541051884e-05,
+ "A": {
+  "freezes": 3,
+  "first_freeze_s": 0.5333333333333333,
+  "frozen_frames": 220,
+  "max_M_avg": 0.0005657759678181534
+ },
+ "B": {
+  "freezes": 2,
+  "first_freeze_s": 1.2,
+  "frozen_frames": 57,
+  "max_M_avg": 0.02676575442534366
+ },
+ "C": {
+  "freezes": 0,
+  "first_freeze_s": null,
+  "frozen_frames": 0,
+  "max_M_avg": 6.070474430487467e-05
+ },
+ "Cgray": {
+  "freezes": 0,
+  "first_freeze_s": null,
+  "frozen_frames": 0,
+  "max_M_avg": 5.147030801102097e-06
+ },
+ "A_phototaxis": {
+  "corr_with_minus_sin_azimuth": 0.6216249220721026,
+  "sign_correct_frac": 0.8104575163398693,
+  "turn_at_start": -0.45144380778074267,
+  "turn_at_end": 0.5180982559919357
+ }
+}

@@ -1,0 +1,34 @@
+computed radial (baseline)
+computed + tau 120 ms
+computed + median
+computed + coherence 0.7
+computed median + coh + 120 ms
+
+=== TASK 3  variants of the radial front-end ===
+PHONE (C, H_clean_v2, B_med x3; hfov 67)   threshold = 1.3 x max(C, H_clean_v2)
+              variant        C        H   B_mean    B_std  B_over_H  worst_take_over_H  H_over_C takes_detected episodes_per_take first_freeze_delay_s  C_false_freezes
+    radial (baseline) 2.44e-04 8.73e-04 2.77e-03 7.85e-04      3.18               2.15      3.57            3/3         [7, 1, 5]      [0.8, 5.5, 0.3]                0
+         + tau 120 ms 1.66e-04 5.51e-04 2.41e-03 6.69e-04      4.38               2.98      3.31            3/3         [4, 2, 2]      [0.7, 3.9, 0.2]                0
+             + median 1.87e-03 8.07e-03 2.91e-02 8.17e-03      3.61               2.44      4.32            3/3         [6, 1, 5]      [0.8, 5.5, 0.2]                0
+      + coherence 0.7 1.06e-04 6.65e-04 9.81e-04 7.67e-04      1.48               0.36      6.26            2/3         [1, 0, 2]           [2.4, 2.0]                0
+median + coh + 120 ms 5.85e-04 4.38e-03 4.32e-03 2.64e-03      0.99               0.36      7.48            1/3         [0, 0, 2]                [0.3]                0
+
+WEBCAM (A, C, paper B_slow/B_med/B_fast; hfov 60)
+              variant        A        C  A_over_C   B_slow    B_med   B_fast  Bavg_over_A  Bmin_over_A
+    radial (baseline) 1.07e-03 5.09e-05     21.06 3.33e-03 7.39e-03 3.91e-03         4.55         3.11
+         + tau 120 ms 8.61e-04 2.76e-05     31.25 2.18e-03 5.16e-03 2.64e-03         3.86         2.53
+             + median 9.35e-03 2.29e-04     40.88 2.11e-02 3.56e-02 1.95e-02         2.72         2.09
+      + coherence 0.7 9.73e-04 4.95e-05     19.67 1.35e-03 8.32e-04 1.08e-03         1.12         0.86
+median + coh + 120 ms 5.69e-03 1.11e-04     51.42 1.02e-03 2.20e-03 5.10e-03         0.49         0.18
+
+=== TASK 2  LC4 / LPLC2 split (phone): rate channel = LC4-like, cum channel = LPLC2-like (leaky integral, tau 500 ms) ===
+[radial (baseline)]  B_med mean / H_clean_v2:  rate (LC4-like) 3.18x | cum (LPLC2-like) 5.84x | combined 0.2*size + 0.35*velocity (each normalised to its own threshold) 4.02x   | worst take: rate 2.15x, cum 3.12x, combined 2.44x
+[median + coh + 120 ms]  B_med mean / H_clean_v2:  rate (LC4-like) 0.99x | cum (LPLC2-like) 1.26x | combined 0.2*size + 0.35*velocity (each normalised to its own threshold) 1.06x   | worst take: rate 0.36x, cum 0.51x, combined 0.38x
+
+ORACLE channels from segmentation (paper angular width in deg = 'size', its growth rate / 2 = 'velocity' of one edge), phone clips:
+  C           size 27..27 deg, max edge velocity +0.5 deg/s, max |velocity| 0.5 deg/s
+  H_clean_v2  size 20..21 deg, max edge velocity +1.7 deg/s, max |velocity| 1.7 deg/s
+  B_med_1     size 25..49 deg, max edge velocity +4.3 deg/s, max |velocity| 4.3 deg/s
+  B_med_2     size 23..42 deg, max edge velocity +2.7 deg/s, max |velocity| 2.7 deg/s
+  B_med_3     size 22..48 deg, max edge velocity +5.3 deg/s, max |velocity| 5.3 deg/s
+  B_med mean / H_clean_v2: size 2.19x (not selective: it only says the approaching paper is bigger) | velocity 2.4x (H_clean_v2 velocity max 1.72 deg/s vs C 0.49)

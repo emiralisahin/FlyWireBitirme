@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Sanal ortamlar
+venv/
+venv_*/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# BÜYÜK VERİ DOSYALARI (repoya koyma!)
+data/banc/*.gz
+data/*.npz
+models/*.pkl
+models/*.pth
+
+# BÜYÜK ÇIKTI DOSYALARI (video, gif)
+outputs/**/*.mp4
+outputs/**/*.gif
+outputs/**/*.avi
+outputs/**/*.mov
+
+# Log ve geçici dosyalar
+*.log
+*.tmp
+*.pkl
+*.npz
+data/*.csv.gz

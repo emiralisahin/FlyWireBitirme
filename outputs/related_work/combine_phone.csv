@@ -1,0 +1,7 @@
+config,B_mean/H,worst_take,episodes_per_take,first_freeze_delay_s,false_freezes_on_baseline_clips
+4. baseline: rate + 50 ms,3.1757848952100596,2.146545547352295,"[7, 1, 5]","[np.float64(0.8), np.float64(5.5), np.float64(0.3)]",0
+2. rate + 120 ms,4.379048422324667,2.979959556031337,"[4, 2, 2]","[np.float64(0.7), np.float64(3.9), np.float64(0.2)]",0
+1a. cumulative (raw m) [120 ms irrelevant],5.841585437524815,3.116137324396541,"[2, 3, 1]","[np.float64(0.7), np.float64(2.8), np.float64(0.2)]",0
+1b. cumulative fed by the 120 ms average,6.16249343242034,3.013267432827129,"[2, 2, 1]","[np.float64(0.8), np.float64(2.8), np.float64(0.3)]",0
+"3. combined 0.2 size + 0.35 velocity, 120 ms",5.208426851699047,3.039585177551004,"[2, 2, 1]","[np.float64(0.7), np.float64(3.9), np.float64(0.2)]",0
+"3b. combined, 50 ms + raw-m cumulative",4.02232891119993,2.4433786516361553,"[3, 2, 3]","[np.float64(0.8), np.float64(4.0), np.float64(0.3)]",0

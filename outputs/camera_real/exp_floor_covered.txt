@@ -1,0 +1,4 @@
+take: first lens-covered frame (frame mean lum < 0.06) | per front-end: [max signal BEFORE covering / max signal WHILE covered / time of overall max]
+B_slow: covered from t=6.14s (58 frames) | plain: 3.3e-03/9.8e-04/t=4.84s | 0.01: 1.0e-02/5.6e-03/t=5.97s | 0.03: 1.0e-02/5.4e-03/t=4.94s | 0.05: 1.1e-02/3.1e-03/t=4.94s | 0.10: 1.3e-02/3.0e-03/t=4.94s
+B_med: covered from t=2.54s (52 frames) | plain: 7.4e-03/3.3e-03/t=2.18s | 0.01: 3.9e-02/1.5e-02/t=2.24s | 0.03: 3.9e-02/1.5e-02/t=2.24s | 0.05: 4.1e-02/7.3e-03/t=2.24s | 0.10: 4.7e-02/7.3e-03/t=2.24s
+B_fast: covered from t=2.16s (55 frames) | plain: 3.9e-03/1.8e-03/t=1.50s | 0.01: 1.5e-02/4.7e-03/t=1.86s | 0.03: 1.4e-02/4.5e-03/t=1.86s | 0.05: 7.5e-03/4.5e-03/t=1.50s | 0.10: 7.8e-03/4.4e-03/t=1.50s

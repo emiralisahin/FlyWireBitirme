@@ -1,0 +1,32 @@
+TABLE 1  signal max (hfov 67)
+                old   radial  radial+norm
+C          7.16e-04 2.44e-04     1.50e-04
+B_med_1    3.41e-03 3.12e-03     2.69e-03
+B_med_2    2.39e-03 1.87e-03     1.68e-03
+B_med_3    3.78e-03 3.32e-03     3.06e-03
+H_clean_v2 4.17e-03 8.73e-04     7.61e-04
+  H_clean_v2 / C (lateral motion over the static noise floor): old 5.8x, radial 3.6x, radial+norm 5.1x
+  B_med mean / C: old 4.5x, radial 11.3x, radial+norm 16.6x
+
+TABLE 2  B_med per take, mean +- std (n=3, ddof=1), ratio to H_clean_v2
+   frontend    take1    take2    take3     mean      std   cv  H_clean_v2  ratio_mean  ratio_t1  ratio_t2  ratio_t3  ratio_worst
+        old 3.41e-03 2.39e-03 3.78e-03 3.19e-03 7.19e-04 0.22    4.17e-03        0.77      0.82      0.57      0.91         0.57
+     radial 3.12e-03 1.87e-03 3.32e-03 2.77e-03 7.85e-04 0.28    8.73e-04        3.18      3.58      2.15      3.81         2.15
+radial+norm 2.69e-03 1.68e-03 3.06e-03 2.48e-03 7.12e-04 0.29    7.61e-04        3.25      3.54      2.21      4.01         2.21
+  FOV sensitivity (same FOV for all clips; from exp_batch1):
+   frontend  ratio@65  ratio@67  ratio@70  min_take_ratio@65  min_take_ratio@67  min_take_ratio@70
+        old      0.80      0.77      0.69               0.60               0.57               0.50
+     radial      3.57      3.18      2.57               2.62               2.15               1.69
+radial+norm      3.27      3.25      2.89               2.36               2.21               1.97
+
+TABLE 3  sanity (paper = pixels below half the wall luminance)
+  C           dark fraction 0.159-0.165 ((max-min)/mean 3%); paper height 81-83 px (1.02x); edge contact: none
+  B_med_1     dark fraction 0.145 -> 0.557 (max 0.570); paper height 78 -> 153 px (1.98x, expected: the paper approaches); approach starts at 1.3 s; edge contact: none
+  B_med_2     dark fraction 0.113 -> 0.408 (max 0.417); paper height 68 -> 131 px (1.91x, expected: the paper approaches); approach starts at 2.0 s; edge contact: none
+  B_med_3     dark fraction 0.108 -> 0.516 (max 0.527); paper height 67 -> 148 px (2.20x, expected: the paper approaches); approach starts at 1.2 s; edge contact: none
+  H_clean_v2  dark fraction 0.084-0.096 ((max-min)/mean 14%); paper height 60-68 px (1.13x); edge contact: none
+
+TABLE 4  freeze episodes with theta = 1.3 x max(C, H_clean_v2)
+  [radial+norm] theta 9.90e-04: C: 0; B_med_1: 7 ep, first at 2.6 s (approach start 1.3 s, delay 1.3 s), total frozen 1.9 s; B_med_2: 1 ep, first at 7.5 s (approach start 2.0 s, delay 5.5 s), total frozen 0.3 s; B_med_3: 6 ep, first at 2.1 s (approach start 1.2 s, delay 0.9 s), total frozen 1.5 s; H_clean_v2: 0
+  [radial     ] theta 1.14e-03: C: 0; B_med_1: 7 ep, first at 2.1 s (approach start 1.3 s, delay 0.8 s), total frozen 1.9 s; B_med_2: 1 ep, first at 7.5 s (approach start 2.0 s, delay 5.5 s), total frozen 0.3 s; B_med_3: 5 ep, first at 1.5 s (approach start 1.2 s, delay 0.3 s), total frozen 1.8 s; H_clean_v2: 0
+  [old        ] theta 5.43e-03: C: 0; B_med_1: 0 ep (not detected); B_med_2: 0 ep (not detected); B_med_3: 0 ep (not detected); H_clean_v2: 0

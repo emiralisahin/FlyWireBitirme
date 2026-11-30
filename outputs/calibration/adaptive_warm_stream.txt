@@ -1,0 +1,8 @@
+False warmup 0-10s episodes [(0.53, 0.5), (1.77, 0.2), (3.97, 0.1)] theta 9.54e-05..6.90e-04
+False moving 10-24s episodes [] theta 6.90e-04..8.33e-04
+False clip A 24-32s episodes [] theta 8.33e-04..8.33e-04
+False clip B 32-40s episodes [(34.3, 0.73)] theta 8.33e-04..2.94e-02
+True warmup 0-10s episodes [(0.53, 0.83), (1.63, 3.47), (5.43, 0.4), (9.83, 0.1)] theta 9.54e-05..4.14e-04
+True moving 10-24s episodes [(11.83, 0.27), (19.97, 0.1)] theta 4.53e-04..6.63e-04
+True clip A 24-32s episodes [] theta 6.63e-04..6.76e-04
+True clip B 32-40s episodes [(34.3, 0.77)] theta 6.76e-04..7.60e-04

@@ -1,0 +1,67 @@
+swerve90   L 0: min clearance -0.84 COLLISION | freezes 2 first 235 ms, frozen 0.18 s, longest 0.10 s, released at 0.9199999999999999 | 42 s
+swerve90   L 1: min clearance -0.51 COLLISION | freezes 2 first 255 ms, frozen 0.16 s, longest 0.10 s, released at 0.915 | 36 s
+swerve90   L 2: min clearance -0.84 COLLISION | freezes 2 first 230 ms, frozen 0.15 s, longest 0.10 s, released at 0.8800000000000001 | 34 s
+swerve90   L 3: min clearance -1.34 COLLISION | freezes 2 first 155 ms, frozen 0.27 s, longest 0.17 s, released at 0.925 | 32 s
+swerve90   L 4: min clearance +0.24 ok | freezes 1 first 160 ms, frozen 0.10 s, longest 0.10 s, released at 0.26 | 35 s
+swerve90   R 0: min clearance -0.83 COLLISION | freezes 2 first 205 ms, frozen 0.24 s, longest 0.14 s, released at 0.9450000000000001 | 33 s
+swerve90   R 1: min clearance -0.72 COLLISION | freezes 2 first 250 ms, frozen 0.21 s, longest 0.11 s, released at 0.96 | 34 s
+swerve90   R 2: min clearance -0.31 COLLISION | freezes 2 first 235 ms, frozen 0.18 s, longest 0.10 s, released at 0.9199999999999999 | 34 s
+swerve90   R 3: min clearance -0.39 COLLISION | freezes 2 first 215 ms, frozen 0.26 s, longest 0.16 s, released at 0.9750000000000001 | 32 s
+swerve90   R 4: min clearance -1.90 COLLISION | freezes 2 first 240 ms, frozen 0.17 s, longest 0.10 s, released at 0.9149999999999999 | 36 s
+swerve90_fast L 0: min clearance -2.71 COLLISION | freezes 2 first 170 ms, frozen 0.15 s, longest 0.10 s, released at 0.8250000000000001 | 38 s
+swerve90_fast L 1: min clearance -0.88 COLLISION | freezes 2 first 190 ms, frozen 0.12 s, longest 0.10 s, released at 0.8150000000000001 | 35 s
+swerve90_fast L 2: min clearance -0.41 COLLISION | freezes 1 first 210 ms, frozen 0.10 s, longest 0.10 s, released at 0.315 | 33 s
+swerve90_fast L 3: min clearance +0.76 ok | freezes 1 first 175 ms, frozen 0.10 s, longest 0.10 s, released at 0.275 | 33 s
+swerve90_fast L 4: min clearance -0.52 COLLISION | freezes 2 first 195 ms, frozen 0.18 s, longest 0.10 s, released at 0.875 | 32 s
+swerve90_fast R 0: min clearance -0.61 COLLISION | freezes 2 first 290 ms, frozen 0.17 s, longest 0.10 s, released at 0.96 | 31 s
+swerve90_fast R 1: min clearance +0.19 ok | freezes 1 first 270 ms, frozen 0.10 s, longest 0.10 s, released at 0.375 | 32 s
+swerve90_fast R 2: min clearance -1.05 COLLISION | freezes 2 first 255 ms, frozen 0.20 s, longest 0.10 s, released at 0.955 | 31 s
+swerve90_fast R 3: min clearance -1.39 COLLISION | freezes 2 first 235 ms, frozen 0.17 s, longest 0.10 s, released at 0.9099999999999999 | 31 s
+swerve90_fast R 4: min clearance -0.21 COLLISION | freezes 2 first 275 ms, frozen 0.21 s, longest 0.10 s, released at 0.975 | 33 s
+jump       L 0: min clearance +1.73 ok | freezes 1 first 360 ms, frozen 0.09 s, longest 0.09 s, released at 0.44999999999999996 | 35 s
+jump       L 1: min clearance +1.75 ok | freezes 1 first 375 ms, frozen 0.10 s, longest 0.10 s, released at 0.48 | 36 s
+jump       L 2: min clearance +2.08 ok | freezes 1 first 350 ms, frozen 0.10 s, longest 0.10 s, released at 0.455 | 37 s
+WARNING:absl:Nan, Inf or huge value in QACC at DOF 17. The simulation is unstable. Time = 0.6893.
+  simulation error at step 6893: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC
+jump       L 3: min clearance +2.00 ok | freezes 1 first 335 ms, frozen 0.08 s, longest 0.08 s, released at 0.41500000000000004 | 24 s
+jump       L 4: min clearance +2.33 ok | freezes 1 first 305 ms, frozen 0.10 s, longest 0.10 s, released at 0.4 | 42 s
+WARNING:absl:Nan, Inf or huge value in QACC at DOF 17. The simulation is unstable. Time = 0.7288.
+  simulation error at step 7288: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC
+jump       R 0: min clearance +1.97 ok | freezes 1 first 370 ms, frozen 0.09 s, longest 0.09 s, released at 0.455 | 25 s
+WARNING:absl:Nan, Inf or huge value in QACC at DOF 17. The simulation is unstable. Time = 0.7105.
+  simulation error at step 7105: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC
+jump       R 1: min clearance +2.06 ok | freezes 1 first 355 ms, frozen 0.10 s, longest 0.10 s, released at 0.45999999999999996 | 25 s
+WARNING:absl:Nan, Inf or huge value in QACC at DOF 68. The simulation is unstable. Time = 0.6956.
+  simulation error at step 6956: Physics state is invalid. Warning(s) raised: mjWARN_BADQACC
+jump       R 2: min clearance +2.09 ok | freezes 1 first 330 ms, frozen 0.14 s, longest 0.14 s, released at 0.475 | 24 s
+jump       R 3: min clearance +1.94 ok | freezes 1 first 360 ms, frozen 0.10 s, longest 0.10 s, released at 0.45999999999999996 | 41 s
+jump       R 4: min clearance +2.48 ok | freezes 1 first 320 ms, frozen 0.10 s, longest 0.10 s, released at 0.42000000000000004 | 46 s
+jump_slow  L 0: min clearance +2.26 ok | freezes 1 first 315 ms, frozen 0.10 s, longest 0.10 s, released at 0.41000000000000003 | 42 s
+jump_slow  L 1: min clearance +2.72 ok | freezes 1 first 275 ms, frozen 0.10 s, longest 0.10 s, released at 0.375 | 42 s
+jump_slow  L 2: min clearance +2.83 ok | freezes 1 first 255 ms, frozen 0.10 s, longest 0.10 s, released at 0.355 | 42 s
+jump_slow  L 3: min clearance +2.52 ok | freezes 1 first 310 ms, frozen 0.09 s, longest 0.09 s, released at 0.4 | 39 s
+jump_slow  L 4: min clearance +1.97 ok | freezes 1 first 335 ms, frozen 0.09 s, longest 0.09 s, released at 0.42500000000000004 | 39 s
+jump_slow  R 0: min clearance +1.37 ok | freezes 1 first 410 ms, frozen 0.23 s, longest 0.23 s, released at 0.64 | 37 s
+jump_slow  R 1: min clearance +2.38 ok | freezes 1 first 320 ms, frozen 0.10 s, longest 0.10 s, released at 0.41500000000000004 | 40 s
+jump_slow  R 2: min clearance +1.70 ok | freezes 1 first 400 ms, frozen 0.14 s, longest 0.14 s, released at 0.535 | 40 s
+jump_slow  R 3: min clearance +2.83 ok | freezes 1 first 280 ms, frozen 0.11 s, longest 0.11 s, released at 0.39 | 40 s
+jump_slow  R 4: min clearance +2.60 ok | freezes 1 first 305 ms, frozen 0.09 s, longest 0.09 s, released at 0.395 | 43 s
+
+               collisions  trials  mean_min_clearance  worst_clearance  mean_frozen_s  mean_longest_s  mean_first_freeze_ms
+case                                                                                                                       
+swerve90                9      10               -0.74            -1.90           0.19            0.12                218.00
+swerve90_fast           8      10               -0.68            -2.71           0.15            0.10                226.50
+jump                    0      10                2.05             1.73           0.10            0.10                346.00
+jump_slow               0      10                2.32             1.37           0.11            0.11                320.50
+
+per side:
+                    collisions  trials  mean_min_clearance
+case          side                                        
+swerve90      L              4       5               -0.66
+              R              5       5               -0.83
+swerve90_fast L              4       5               -0.75
+              R              4       5               -0.61
+jump          L              0       5                1.98
+              R              0       5                2.11
+jump_slow     L              0       5                2.46
+              R              0       5                2.17

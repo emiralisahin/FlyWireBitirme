@@ -1,0 +1,12 @@
+C           paper width in the 320-px frame: median 117 px (36.6% of the frame), range 116..119
+B_med_1     paper width in the 320-px frame: median 110 px (34.4% of the frame), range 109..114  [first 1 s = still lead-in]
+B_med_2     paper width in the 320-px frame: median 98 px (30.6% of the frame), range 97..99  [first 1 s = still lead-in]
+B_med_3     paper width in the 320-px frame: median 95 px (29.7% of the frame), range 94..98  [first 1 s = still lead-in]
+H_clean_v2  paper width in the 320-px frame: median 89 px (27.8% of the frame), range 86..93
+
+if C was at 60 cm and the paper is A4 landscape (29.7 cm wide): implied hfov = 68.2 deg
+   (A4 portrait 21 cm wide would give 51.2 deg - not plausible, so landscape fits)
+at hfov 65 deg: C implied distance 64 cm, H_clean_v2 implied distance 84 cm (ratio 1.31)
+at hfov 67 deg: C implied distance 61 cm, H_clean_v2 implied distance 81 cm (ratio 1.31)
+at hfov 70 deg: C implied distance 58 cm, H_clean_v2 implied distance 76 cm (ratio 1.31)
+if H_clean_v2 had really been at 40 cm, its paper would need hfov = 106 deg (impossible for the main camera); at 80 cm: 67.4 deg; at 90 cm: 61.4 deg

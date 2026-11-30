@@ -1,0 +1,17 @@
+PHONE: B_med mean / H_clean_v2; threshold = 1.3 x max(C, H_clean_v2) of the same channel (episodes per take for B_med_1/2/3)
+                                      config  B_mean/H  worst_take episodes_per_take first_freeze_delay_s  false_freezes_on_baseline_clips
+                   4. baseline: rate + 50 ms      3.18        2.15         [7, 1, 5]      [0.8, 5.5, 0.3]                                0
+                            2. rate + 120 ms      4.38        2.98         [4, 2, 2]      [0.7, 3.9, 0.2]                                0
+  1a. cumulative (raw m) [120 ms irrelevant]      5.84        3.12         [2, 3, 1]      [0.7, 2.8, 0.2]                                0
+    1b. cumulative fed by the 120 ms average      6.16        3.01         [2, 2, 1]      [0.8, 2.8, 0.3]                                0
+3. combined 0.2 size + 0.35 velocity, 120 ms      5.21        3.04         [2, 2, 1]      [0.7, 3.9, 0.2]                                0
+      3b. combined, 50 ms + raw-m cumulative      4.02        2.44         [3, 2, 3]      [0.8, 4.0, 0.3]                                0
+
+WEBCAM: paper B_slow/B_med/B_fast mean / A; threshold = 1.3 x max(C, A) of the same channel (episodes per take for B_slow/B_med/B_fast)
+                                      config  B_mean/A  worst_take episodes_per_take first_freeze_delay_s  false_freezes_on_baseline_clips
+                   4. baseline: rate + 50 ms      4.55        3.11         [3, 2, 2]   [None, None, None]                                0
+                            2. rate + 120 ms      3.86        2.53         [1, 2, 2]   [None, None, None]                                0
+  1a. cumulative (raw m) [120 ms irrelevant]      4.88        3.35         [1, 2, 2]   [None, None, None]                                0
+    1b. cumulative fed by the 120 ms average      4.45        3.19         [1, 2, 2]   [None, None, None]                                0
+3. combined 0.2 size + 0.35 velocity, 120 ms      4.43        2.98         [1, 2, 2]   [None, None, None]                                0
+      3b. combined, 50 ms + raw-m cumulative      4.53        3.05         [2, 2, 2]   [None, None, None]                                0

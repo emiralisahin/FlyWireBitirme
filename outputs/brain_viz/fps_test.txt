@@ -1,0 +1,2 @@
+brain snapshot (30 warm-up + 200 steps) on cuda: mean 64 ms, p95 69 ms
+visualizer loop (blit, headless): mean 80 ms per frame, p95 180 ms -> 12 fps

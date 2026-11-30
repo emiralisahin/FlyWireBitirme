@@ -1,0 +1,7 @@
+config,B_mean/A,worst_take,episodes_per_take,first_freeze_delay_s,false_freezes_on_baseline_clips
+4. baseline: rate + 50 ms,4.5534186744159175,3.10905947932127,"[3, 2, 2]","[None, None, None]",0
+2. rate + 120 ms,3.862887536466873,2.5338841242027734,"[1, 2, 2]","[None, None, None]",0
+1a. cumulative (raw m) [120 ms irrelevant],4.875812682819166,3.3522948284311638,"[1, 2, 2]","[None, None, None]",0
+1b. cumulative fed by the 120 ms average,4.451833190684413,3.1858046753170344,"[1, 2, 2]","[None, None, None]",0
+"3. combined 0.2 size + 0.35 velocity, 120 ms",4.434055658380444,2.9775418726355953,"[1, 2, 2]","[None, None, None]",0
+"3b. combined, 50 ms + raw-m cumulative",4.529031620358746,3.0483224544420615,"[2, 2, 2]","[None, None, None]",0

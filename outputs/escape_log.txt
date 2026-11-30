@@ -1,0 +1,46 @@
+hybrid_b   L 0: min clearance +0.37 ok | freezes 1 first 230 ms, frozen 0.69 s, longest 0.69 s, released at 0.915 | 40 s
+hybrid_b   L 1: min clearance +0.41 ok | freezes 1 first 225 ms, frozen 0.69 s, longest 0.69 s, released at 0.91 | 35 s
+hybrid_b   L 2: min clearance +0.92 ok | freezes 1 first 155 ms, frozen 0.74 s, longest 0.74 s, released at 0.895 | 32 s
+hybrid_b   L 3: min clearance +0.69 ok | freezes 1 first 170 ms, frozen 0.73 s, longest 0.73 s, released at 0.905 | 40 s
+hybrid_b   L 4: min clearance +0.88 ok | freezes 1 first 150 ms, frozen 0.75 s, longest 0.75 s, released at 0.9 | 34 s
+hybrid_b   R 0: min clearance +0.69 ok | freezes 1 first 245 ms, frozen 0.64 s, longest 0.64 s, released at 0.885 | 36 s
+hybrid_b   R 1: min clearance +0.58 ok | freezes 1 first 235 ms, frozen 0.67 s, longest 0.67 s, released at 0.9 | 39 s
+hybrid_b   R 2: min clearance +0.33 ok | freezes 1 first 305 ms, frozen 0.60 s, longest 0.60 s, released at 0.905 | 36 s
+hybrid_b   R 3: min clearance +0.58 ok | freezes 1 first 240 ms, frozen 0.66 s, longest 0.66 s, released at 0.895 | 33 s
+hybrid_b   R 4: min clearance +0.61 ok | freezes 1 first 240 ms, frozen 0.66 s, longest 0.66 s, released at 0.895 | 34 s
+freeze_back L 0: min clearance +1.16 ok | freezes 1 first 220 ms, frozen 0.10 s, longest 0.10 s, released at 0.32 | 31 s
+freeze_back L 1: min clearance +0.51 ok | freezes 1 first 265 ms, frozen 0.10 s, longest 0.10 s, released at 0.37 | 32 s
+freeze_back L 2: min clearance +0.71 ok | freezes 1 first 245 ms, frozen 0.10 s, longest 0.10 s, released at 0.345 | 32 s
+freeze_back L 3: min clearance +1.45 ok | freezes 1 first 170 ms, frozen 0.10 s, longest 0.10 s, released at 0.27 | 31 s
+freeze_back L 4: min clearance +0.86 ok | freezes 1 first 195 ms, frozen 0.10 s, longest 0.10 s, released at 0.29500000000000004 | 32 s
+freeze_back R 0: min clearance +0.58 ok | freezes 1 first 270 ms, frozen 0.10 s, longest 0.10 s, released at 0.375 | 32 s
+freeze_back R 1: min clearance +0.90 ok | freezes 1 first 220 ms, frozen 0.10 s, longest 0.10 s, released at 0.32 | 32 s
+freeze_back R 2: min clearance +1.27 ok | freezes 1 first 205 ms, frozen 0.10 s, longest 0.10 s, released at 0.31 | 32 s
+freeze_back R 3: min clearance +0.33 ok | freezes 1 first 315 ms, frozen 0.10 s, longest 0.10 s, released at 0.41500000000000004 | 32 s
+freeze_back R 4: min clearance +1.01 ok | freezes 1 first 200 ms, frozen 0.10 s, longest 0.10 s, released at 0.305 | 33 s
+freeze_swerve L 0: min clearance -2.06 COLLISION | freezes 2 first 165 ms, frozen 0.17 s, longest 0.10 s, released at 0.835 | 33 s
+freeze_swerve L 1: min clearance -0.42 COLLISION | freezes 2 first 205 ms, frozen 0.21 s, longest 0.10 s, released at 0.905 | 33 s
+freeze_swerve L 2: min clearance -0.45 COLLISION | freezes 2 first 190 ms, frozen 0.23 s, longest 0.12 s, released at 0.915 | 30 s
+freeze_swerve L 3: min clearance -2.07 COLLISION | freezes 2 first 195 ms, frozen 0.11 s, longest 0.10 s, released at 0.805 | 32 s
+freeze_swerve L 4: min clearance -1.75 COLLISION | freezes 2 first 225 ms, frozen 0.18 s, longest 0.10 s, released at 0.91 | 31 s
+freeze_swerve R 0: min clearance +0.17 ok | freezes 2 first 285 ms, frozen 0.17 s, longest 0.10 s, released at 0.95 | 31 s
+freeze_swerve R 1: min clearance -0.24 COLLISION | freezes 2 first 240 ms, frozen 0.20 s, longest 0.10 s, released at 0.9349999999999999 | 31 s
+freeze_swerve R 2: min clearance -1.93 COLLISION | freezes 2 first 260 ms, frozen 0.12 s, longest 0.10 s, released at 0.885 | 32 s
+freeze_swerve R 3: min clearance -0.99 COLLISION | freezes 2 first 205 ms, frozen 0.21 s, longest 0.11 s, released at 0.915 | 31 s
+freeze_swerve R 4: min clearance -1.34 COLLISION | freezes 2 first 200 ms, frozen 0.23 s, longest 0.12 s, released at 0.925 | 31 s
+
+               collisions  trials  mean_min_clearance  worst_clearance  mean_frozen_s  mean_longest_s  mean_first_freeze_ms
+case                                                                                                                       
+hybrid_b                0      10                0.61             0.33           0.68            0.68                219.50
+freeze_back             0      10                0.88             0.33           0.10            0.10                230.50
+freeze_swerve           9      10               -1.11            -2.07           0.18            0.11                217.00
+
+per side:
+                    collisions  trials  mean_min_clearance
+case          side                                        
+hybrid_b      L              0       5                0.65
+              R              0       5                0.56
+freeze_back   L              0       5                0.94
+              R              0       5                0.82
+freeze_swerve L              5       5               -1.35
+              R              4       5               -0.87

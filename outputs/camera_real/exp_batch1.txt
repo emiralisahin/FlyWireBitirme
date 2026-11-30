@@ -1,0 +1,39 @@
+LUMINANCE (first 1 s): clip | wall median | paper median | wall/paper contrast ratio | duration s
+  C           0.486 | 0.035 | 13.8x | 8.5
+  B_med_1     0.486 | 0.031 | 15.5x | 8.4
+  B_med_2     0.486 | 0.027 | 17.7x | 8.6
+  B_med_3     0.490 | 0.031 | 15.6x | 8.6
+  H_clean_v2  0.388 | 0.016 | 24.7x | 26.7
+
+=== SIGNAL MAX per clip, hfov 67 ===
+                old   radial  radial+norm
+C          7.16e-04 2.44e-04     1.50e-04
+B_med_1    3.41e-03 3.12e-03     2.69e-03
+B_med_2    2.39e-03 1.87e-03     1.68e-03
+B_med_3    3.78e-03 3.32e-03     3.06e-03
+H_clean_v2 4.17e-03 8.73e-04     7.61e-04
+
+=== B_med takes: mean +- std (n=3, ddof=1) and ratio to H_clean_v2 (hfov 65 / 67 / 70) ===
+   frontend   B_mean    B_std  B_cv  H_clean_v2  ratio@65  ratio@67  ratio@70  min_take_ratio@65  min_take_ratio@67  min_take_ratio@70
+        old 3.19e-03 7.19e-04  0.22    4.17e-03      0.80      0.77      0.69               0.60               0.57               0.50
+     radial 2.77e-03 7.85e-04  0.28    8.73e-04      3.57      3.18      2.57               2.62               2.15               1.69
+radial+norm 2.48e-03 7.12e-04  0.29    7.61e-04      3.27      3.25      2.89               2.36               2.21               1.97
+  radial: mean/H = 3.18x at 67 deg -> CLEARS 2x; at 65 / 70 deg: 3.57x / 2.57x; worst single take at 67: 2.15x
+  radial+norm: mean/H = 3.25x at 67 deg -> CLEARS 2x; at 65 / 70 deg: 3.27x / 2.89x; worst single take at 67: 2.21x
+
+=== THRESHOLD = 1.3 x max(C, H_clean_v2) (per front-end, hfov 67): freeze episodes (onset s, duration s) ===
+  [old] theta 5.43e-03: C: 0; B_med_1: 0; B_med_2: 0; B_med_3: 0; H_clean_v2: 0
+  [radial] theta 1.14e-03: C: 0; B_med_1: 7 [(2.13, 0.17), (2.43, 0.5), (3.07, 0.13), (3.33, 0.6), (4.17, 0.13), (4.43, 0.23), (6.67, 0.1)]; B_med_2: 1 [(7.53, 0.3)]; B_med_3: 5 [(1.53, 0.3), (2.07, 0.13), (2.37, 0.3), (2.77, 0.73), (3.57, 0.37)]; H_clean_v2: 0
+  [radial+norm] theta 9.90e-04: C: 0; B_med_1: 7 [(2.57, 0.37), (3.1, 0.1), (3.33, 0.63), (4.17, 0.17), (4.43, 0.27), (6.27, 0.23), (6.67, 0.1)]; B_med_2: 1 [(7.53, 0.3)]; B_med_3: 6 [(2.1, 0.1), (2.4, 0.23), (2.77, 0.33), (3.17, 0.33), (3.57, 0.37), (4.7, 0.1)]; H_clean_v2: 0
+
+=== GEOMETRY ===
+  C           dark fraction 0.159..0.165 (start 0.165, end 0.160); paper width 24..25 deg; edge contact: none
+  B_med_1     dark fraction 0.142..0.570 (start 0.143, end 0.555); paper width 23..47 deg; approach starts (area +15%) at 1.3s; edge speed (one edge) p50 2 / p95 4 deg/s; edge contact: none
+  B_med_2     dark fraction 0.112..0.417 (start 0.112, end 0.411); paper width 20..40 deg; approach starts (area +15%) at 2.0s; edge speed (one edge) p50 1 / p95 2 deg/s; edge contact: none
+  B_med_3     dark fraction 0.105..0.527 (start 0.106, end 0.516); paper width 20..45 deg; approach starts (area +15%) at 1.2s; edge speed (one edge) p50 1 / p95 5 deg/s; edge contact: none
+  H_clean_v2  dark fraction 0.084..0.096 (start 0.091, end 0.094); paper width 18..19 deg; edge contact: none
+
+=== WHERE THE B_med SIGNAL PEAKS (radial+norm, hfov 67) vs the approach ===
+  B_med_1: peak 2.69e-03 at t=3.6s, dark fraction there 0.389 (start 0.145, max 0.570 at t=7.5s)
+  B_med_2: peak 1.68e-03 at t=7.7s, dark fraction there 0.371 (start 0.113, max 0.417 at t=8.6s)
+  B_med_3: peak 3.06e-03 at t=3.8s, dark fraction there 0.458 (start 0.108, max 0.527 at t=6.6s)

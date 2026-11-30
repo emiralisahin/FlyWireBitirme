@@ -1,0 +1,18 @@
+(a) fraction of ACTIVE columns with outward flow (smaller of the two sides, best centre), frames where the signal is above the clip's own 80th percentile:
+  C           median 0.63, 25-75% 0.53-0.67, share of frames above 0.7: 22%
+  H_clean_v2  median 0.67, 25-75% 0.57-0.75, share of frames above 0.7: 29%
+  B_med_1     median 0.67, 25-75% 0.50-0.67, share of frames above 0.7: 6%
+  B_med_2     median 0.67, 25-75% 0.67-0.67, share of frames above 0.7: 4%
+  B_med_3     median 0.67, 25-75% 0.50-0.67, share of frames above 0.7: 12%
+
+(b) coherence-gate sweep (sum pooling, tau 50 ms): phone B_med mean / H_clean_v2 | worst take | takes detected at 1.3 x max(C,H) | webcam B_avg / A
+  coherence None: B/H  3.18x | worst  2.15x | detected 3/3 | webcam B_avg/A  4.55x
+  coherence 0.3 : B/H  3.18x | worst  2.15x | detected 3/3 | webcam B_avg/A  5.01x
+  coherence 0.4 : B/H  3.18x | worst  2.15x | detected 3/3 | webcam B_avg/A  4.18x
+  coherence 0.5 : B/H  3.69x | worst  2.81x | detected 3/3 | webcam B_avg/A  3.88x
+  coherence 0.6 : B/H  3.69x | worst  2.81x | detected 3/3 | webcam B_avg/A  3.44x
+  coherence 0.7 : B/H  1.48x | worst  0.36x | detected 2/3 | webcam B_avg/A  1.12x
+
+(c) latency (first threshold crossing minus approach start), phone B_med, threshold = 1.3 x max(C, H) of the same channel:
+  rate (LC4-like, tau 50 ms)     1: +0.8s, 2: +5.5s, 3: +0.3s
+  cum  (LPLC2-like, tau 500 ms)  1: +0.7s, 2: +2.8s, 3: +0.2s

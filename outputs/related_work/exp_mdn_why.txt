@@ -1,0 +1,23 @@
+PVLP141 neurons 2 | MDN neurons 4
+direct synapses PVLP141 -> MDN (per pair):
+ [[24. 18. 21.  0.]
+ [10. 17. 19. 11.]]
+LC4/LPLC2 -> PVLP141 (summed synapses, per PVLP141 neuron): [492. 630.] | LC neurons connected to PVLP141: 101 of 314
+inputs onto MDN: excitatory 7447 from 183 neurons, inhibitory -4777 from 105 neurons; PVLP141 share of the excitatory total: 1.6%
+Per-spike effect: one PVLP141 spike changes MDN potential by w_syn x weight = ['2.4', '1.9'] mV (spike threshold distance 7.0 mV)
+
+current injected directly into PVLP141 -> (MDN rate Hz, PVLP141 rate Hz):
+    0: MDN    0.0 Hz | PVLP141    0.0 Hz
+    6: MDN   13.8 Hz | PVLP141    0.0 Hz
+    8: MDN   30.0 Hz | PVLP141   17.5 Hz
+   10: MDN    0.0 Hz | PVLP141   70.0 Hz
+   20: MDN    1.2 Hz | PVLP141  510.0 Hz
+   40: MDN   85.0 Hz | PVLP141  980.0 Hz
+   80: MDN   62.5 Hz | PVLP141 1000.0 Hz
+current injected into the LC4+LPLC2 neurons (as in the visualizer) -> MDN, PVLP141:
+    0: MDN    0.0 Hz | PVLP141    0.0 Hz
+    8: MDN    6.2 Hz | PVLP141    0.0 Hz
+   12: MDN    0.0 Hz | PVLP141  605.0 Hz
+   20: MDN    3.8 Hz | PVLP141  985.0 Hz
+   40: MDN   17.5 Hz | PVLP141  982.5 Hz
+baseline MDN rate with only the tonic visual-input current: 0.0 Hz

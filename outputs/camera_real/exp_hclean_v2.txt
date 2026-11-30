@@ -1,0 +1,25 @@
+a) ORIGINAL: HEVC 10-bit HLG HDR, 1920x1080 stored, 1602 frames, 26.7 s, median dt 16.7 ms (60.0 fps), worst gap 18.3 ms, gaps > 1.5x median: 0
+   CONVERTED: outputs/camera_real/raw_paper_phone/H_clean_v2.mp4 -> 801 frames at 30.0 fps, 26.7 s, analysed at 320x180 (from 640x360), hfov 67 deg
+b) SIGNAL MAX (after 0.5 s), hfov 65 / 67 / 70:
+   old                3.69e-03 / 4.17e-03 / 5.28e-03   (peak at t=24.6s at hfov 67)
+   radial             6.64e-04 / 8.73e-04 / 1.25e-03   (peak at t=24.4s at hfov 67)
+   radial+norm(0.03)  6.05e-04 / 7.61e-04 / 1.14e-03   (peak at t=24.4s at hfov 67)
+c-e) paper = pixels below 0.194 (half the wall luminance 0.388); static dark pixels (>=95% of frames): 0.0%
+c) DARK-AREA FRACTION: min 0.084, max 0.096, mean 0.090, std/mean 3%, (max-min)/mean 14%  [rule: < 20%]; main component share of dark area: mean 1.00, min 1.00
+d) PAPER HEIGHT: min 60, max 68 px, ratio 1.13x (p5-p95 ratio 1.10x)  [rule: < 1.2x]; width 86..93 px
+e) touches left   edge: 0% of frames
+e) touches right  edge: 0% of frames
+e) touches top    edge: 0% of frames
+e) touches bottom edge: 0% of frames
+   ANY edge contact: no; bounding box x 54..253 of 320, y 47..157 of 180
+f) SWEEP: centre x 100..209 px (23 deg of 67), speed p50 4 / p95 10 deg/s, direction reversals 7; vertical centre range 79..126 px (9.9 deg)
+   SHAKE: residual after 0.5 s smoothing: x RMS 0.10 deg, y RMS 0.06 deg; high-frequency speed p50 0.4 / p99 2.2 deg/s; frames > 4 sigma of the speed: 6
+   radial signal vs shake speed: r=-0.02 (lag 0); vs |sweep speed|: r=+0.40 (lag -5); radial trace spikes (>5x its median): 167 frames
+
+COMPARISON (old / radial / radial+norm):
+   old H (webcam, arm visible, paper entering/leaving) : 1.47e-2 / 3.40e-3 / 8.53e-3
+   H_clean (webcam, elbow arc)                          : 1.08e-2 / 2.31e-3 / 4.54e-3
+   H_clean_v2 (iPhone, fixed paper, moving camera)      : 4.17e-03 / 8.73e-04 / 7.61e-04
+   context webcam: A 7.2e-3 / 1.1e-3 / 1.1e-3, C 6.7e-5 / 5.1e-5 / 4.0e-5  (different camera: not directly comparable)
+
+DECISION RULE: dark-area variation 14% (<20%): PASS | height ratio 1.13x (<1.2x): PASS | no edge contact: PASS

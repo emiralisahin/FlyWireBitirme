@@ -1,0 +1,11 @@
+{
+ "frames": 242,
+ "fps": 30.04,
+ "median_dt_ms": 31.9,
+ "worst_gap_ms": 88.3,
+ "dropped": 54,
+ "size": [
+  480,
+  640
+ ]
+}

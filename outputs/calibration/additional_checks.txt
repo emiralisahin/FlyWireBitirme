@@ -1,0 +1,16 @@
+A episodes (onset s, duration s): []
+ frozen frames 0 | turn_cmd == turn_raw on all frames: True
+ corr(turn_cmd, -sin az) 0.622 | sign correct 0.810
+  t 0-1s: light az +24 deg, mean turn_cmd -0.36
+  t 2-3s: light az +11 deg, mean turn_cmd -0.16
+  t 4-5s: light az -3 deg, mean turn_cmd +0.05
+  t 6-7s: light az -18 deg, mean turn_cmd +0.23
+  t 7-8s: light az -24 deg, mean turn_cmd +0.35
+B episodes (onset s, duration s): [(2.3, 0.77)]
+  t 0-1s: frozen 0%, mean turn_raw -0.02, mean turn_cmd -0.02
+  t 1-2.3s: frozen 0%, mean turn_raw -0.03, mean turn_cmd -0.03
+  t 2.3-3.0s: frozen 100%, mean turn_raw +0.12, mean turn_cmd +0.00
+  t 3.0-4.0s: frozen 10%, mean turn_raw +0.00, mean turn_cmd +0.00
+  t 4.0-5s: frozen 0%, mean turn_raw -0.03, mean turn_cmd -0.03
+  t 5-8s: frozen 0%, mean turn_raw -0.07, mean turn_cmd -0.07
+  M_avg at t=4.5..8 max 5.68e-05 (threshold release 6.15e-04)

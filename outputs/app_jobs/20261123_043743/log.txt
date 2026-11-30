@@ -1,0 +1,2 @@
+  [vision] bearing table: 53 points, left eye sees -15..141 deg, monotonic=False
+  [vision] distance table: d=1.0..12, area at 0deg: 57505 -> 609

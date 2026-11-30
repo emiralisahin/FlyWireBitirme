@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sinek Sinir Sistemi — Animasyonlu Anlatım</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, sans-serif; max-width: 900px;
+         margin: 20px auto; padding: 20px; background: #fafafa; color: #212121; }
+  h1 { color: #004d40; border-bottom: 3px solid #00897b; padding-bottom: 8px; }
+  h2 { color: #212121; margin-top: 0; font-size: 18px; }
+  .card { background: white; border-radius: 12px; padding: 24px; margin: 24px 0;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  text { font-family: -apple-system, Segoe UI, sans-serif; }
+  .aciklama { color: #455a64; font-size: 14px; margin-top: 16px; line-height: 1.7;
+              background: #f5f5f5; padding: 12px 16px; border-left: 4px solid #00897b;
+              border-radius: 4px; }
+  .aciklama b { color: #004d40; }
+  .terim { display: inline-block; background: #e0f2f1; color: #004d40;
+           padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>Sinek Sinir Sistemi — Animasyonlu</h1>
+
+<!-- ============================================ -->
+<!-- KART 1: Sinek anatomisi -->
+<!-- ============================================ -->
+<div class="card">
+<h2>1. Sinek nerede "düşünür", nerede "hareket eder"?</h2>
+<svg width="680" height="420" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowUp" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 10 L5 0 L10 10 Z" fill="#1565c0"/>
+    </marker>
+    <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L5 10 L10 0 Z" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <!-- Sinek silueti (hafif) -->
+  <ellipse cx="340" cy="210" rx="180" ry="190" fill="#fafafa" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="340" y="35" text-anchor="middle" font-size="11" fill="#9e9e9e">SİNEK VÜCUDU (sadeleştirilmiş)</text>
+
+  <!-- BEYİN (üstte) -->
+  <rect x="180" y="70" width="320" height="90" rx="14" fill="#e0f2f1" stroke="#00695c" stroke-width="2"/>
+  <text x="340" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#004d40">BEYİN</text>
+  <text x="340" y="120" text-anchor="middle" font-size="11" fill="#00695c">Karar verir · öğrenir · hatırlar</text>
+  <text x="340" y="138" text-anchor="middle" font-size="11" fill="#00695c">FlyWire'ın içerdiği bölge (139K nöron)</text>
+  <text x="340" y="152" text-anchor="middle" font-size="10" fill="#00897b" font-style="italic">Burada: görme, koku, öğrenme devreleri</text>
+
+  <!-- VNC (altta) -->
+  <rect x="180" y="290" width="320" height="90" rx="14" fill="#e0e0e0" stroke="#616161" stroke-width="2"/>
+  <text x="340" y="320" text-anchor="middle" font-size="16" font-weight="bold" fill="#212121">VNC — Karın Sinir Kordonu</text>
+  <text x="340" y="340" text-anchor="middle" font-size="11" fill="#424242">"Sineğin omuriliği" · kasları doğrudan kontrol eder</text>
+  <text x="340" y="358" text-anchor="middle" font-size="11" fill="#c62828">FlyWire'da YOK</text>
+  <text x="340" y="372" text-anchor="middle" font-size="10" fill="#616161" font-style="italic">Bacak ve kanat motor nöronları burada</text>
+
+  <!-- ASCENDING ok (yukarı) -->
+  <line x1="230" y1="290" x2="230" y2="165" stroke="#1565c0" stroke-width="3" marker-end="url(#arrowUp)"/>
+  <text x="215" y="230" text-anchor="end" font-size="11" font-weight="bold" fill="#1565c0">ASCENDING</text>
+  <text x="215" y="246" text-anchor="end" font-size="10" fill="#1565c0">= yukarı çıkan</text>
+  <text x="215" y="260" text-anchor="end" font-size="10" fill="#1565c0">vücuttan beyne</text>
+  <text x="215" y="274" text-anchor="end" font-size="10" fill="#1565c0" font-style="italic">DUYU bilgisi</text>
+
+  <!-- Animasyonlu nokta: VNC → BEYİN -->
+  <circle r="6" fill="#1565c0">
+    <animate attributeName="cx" values="230;230" dur="0.01s"/>
+    <animate attributeName="cy" from="290" to="165" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- DESCENDING ok (aşağı) -->
+  <line x1="450" y1="165" x2="450" y2="290" stroke="#c62828" stroke-width="3" marker-end="url(#arrowDown)"/>
+  <text x="465" y="230" text-anchor="start" font-size="11" font-weight="bold" fill="#c62828">DESCENDING</text>
+  <text x="465" y="246" text-anchor="start" font-size="10" fill="#c62828">= aşağı inen</text>
+  <text x="465" y="260" text-anchor="start" font-size="10" fill="#c62828">beyinden vücuda</text>
+  <text x="465" y="274" text-anchor="start" font-size="10" fill="#c62828" font-style="italic">HAREKET komutu</text>
+
+  <!-- Animasyonlu nokta: BEYİN → VNC -->
+  <circle r="6" fill="#c62828">
+    <animate attributeName="cx" values="450;450" dur="0.01s"/>
+    <animate attributeName="cy" from="165" to="290" dur="2.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Alt bilgi -->
+  <text x="340" y="405" text-anchor="middle" font-size="10" fill="#616161">
+    Mavi nokta sürekli yukarı (duyu), kırmızı nokta sürekli aşağı (komut) akıyor
+  </text>
+</svg>
+<p class="aciklama">
+<span class="terim">Ascending</span> = vücuttan beyne <b>yukarı çıkan</b> sinirler. Örneğin bacağınızdaki bir ağrıyı beyne taşır. Sinekte VNC'den beyne giden <b>duyu</b> bilgisidir.<br><br>
+<span class="terim">Descending</span> = beyinden vücuda <b>aşağı inen</b> sinirler. "Şimdi sağ bacağını hareket ettir" komutunu taşır. Sinekte beyinden VNC'ye giden <b>hareket</b> komutudur.<br><br>
+<b>Bizim modelde:</b> "Girdi 11.426 nöron" retinanın beyne projeksiyonu (görme duyusu). "Çıktı 1.305 nöron" beyinden çıkan descending komutlar. Araba kontrolü için <b>doğru okuma noktası</b> descending nöronlar — çünkü arabaya verilecek komutun karşılığı bunlar.
+</p>
+</div>
+
+<!-- ============================================ -->
+<!-- KART 2: Uzun yolculuk -->
+<!-- ============================================ -->
+<div class="card">
+<h2>2. Bir ışık parlamasının yolculuğu — 5 adım</h2>
+<svg width="680" height="260" viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1 L8 5 L2 9" fill="none" stroke="#757575" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- 5 aşama -->
+  <g>
+    <circle cx="70" cy="90" r="38" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+    <text x="70" y="88" text-anchor="middle" font-size="22">💡</text>
+    <text x="70" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#f57c00">1. IŞIK</text>
+    <text x="70" y="150" text-anchor="middle" font-size="9" fill="#616161">dış dünya</text>
+  </g>
+
+  <g>
+    <circle cx="185" cy="90" r="38" fill="#e0f2f1" stroke="#00897b" stroke-width="2"/>
+    <text x="185" y="88" text-anchor="middle" font-size="22">👁️</text>
+    <text x="185" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#00695c">2. RETİNA</text>
+    <text x="185" y="150" text-anchor="middle" font-size="9" fill="#616161">11.426 nöron</text>
+  </g>
+
+  <g>
+    <circle cx="310" cy="90" r="45" fill="#e0f2f1" stroke="#004d40" stroke-width="2.5"/>
+    <text x="310" y="88" text-anchor="middle" font-size="24">🧠</text>
+    <text x="310" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#004d40">3. BEYİN</text>
+    <text x="310" y="150" text-anchor="middle" font-size="9" fill="#616161">139.255 nöron</text>
+    <text x="310" y="162" text-anchor="middle" font-size="9" fill="#616161">karar verir</text>
+  </g>
+
+  <g>
+    <circle cx="435" cy="90" r="38" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+    <text x="435" y="88" text-anchor="middle" font-size="22">⬇️</text>
+    <text x="435" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#b71c1c">4. DESCENDING</text>
+    <text x="435" y="150" text-anchor="middle" font-size="9" fill="#616161">1.305 nöron</text>
+    <text x="435" y="162" text-anchor="middle" font-size="9" fill="#616161">çıkış kapısı</text>
+  </g>
+
+  <g>
+    <circle cx="585" cy="90" r="38" fill="#f5f5f5" stroke="#616161" stroke-width="2"/>
+    <text x="585" y="88" text-anchor="middle" font-size="22">🦵</text>
+    <text x="585" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#212121">5. KAS</text>
+    <text x="585" y="150" text-anchor="middle" font-size="9" fill="#616161">VNC'de</text>
+    <text x="585" y="162" text-anchor="middle" font-size="9" fill="#616161">FlyWire'da YOK</text>
+  </g>
+
+  <!-- Oklar (sabit) -->
+  <line x1="110" y1="90" x2="145" y2="90" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <line x1="225" y1="90" x2="263" y2="90" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <line x1="357" y1="90" x2="395" y2="90" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <line x1="475" y1="90" x2="545" y2="90" stroke="#9e9e9e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowGray)"/>
+
+  <!-- Animasyonlu nokta tüm yolculuk boyunca -->
+  <circle r="7" fill="#ff9800" opacity="0.9">
+    <animate attributeName="cx" values="70;185;310;435;585;585" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="90;90;90;90;90;90" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;1;1;1;0" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Yolculuk açıklaması -->
+  <text x="340" y="210" text-anchor="middle" font-size="11" fill="#424242" font-weight="bold">
+    Işık → Retina → Beyin → Descending → Kas
+  </text>
+  <text x="340" y="230" text-anchor="middle" font-size="10" fill="#616161">
+    Turuncu nokta bu yolculuğu gösteriyor
+  </text>
+  <text x="340" y="250" text-anchor="middle" font-size="10" fill="#c62828">
+    FlyWire'da 4. adıma kadar veri var; 5. adım (kas) eksik
+  </text>
+</svg>
+<p class="aciklama">
+Bu, bir ışığın sineği harekete geçirmek için geçtiği <b>5 adım</b>. Bizim modelimiz bu zincirin <b>ilk 3 adımını ve 4. adımın çıkışını</b> içeriyor. 5. adımı (VNC'deki gerçek kas motor nöronları) FlyWire içermediği için, 4. adımdaki 1.305 sinyalden 5. adıma giden köprüyü <b>okuma katmanı</b> ile öğreniyoruz.
+</p>
+</div>
+
+<!-- ============================================ -->
+<!-- KART 3: FlyWire kapsamı -->
+<!-- ============================================ -->
+<div class="card">
+<h2>3. FlyWire neyi kapsıyor?</h2>
+<svg width="680" height="280" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Beyin (kapsanıyor) -->
+  <rect x="60" y="40" width="250" height="180" rx="18" fill="#e0f2f1" stroke="#00695c" stroke-width="3"/>
+  <text x="185" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#004d40">BEYİN</text>
+  <text x="185" y="90" text-anchor="middle" font-size="12" fill="#00695c">✓ FlyWire İÇİNDE</text>
+  <text x="185" y="115" text-anchor="middle" font-size="11" fill="#004d40">139.255 nöron</text>
+  <text x="185" y="132" text-anchor="middle" font-size="11" fill="#004d40">3.732.460 bağlantı</text>
+  <text x="185" y="155" text-anchor="middle" font-size="10" fill="#00695c">Görme sistemi</text>
+  <text x="185" y="170" text-anchor="middle" font-size="10" fill="#00695c">Koku, öğrenme, hafıza</text>
+  <text x="185" y="185" text-anchor="middle" font-size="10" fill="#00695c">T4/T5, LPTC, mushroom body</text>
+  <text x="185" y="205" text-anchor="middle" font-size="10" fill="#00695c" font-style="italic">1.305 descending nöron burada</text>
+
+  <!-- VNC (kapsanmıyor) -->
+  <rect x="370" y="40" width="250" height="180" rx="18" fill="#eeeeee" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="495" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#616161">VNC</text>
+  <text x="495" y="90" text-anchor="middle" font-size="12" fill="#c62828">✗ FlyWire DIŞINDA</text>
+  <text x="495" y="115" text-anchor="middle" font-size="11" fill="#616161">Bacak motor nöronları</text>
+  <text x="495" y="132" text-anchor="middle" font-size="11" fill="#616161">Kanat motor nöronları</text>
+  <text x="495" y="155" text-anchor="middle" font-size="10" fill="#9e9e9e">Yürüme devreleri</text>
+  <text x="495" y="170" text-anchor="middle" font-size="10" fill="#9e9e9e">Uçma devreleri</text>
+  <text x="495" y="185" text-anchor="middle" font-size="10" fill="#9e9e9e">Refleks yayları</text>
+  <text x="495" y="205" text-anchor="middle" font-size="10" fill="#c62828" font-style="italic">Bunlar için: BANC / Erkek CNS veri seti gerekli</text>
+
+  <!-- Ok -->
+  <line x1="315" y1="130" x2="365" y2="130" stroke="#c62828" stroke-width="2" stroke-dasharray="4,4"/>
+  <text x="340" y="120" text-anchor="middle" font-size="9" fill="#c62828">BURADA</text>
+  <text x="340" y="148" text-anchor="middle" font-size="9" fill="#c62828">KÖPRÜ</text>
+  <text x="340" y="162" text-anchor="middle" font-size="9" fill="#c62828">YOK</text>
+
+  <text x="340" y="260" text-anchor="middle" font-size="11" fill="#424242">
+    Köprüyü okuma katmanı ile öğreniyoruz: 1.305 → araba tekerlek komutu
+  </text>
+</svg>
+<p class="aciklama">
+Bu, <b>166K'lık veri setinin neden önemli olduğunu</b> gösteriyor: 139K'da VNC eksik, 166K'da var. Ama FlyWire'da retina var, 166K'da yok. Bu yüzden <b>her iki veri seti de tek başına tam değil</b>. Bu dönem FlyWire ile ilerliyoruz; motor kontrolü için sonraki dönemde BANC/Erkek CNS'ye geçiş planlanabilir.
+</p>
+</div>
+
+<!-- ============================================ -->
+<!-- KART 4: T4/T5'in yeri -->
+<!-- ============================================ -->
+<div class="card">
+<h2>4. T4 ve T5, beynin neresinde?</h2>
+<svg width="680" height="320" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowGray2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1 L8 5 L2 9" fill="none" stroke="#757575" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <text x="340" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#212121">
+    Optik lob — gözden gelen sinyali işleyen bölge
+  </text>
+
+  <!-- Retina -->
+  <rect x="40" y="80" width="90" height="160" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="85" y="110" text-anchor="middle" font-size="12" font-weight="bold" fill="#f57c00">RETİNA</text>
+  <text x="85" y="130" text-anchor="middle" font-size="10" fill="#f57c00">Işık</text>
+  <text x="85" y="145" text-anchor="middle" font-size="10" fill="#f57c00">alıcıları</text>
+
+  <!-- Lamina -->
+  <rect x="160" y="80" width="80" height="160" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="1.5"/>
+  <text x="200" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#00695c">LAMİNA</text>
+  <text x="200" y="130" text-anchor="middle" font-size="9" fill="#00695c">kontrast</text>
+
+  <!-- Medulla (T4/T5 soma) -->
+  <rect x="270" y="80" width="100" height="160" rx="10" fill="#b2dfdb" stroke="#00695c" stroke-width="2.5"/>
+  <text x="320" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">MEDULLA</text>
+  <text x="320" y="130" text-anchor="middle" font-size="9" fill="#004d40">T4 ve T5</text>
+  <text x="320" y="145" text-anchor="middle" font-size="9" fill="#004d40" font-weight="bold">SOMA</text>
+  <text x="320" y="160" text-anchor="middle" font-size="8" fill="#004d40">(hücre gövdesi)</text>
+  <text x="320" y="180" text-anchor="middle" font-size="9" fill="#004d40">11.822 T4/T5</text>
+  <text x="320" y="195" text-anchor="middle" font-size="9" fill="#004d40">nöron toplamı</text>
+
+  <!-- Lobula -->
+  <rect x="400" y="80" width="90" height="160" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="1.5"/>
+  <text x="445" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#00695c">LOBULA</text>
+  <text x="445" y="130" text-anchor="middle" font-size="9" fill="#00695c">renk</text>
+  <text x="445" y="145" text-anchor="middle" font-size="9" fill="#00695c">şekil</text>
+
+  <!-- Lobula Plate -->
+  <rect x="520" y="80" width="120" height="160" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/>
+  <text x="580" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#bf360c">LOBULA</text>
+  <text x="580" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#bf360c">PLATE</text>
+  <text x="580" y="148" text-anchor="middle" font-size="9" fill="#bf360c">LPTC</text>
+  <text x="580" y="163" text-anchor="middle" font-size="9" fill="#bf360c">hareket</text>
+  <text x="580" y="178" text-anchor="middle" font-size="9" fill="#bf360c">hesaplama</text>
+  <text x="580" y="195" text-anchor="middle" font-size="9" fill="#bf360c">97 nöron</text>
+
+  <!-- Oklar -->
+  <line x1="132" y1="160" x2="158" y2="160" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray2)"/>
+  <line x1="242" y1="160" x2="268" y2="160" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray2)"/>
+  <line x1="372" y1="160" x2="398" y2="160" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray2)"/>
+  <line x1="492" y1="160" x2="518" y2="160" stroke="#757575" stroke-width="1.5" marker-end="url(#arrowGray2)"/>
+
+  <!-- T4 akson animasyonu -->
+  <circle r="5" fill="#00695c">
+    <animate attributeName="cx" values="320;445;580" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="220;220;220" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="320" y="245" text-anchor="middle" font-size="9" fill="#00695c">T4 aksonu</text>
+  <text x="510" y="245" text-anchor="middle" font-size="9" fill="#00695c">→ lobula plate'e</text>
+
+  <text x="340" y="280" text-anchor="middle" font-size="10" fill="#424242">
+    T4 ve T5 hücrelerinin gövdeleri MEDULLA'da, ama uzantıları LOBULA PLATE'e gidiyor
+  </text>
+  <text x="340" y="298" text-anchor="middle" font-size="10" fill="#424242">
+    Hareket bilgisi lobula plate'te LPTC nöronları tarafından hesaplanıyor
+  </text>
+</svg>
+<p class="aciklama">
+T4/T5 nöronları <b>medulla</b> katmanında bulunuyor, ama sinyalleri <b>lobula plate</b>'e gidiyor. Hareket yönü orada hesaplanıyor. <b>B testinin bulgusu:</b> T4a'dan lobula plate'e 145 bağlantı var (✓), ama lobula plate'ten descending nöronlara doğrudan geçiş görünmüyor. Bu yüzden bilgi çıkışa <b>ulaşabilir, ama dolaylı yoldan</b>.
+</p>
+</div>
+
+<!-- ============================================ -->
+<!-- KART 5: Dalga uyaranı animasyonu -->
+<!-- ============================================ -->
+<div class="card">
+<h2>5. Dalga uyaranı — testimizin kalbi</h2>
+<svg width="680" height="380" viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1 L8 5 L2 9" fill="none" stroke="#1565c0" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1 L8 5 L2 9" fill="none" stroke="#c62828" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- ÜST: İLERİ DALGA -->
+  <text x="30" y="30" font-size="13" font-weight="bold" fill="#1565c0">İLERİ DALGA (T4a)</text>
+  <text x="30" y="46" font-size="10" fill="#616161">x_min → x_max (soldan sağa)</text>
+
+  <!-- Retina çubuğu -->
+  <rect x="60" y="60" width="560" height="45" rx="8" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1"/>
+  <!-- Kolon çizgileri -->
+  <line x1="100" y1="60" x2="100" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="140" y1="60" x2="140" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="180" y1="60" x2="180" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="220" y1="60" x2="220" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="260" y1="60" x2="260" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="300" y1="60" x2="300" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="340" y1="60" x2="340" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="380" y1="60" x2="380" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="420" y1="60" x2="420" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="460" y1="60" x2="460" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="500" y1="60" x2="500" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="540" y1="60" x2="540" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="580" y1="60" x2="580" y2="105" stroke="#e0e0e0" stroke-width="0.5"/>
+
+  <!-- Dalga animasyonu: soldan sağa -->
+  <rect x="60" y="60" width="40" height="45" fill="#1565c0" opacity="0.7">
+    <animate attributeName="x" values="60;580;580" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0.7;0" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Alt yön oku -->
+  <line x1="80" y1="125" x2="600" y2="125" stroke="#1565c0" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="340" y="140" text-anchor="middle" font-size="10" fill="#1565c0">zaman →</text>
+
+  <!-- ORTA: AYIRICI -->
+  <line x1="40" y1="165" x2="640" y2="165" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="340" y="185" text-anchor="middle" font-size="10" fill="#616161" font-style="italic">
+    Aynı retina, aynı T4a nöronları — sadece sıra farklı
+  </text>
+
+  <!-- ALT: GERİ DALGA -->
+  <text x="30" y="215" font-size="13" font-weight="bold" fill="#c62828">GERİ DALGA (T4a)</text>
+  <text x="30" y="231" font-size="10" fill="#616161">x_max → x_min (sağdan sola)</text>
+
+  <rect x="60" y="245" width="560" height="45" rx="8" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1"/>
+  <line x1="100" y1="245" x2="100" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="140" y1="245" x2="140" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="180" y1="245" x2="180" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="220" y1="245" x2="220" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="260" y1="245" x2="260" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="300" y1="245" x2="300" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="340" y1="245" x2="340" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="380" y1="245" x2="380" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="420" y1="245" x2="420" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="460" y1="245" x2="460" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="500" y1="245" x2="500" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="540" y1="245" x2="540" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+  <line x1="580" y1="245" x2="580" y2="290" stroke="#e0e0e0" stroke-width="0.5"/>
+
+  <!-- Dalga animasyonu: sağdan sola -->
+  <rect x="580" y="245" width="40" height="45" fill="#c62828" opacity="0.7">
+    <animate attributeName="x" values="580;60;60" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0.7;0" dur="4s" repeatCount="indefinite"/>
+  </rect>
+
+  <line x1="80" y1="310" x2="600" y2="310" stroke="#c62828" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="340" y="325" text-anchor="middle" font-size="10" fill="#c62828">zaman →</text>
+
+  <text x="340" y="355" text-anchor="middle" font-size="11" fill="#212121" font-weight="bold">
+    Soru: Beyin bu iki durumu ayırt edebiliyor mu?
+  </text>
+  <text x="340" y="372" text-anchor="middle" font-size="10" fill="#616161">
+    Aynı nöron seti, aynı toplam aktivasyon — sadece zaman sırası ters
+  </text>
+</svg>
+<p class="aciklama">
+Bu, testimizin en kritik kısmı. Her iki durumda da <b>aynı T4a nöronları</b> uyarılıyor, <b>aynı sayıda nöron</b> ateşliyor. Tek fark: birinde soldan sağa, diğerinde sağdan sola. Eğer ağ çıkışta bu farkı yakalayabiliyorsa → <b>zaman-mekân işlemesi yapıyor</b>. Karıştırılmış kontrol ağı bunu yapamaz çünkü kolonlar arası uzamsal düzen bozulmuş.
+</p>
+</div>
+
+<!-- ============================================ -->
+<!-- KART 6: Test mantığı -->
+<!-- ============================================ -->
+<div class="card">
+<h2>6. Test nasıl çalışıyor? — Gerçek vs Karıştırılmış</h2>
+<svg width="680" height="320" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="340" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#212121">
+    Aynı uyaran iki ağa veriliyor, ikisinin de çıkışı okunuyor
+  </text>
+
+  <!-- SOL: GERÇEK AĞ -->
+  <text x="170" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#004d40">
+    GERÇEK AĞ
+  </text>
+  <text x="170" y="72" text-anchor="middle" font-size="10" fill="#00695c">
+    FlyWire kablolaması (139K)
+  </text>
+
+  <!-- Nöron grupları -->
+  <g>
+    <circle cx="90" cy="130" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="130" cy="130" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="90" cy="170" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="130" cy="170" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="90" cy="210" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="130" cy="210" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+  </g>
+
+  <g>
+    <circle cx="190" cy="130" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="230" cy="130" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="190" cy="170" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="230" cy="170" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="190" cy="210" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+    <circle cx="230" cy="210" r="14" fill="#e0f2f1" stroke="#00695c" stroke-width="1.5"/>
+  </g>
+
+  <!-- Düzenli bağlantılar -->
+  <line x1="104" y1="130" x2="176" y2="130" stroke="#00695c" stroke-width="1" opacity="0.6"/>
+  <line x1="104" y1="170" x2="176" y2="170" stroke="#00695c" stroke-width="1" opacity="0.6"/>
+  <line x1="104" y1="210" x2="176" y2="210" stroke="#00695c" stroke-width="1" opacity="0.6"/>
+  <line x1="144" y1="140" x2="176" y2="170" stroke="#00695c" stroke-width="1" opacity="0.6"/>
+  <line x1="144" y1="200" x2="176" y2="170" stroke="#00695c" stroke-width="1" opacity="0.6"/>
+
+  <!-- Çıkış -->
+  <rect x="90" y="245" width="140" height="35" rx="6" fill="#004d40" stroke="#004d40"/>
+  <text x="160" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="white">ÇIKIŞ: düzenli</text>
+
+  <line x1="110" y1="225" x2="120" y2="243" stroke="#00695c" stroke-width="1"/>
+  <line x1="150" y1="225" x2="160" y2="243" stroke="#00695c" stroke-width="1"/>
+  <line x1="190" y1="225" x2="180" y2="243" stroke="#00695c" stroke-width="1"/>
+  <line x1="230" y1="225" x2="210" y2="243" stroke="#00695c" stroke-width="1"/>
+
+  <!-- SAĞ: KARIŞTIRILMIŞ AĞ -->
+  <text x="510" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#c62828">
+    KARIŞTIRILMIŞ AĞ
+  </text>
+  <text x="510" y="72" text-anchor="middle" font-size="10" fill="#c62828">
+    Aynı ağırlıklar, rastgele hedefler
+  </text>
+
+  <g>
+    <circle cx="430" cy="130" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="470" cy="130" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="430" cy="170" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="470" cy="170" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="430" cy="210" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="470" cy="210" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+  </g>
+
+  <g>
+    <circle cx="530" cy="130" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="570" cy="130" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="530" cy="170" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="570" cy="170" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="530" cy="210" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+    <circle cx="570" cy="210" r="14" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+  </g>
+
+  <!-- Rastgele bağlantılar (çapraz, kaotik) -->
+  <line x1="104" y1="130" x2="176" y2="210" stroke="#c62828" stroke-width="1" opacity="0.5"/>
+  <line x1="144" y1="130" x2="176" y2="130" stroke="#c62828" stroke-width="1" opacity="0.5"/>
+  <line x1="104" y1="170" x2="176" y2="130" stroke="#c62828" stroke-width="1" opacity="0.5"/>
+  <line x1="144" y1="170" x2="176" y2="210" stroke="#c62828" stroke-width="1" opacity="0.5"/>
+  <line x1="104" y1="210" x2="176" y2="170" stroke="#c62828" stroke-width="1" opacity="0.5"/>
+
+  <!-- Çıkış -->
+  <rect x="430" y="245" width="140" height="35" rx="6" fill="#c62828" stroke="#c62828"/>
+  <text x="500" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="white">ÇIKIŞ: karışık</text>
+
+  <line x1="450" y1="225" x2="460" y2="243" stroke="#c62828" stroke-width="1"/>
+  <line x1="490" y1="225" x2="500" y2="243" stroke="#c62828" stroke-width="1"/>
+  <line x1="530" y1="225" x2="520" y2="243" stroke="#c62828" stroke-width="1"/>
+  <line x1="570" y1="225" x2="550" y2="243" stroke="#c62828" stroke-width="1"/>
+
+  <!-- Karşılaştırma oku -->
+  <text x="340" y="280" text-anchor="middle" font-size="11" font-weight="bold" fill="#212121">
+    ← Karşılaştır →
+  </text>
+  <text x="340" y="300" text-anchor="middle" font-size="10" fill="#424242">
+    Gerçek ağ yönü ayırt edebiliyorsa, karıştırılmış ağ edemiyorsa → <tspan font-weight="bold" fill="#004d40">YAPI İŞLİYOR</tspan>
+  </text>
+</svg>
+<p class="aciklama">
+Aynı uyaran (ileri/geri dalga) iki ağa da veriliyor. <b>Gerçek ağ</b> FlyWire'ın gerçek kablolamasını kullanıyor. <b>Karıştırılmış ağ</b> aynı ağırlıkları kullanıyor ama hedefler rastgele karıştırılmış — yani "kim kime bağlı" bilgisi bozulmuş.<br><br>
+Eğer gerçek ağ yönü ayırt edebiliyor, karıştırılmış ağ edemiyorsa → <b>sinek beyninin kablolaması işe yarıyor</b> demektir. Eğer ikisi de aynı sonucu veriyorsa → bu görevde yapı önemli değil.
+</p>
+</div>
+
+</body>
+</html>

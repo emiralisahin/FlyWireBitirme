@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\emira\Desktop\bitirme\flysim\job.py", line 54, in <module>
+    main(Path(sys.argv[1]))
+  File "C:\Users\emira\Desktop\bitirme\flysim\job.py", line 41, in main
+    r = run("vision", cfg, record=bool(job["record"]), verbose=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\flysim\sim.py", line 96, in run
+    world.step(steer.left_amp, steer.right_amp)
+  File "C:\Users\emira\Desktop\bitirme\flysim\world.py", line 101, in step
+    self.controller.step(np.array([[left_amp], [right_amp]]))
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\examples\locomotion\turning_controller.py", line 455, in step
+    obs, reward, terminated, truncated, info = super().step(action)
+                                               ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\simulation.py", line 451, in step
+    obs, reward, terminated, truncated, info = super().step({key: action})
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\simulation.py", line 224, in step
+    obs_, reward_, terminated_, truncated_, info_ = fly.post_step(self)
+                                                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\fly.py", line 1378, in post_step
+    obs = self.get_observation(sim)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\flygym_gymnasium\fly.py", line 1196, in get_observation
+    ].copy()
+      ^^^^^^
+KeyboardInterrupt
+  [vision] bearing table d=2: 54 points, left eye sees -18..141 deg, monotonic=True
+  [vision] bearing table d=3: 53 points, left eye sees -15..141 deg, monotonic=False
+  [vision] bearing table d=5: 51 points, left eye sees -12..141 deg, monotonic=False
+  [vision] bearing table d=8: 26 points, left eye sees -12..138 deg, monotonic=False
+  [vision] distance table: d=1.0..12, area at 0deg: 57505 -> 609

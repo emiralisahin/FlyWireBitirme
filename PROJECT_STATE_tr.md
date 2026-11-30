@@ -1,0 +1,160 @@
+# flysim: Final state as of 2026-11-30
+
+Bu dosya oturum-devam (session-resume) belgesidir: ne yapıldı, ne bulundu, ne bırakıldı, nasıl çalıştırılır, sırada ne var.
+Ayrıntılar ve tablolar `README.md` içinde; ham sayılar `outputs/` altında (her sayı bir dosyaya bağlı). Eski uzun notlar: `docs/README_latest_experiments_before_restore.md`.
+
+## 1. Proje özeti (README ile aynı)
+
+flysim connects a leaky-integrate-and-fire (LIF) model of the FlyWire connectome (139,255 neurons) to a FlyGym/MuJoCo walking fly.
+The brain steers the fly toward a light (phototaxis).
+Looming (an object expanding toward the fly) is handled by an explicit front-end, because the connectome itself only passes the looming signal through with a delay and cannot separate it from noise.
+The front-end uses radial opponency, so that sideways motion is not mistaken for approach, and a hybrid trigger that detects on a cumulative channel and releases on a rate channel.
+In the simulator the fly avoids every collision of a verified looming test (0/10, against 9/10 without the reflex), at the cost of a 217 ms detection latency.
+On real phone footage the front-end separates an approach from sideways motion by about 5.8x; this is preliminary support (one phone, one session, three takes), not a full validation.
+There is no real robot yet.
+
+(TR: FlyWire konnektom LIF beyni FlyGym sineğini ışığa yönlendirir; looming (üstüne gelen nesne) için konnektom yalnızca gecikmeli iletim yaptığından açık (explicit) bir front-end kullanılır.)
+
+## 2. Durum tablosu (README ile aynı)
+
+| bölüm | durum | kanıt |
+|---|---|---|
+| Fototaksi (W matrisi + LIF + ridge decoder) | tamam | kapalı döngü, 8 başlangıç yönünün hepsi durdu |
+| Hibrit looming refleksi (radial front-end + hibrit-B tetikleyici) | tamam, bölüm kapandı | simülatör 0/10, gerçek video B/H 5.84x (ön kanıt) |
+| Radial opponency | tamam | sentetik oran ortalama 4.88 (eski 1.66); gerçek telefon: destekleniyor, ön kanıt |
+| Simülatör çarpışma testi | tamam | hibrit B 0/10, kontrol 9/10, ilk freeze 217 ms |
+| Brain visualizer + demo paketi | tamam | `scripts/brain_viz.py`, `outputs/demo_for_advisor/` |
+| Gerçek videoda fototaksi | ENGELLİ | ışık algılayıcı duvar gradyanında tetikleniyor (39-100% kare) |
+| Kaçış refleksi (freeze 100 ms + kararlı atılma 0.15 m/s, varsayılan; geri yürüme duruyor) | tamam (atılma = fizik kestirmesi) | 0/10, clearance +1.63 (geri yürüme +0.88); BANC: DNp01 -> MDN yok (bölüm 11) |
+| Gerçek robot (mecanum araba) | başlamadı | sıradaki adım |
+
+## 3. Ne yapıldı (kronolojik, her deney bir satır)
+
+- 22 Kas: paket modüler hale getirildi (`flysim/`: config, brain, retinotopy, decoder, control, policies, vision, world, sim).
+- 22 Kas: ridge decoder + retinotopy gain / snapshot-uzunluğu taraması, bloklu held-out R2 (`outputs/decoder_sweep.csv`).
+- 22-23 Kas: vision modu (bearing + görünür boyuttan mesafe), hız yasası, PD terimi, kaçış manevrası, 8 başlangıç yönünden değerlendirme (`outputs/eval_v_head_*.txt`).
+- 29 Kas: descending neuron'lar hücre tipine eşlendi; 10-DN "turning-only" alt kümesi kapalı döngüde başarısız (oturum notu, `outputs/` içinde dosyası yok).
+- 29 Kas: looming'i konnektomda test (Reichardt front-end -> LC4/LPLC2 -> DNp01), NMDA 16 ayar, gürültü; sonuç: pass-through (`outputs/ablation`, `freeze`, `hybrid`).
+- 29 Kas: hibrit mimari (beyin fototaksi, front-end looming) ve temiz/kirli senaryo çarpışma testleri (`outputs/hybrid`).
+- 29 Kas: sentetik kamera replay + motion-inclusive eşik (`outputs/camera`, `outputs/calibration`); adaptive eşik denendi.
+- 29 Kas: webcam testleri: el/flashlight yaklaşması, siyah kağıt, H_clean (dirsek yayı), floor sweep, saturation mask, contrast normalization (`outputs/camera_real`).
+- 29 Kas: Exp 1 (disk geometri/kontrast) ve Exp 1b (genişleme/öteleme seçiciliği): eski front-end seçici değil.
+- 29 Kas: radial opponency tasarımı ve testi (`flysim/looming_radial.py`).
+- 29 Kas: iPhone 17 kurulumu (sabit kağıt, hareketli kamera): `H_clean_v2` temiz baseline, C, B_med x3 (`outputs/camera_real/raw_paper_phone`).
+- 29 Kas: FOV duyarlılığı ve çapraz kontrol (`hfov_sensitivity.csv`, `exp_fov_*.txt`).
+- 29 Kas: Fly Rig Anatomy karşılaştırması: MDN girdileri (PVLP141 yolu), LC4/LPLC2 ayrımı, median/coherence/120 ms, kombinasyon testi (`outputs/related_work`).
+- 29 Kas: hibrit-B tetikleyici (`HybridFreezeTrigger`) ve `sim_hybrid.run_hybrid(trigger=...)`.
+- 29-30 Kas: simülatör çarpışma testi (50 deneme, `outputs/hybrid_b`), gecikme analizi (`latency_analysis.txt`).
+- 29-30 Kas: brain visualizer (`scripts/brain_viz.py`) ve danışman demo paketi (3 demo, `outputs/demo_for_advisor`).
+- 30 Kas: README ve bu dosya son kez yazıldı; sayılar CSV/log dosyalarıyla çapraz kontrol edildi.
+
+## 4. Ne bulundu (anahtar sonuçlar)
+
+- Konnektom looming için gecikmeli pass-through: DNp01 ~61 ms vs doğrudan 10 ms; gürültüde 24/24 yanlış pozitif; NMDA 16 ayar işe yaramadı (AUC 0.52-0.62).
+- Strategy B (saf T4/T5): 6,243 T4 + 6,002 T5 matriste var, ama tekdüze LIF'te yön seçici gecikme yok; denenmedi.
+- loom -> MDN: DNp01/02/04/11 -> MDN yok; LC4/LPLC2 -> PVLP141 -> MDN anatomik olarak var (özet yol ağırlığı ~66.9k, sinaps sayısı DEĞİL), LIF'te sessiz (PVLP141 MDN'nin eksitatör girdisinin %1.6'sı, MDN 0-38 Hz). Neden: nokta-nöron sadeleştirmesi mi gerçek bağlantı mı, bilinmiyor. Biyolojik yokluk kanıtı DEĞİL; dendritik hesaplama gelecek hipotezi, sonuç değil.
+- Eski front-end seçici değil: genişleme/öteleme 0.82-2.53 (ortalama 1.66). Radial: 2.95-7.91 (ortalama 4.88); öteleme sinyali 1.8-6.6x (medyan 2.9x) düşer, genişleme aynı (0.89-1.07x).
+- Gerçek veride kontrast belirleyici: soluk disk (+0.05) gerçek elin zayıf yanıtını yeniden üretir; siyah kağıt 6-10x daha güçlü.
+- Telefon (ön kanıt): B_med / H_clean_v2 = 0.77x eski, 3.18x radial rate, 5.84x kümülatif kanal (en kötü take 3.12x); webcam B/A 4.88x.
+- Hibrit B: kümülatif ayrım + hız kanalı serbest bırakma + hız teyidiyle yeniden tetikleme: korumasız genişleme <= 0.03 s, en uzun freeze 2.0 s.
+- Simülatör: hibrit B 0/10 çarpışma (kontrol 9/10), clearance +0.61 (eski freeze +1.52), ilk freeze 217 ms (eski 27 ms).
+- Gecikme nedeni: radial kanallar küçük/uzak diske zayıf yanıt verir. 10 yörünge ortalaması: t=0.1 s'de eski sinyal rate kanalının 13 katı, tepe noktasında 2.7 katı; eşik geçişleri 28 / 104 / 206 ms (eski / rate / kümülatif).
+- Fototaksi ışık algılayıcı (arka plandan >= 0.05 parlak kolon) gerçek duvarda yanlış tetikleniyor: ışıksız 5 telefon klibinde karelerin %39-100'ü.
+- Fototaksi kapalı döngü: 8 başlangıç yönünün hepsi durdu (son mesafe 1.12-1.25); decoder gain 12 / 200 adım: R2 0.84, işaret %94.
+- hfov 65-70 derece: telefon B/H radial 3.57x -> 2.57x; en kötü take 70 derecede 1.69x (2x altı).
+
+## 5. Ne bırakıldı (nedenleriyle)
+
+- median pooling: webcam B/A 4.55x -> 2.72x düştü.
+- coherence gate (>%70): B/H 1.48x, 2/3 take; 1-D kolonlarda ~3 aktif kolon, oran kuantize, statik sahne gerçek yaklaşmayla aynı (0.63 vs 0.67).
+- saturation mask: gerçek hareketli ışık sinyalini büyüttü (A 7.2e-3 -> 1.59e-2).
+- adaptive eşik: soğuk başlangıçta yanlış freeze, asla azalmaz, olaydan sonra 2.9e-2'de kalır.
+- contrast normalization: siyah kağıtta yardımcı, soluk el kliplerinde zararlı; opsiyonel bayrak, son tetikleyicide yok; floor 0.03 kaldı.
+- saf kümülatif tetikleyici: freeze çok uzun (en uzun 3.8 s; simülatörde koşu sonunda hâlâ donuk).
+- hibrit A (birebir): korumasız genişleme (B_med_3: 0.5 s freeze, 1.8 s korumasız).
+- rate-crossing ile tespit: eklenmedi (gecikme/ayrım takası), robotta gecikme sorunsa yeniden bakılacak.
+- Strategy B ve "10-DN turning" modeli: denenmedi / başarısız.
+
+## 6. Dosyalar ve klasörler
+
+- `flysim/`: brain, retinotopy, decoder, control, policies, world, vision, sim, sim_hybrid, looming (eski front-end, DONDURULDU), looming_radial (radial + hibrit trigger), camera_replay, calibration, config.
+- `scripts/`: brain_viz, collision_test, make_demo_video, make_flygym_demo, convert_phone, record_clips / record_bh / record_paper, camera_replay, sweep_decoder, probe_* (eski).
+- `outputs/`: ablation, freeze, hybrid, hybrid_b, camera, camera_real (raw, raw_paper, raw_paper_phone, exp_*.py/.txt/.csv), calibration, related_work, brain_viz, demo_for_advisor (01_synthetic, 02_real_video, 03_flygym, README_DEMO.md, demo_results.txt).
+- `data/` (W.npz, annotation dosyaları), `models/` (decoder pkl), `docs/` (eski README sürümleri), `README.md`, bu dosya.
+- Donmuş kod: `sim.py`, `flysim/looming.py` (hiç değiştirilmedi); `sim_hybrid.py`, `looming_radial.py`, `brain_viz.py` danışman sunumu için donduruldu.
+
+## 7. Nasıl çalıştırılır
+
+- `python -m flysim.looming_radial` — self-check.
+- `python scripts/collision_test.py --trials 5 --cases control,freeze,hybrid_b` — çarpışma testi (~35 sn/deneme).
+- `python scripts/brain_viz.py` — canlı görselleştirici (`--record` GIF/MP4).
+- `python scripts/make_demo_video.py` / `python scripts/make_flygym_demo.py --clips loom,phototaxis,control` — demo 2 / demo 3.
+- `python scripts/convert_phone.py` — iPhone .MOV -> analiz mp4 (HLG tone-map, 30 fps, 640x360).
+- `python -m flysim.calibration --synth` / `--real <klasör> --hfov 60` — eşik kalibrasyonu.
+- `sim_hybrid.run_hybrid(mode, ..., trigger='hybrid_b'|'cumulative'|'rate'|'freeze')`.
+
+## 8. Bilinen sınırlamalar
+
+- Gecikme: hibrit B 217 ms, eski tetikleyici 27 ms; clearance +0.61 vs +1.52 (kabul edildi).
+- Gerçek-dünya kanıtı ön kanıt: tek telefon, tek seans, 3 yaklaşma (yavaş-orta hız, kenar hızı 1-5 deg/s), telefonda hareketli ışık yok, baseline farklı seans.
+- Eşikler kamera/ışık/gürültü başına; FOV tahmini (webcam 60 varsayım, iPhone 67 spesifikasyon; 68.2 çapraz kontrol).
+- Fototaksi ışık algılayıcı gerçek videoda kullanılamaz (yukarıda); demo 2'de dönüş 0 gösterilir.
+- 1-D temsil: yükseklik ezilir, kamera 72 kolonun 12-24'ünü kapsar; kısmen görüş dışı nesne bir kenarı kaybeder.
+- LIF nokta-nöron modeli: looming'i konnektom hesaplamıyor, loom -> MDN sessiz.
+- Çarpışma testi: temiz sahne, tek senaryo, clearance toraks merkezinden, R tarafı kontrolü zayıf (4/5 çarpışma, ortalama -0.05); disk sanal.
+- Gerçek zaman: snapshot ~64 ms (GPU), görselleştirici 12-18 fps.
+
+## 9. Sıradaki adımlar
+
+1. Mecanum araba entegrasyonu: canlı kamera -> radial front-end + hibrit-B tetikleyici; gecikme ve eşik kalibrasyonu robotta ölçülecek.
+2. Fototaksi ışık algılayıcısını düzelt (mutlak parlaklık / doygunluk veya yerel arka plana göre kontrast); gerçek videoda doğrula. Bu, rastgele gerçek videoda fototaksi için ön koşul.
+3. (Opsiyonel) Gecikme sorunsa rate-crossing ile tespit veya eşik taraması; ayrımdan ödün verir.
+4. (Opsiyonel) Telefonda hareketli ışık (A) ve yavaş/hızlı yaklaşma (B_slow, B_fast, hızlı yanal baseline) klipleri.
+
+## 10. Açık sorular
+
+- A (hareketli ışık) ayrımı telefonda da geçerli mi? (Şu an yalnızca webcam: B_avg/A 4.55-4.88x.)
+- Hız bağımlılığı: yavaş ve hızlı yaklaşmada kümülatif kanal ne yapar? Hızlı yanal baseline lazım.
+- Gecikme azaltma: ayrımdan ne kadar ödün vererek 217 ms nereye iner?
+- Robotta eşikler kamera ve ışıkla ne kadar değişir; otomatik kalibrasyon mümkün mü? (adaptive eşik tek başına çözmedi.)
+- PVLP141 yolunun LIF'te sessizliği model sadeleştirmesinden mi, bağlantıdan mı?
+- H_clean_v2 kayıt mesafesi doğrulanmadı (FOV çapraz kontrolü bunu bekliyor).
+
+## 11. Kaçış refleksi, BANC kontrolü, fizik alternatifleri (30 Kas)
+
+### Kaçış refleksi: irkilme -> kararlı atılma (30 Kas'tan beri VARSAYILAN; `backward` ve `freeze` karşılaştırma için duruyor)
+
+`run_hybrid(..., escape="jump")` (`flysim/sim_hybrid.py`) artık varsayılan ("kararlı atılma"). İlk hibrit-B tetiklemesi sabit bir dizi başlatır: 100 ms freeze (irkilme), sonra 100 ms boyunca sinek gövdesine tehditten uzağa, yataydan 15° yukarı, 0.15 m/s hız verilir ve açısal hızı sıfırlanır (bacaklar boşta), sonra normal arbitrasyon. Seçenekler: `escape="backward"` (100 ms freeze + 500 ms geri yürüme, -0.5), `escape="freeze"` veya `None` (eski sadece-freeze hibrit B), `"jump_fast"` (2.0 m/s), `"swerve"`, `"swerve90"`, `"swerve90_fast"`.
+
+ÖNEMLİ: atılma bir fizik kestirmesidir, kas modeli değil; FlyGym'de uçuş yoktur: derlenmiş modelde 48 aktüatör var, hepsi bacak eklemi, kanat eklemi yok (kanat mesh'leri kozmetik, contype 0). Serbest eklemin gövde hızı 100 ms boyunca üzerine yazılır; kalkış/iniş dinamiği yoktur. Geçmiş: ilk sürüm (0.3 m/s, 45°) sineği yaklaşık 40 mm uzağa fırlatıp kaydırdı; 15°'de yapılan tarama 0.3 m/s'nin toraksı hâlâ 36-40° yatırdığını (30-41 mm), 0.2 m/s'de 19-26°, 0.15 m/s'de 13-15° (8-9 mm), 0.1 m/s'de 8° (2-5 mm) olduğunu gösterdi; bu yüzden 0.15 m/s seçildi (tek denemeler; `tilt_deg` artık hibrit logunun sütunu). Kararlı atılma testi (`outputs/escape4/`, 5+5 deneme): toraks eğimi ortalama maksimum 15.5° (en kötü 18.4°), son eğim <= 6.5°, başlangıçtan en büyük sapma 17 mm, fizik hatası yok. Simülatör tehdidin yerini bilir; robotun yönü tahmin etmesi gerekir. Demo 3 `03a_loom_jump.mp4` aynı atılmayı sinekle birlikte hareket eden kamerayla gösterir (tek koşu: min. clearance +2.21, çarpışma yok, sinek ışığa 0.69 kala durur).
+
+### BANC kontrolü (`scripts/banc_analysis.py`, `outputs/banc/banc_report.txt`; data/banc: beyin + VNC, 158,262 nöron)
+
+Sayılar tüm nöropiller üzerinden sinaps toplamıdır (kenar listesinde kenar başına en az 3 sinaps); DNp01 = 2 nöron (her tarafta bir), MDN = 4, motor = 805.
+
+| soru | BANC |
+|---|---|
+| DNp01 -> MDN doğrudan | **0 sinaps**; 2 sıçramalı DNp01 -> X -> MDN de **0** |
+| DNp01 en büyük hedefler (sinaps) | GFC3 43, GFC4 40, IN18B034 21, GFC2 21, IN06B008 21, AN18B053 18, PSI 15, TTMn 13; DNp11 var ama zayıf (7) |
+| DNp01 -> motor doğrudan | **28 sinaps**: PSI 15, TTMn 13 |
+| MDN -> motor doğrudan | **0 sinaps**; 181 ara nöron üzerinden 2 sıçramada 427 motor nörona ulaşır (çoğu bacak) |
+| LC4 / LPLC2 -> DNp01 | 71 / 403 sinaps; -> MDN doğrudan: 0 / 0 |
+| PVLP141 -> MDN | 34 sinaps; PVLP141 -> DNp01: 0 |
+
+Sonuç: **BANC v888 (beyin + VNC) FAFB'yi doğrular.** İki veri setinde de DNp01 -> MDN sinapsı yoktur (doğrudan ve iki sıçramalı 0); LIF modelinin MDN'e sessizliği konnektom düzeyinde bir yokluktur, beyin-only veri seti sınırlaması değildir. DNp01 bunun yerine GFC3/GFC4'ü ve doğrudan TTMn'yi (13 sinaps; sıçrama kası motor nöronu) ve PSI'yi (15; BANC'ta 'motor' diye etiketli, klasik olarak dev-lif yolunun interneuronu) sürer; yani geri yürümeyi değil kalkış yolunu. Dikkat: bunlar bağlantı sayılarıdır, işlev değil.
+
+### Fizik alternatifleri (taraf başına 5 deneme, doğrulanmış senaryo; `outputs/escape/`, `escape2/`, `escape3/`)
+
+| grup | çarpışma | ort. min clearance | en kötü | not |
+|---|---|---|---|---|
+| sadece freeze (hibrit B) | 0/10 | +0.61 | +0.33 | |
+| freeze + geri yürüme | 0/10 | +0.88 | +0.33 | yürüyen sinekle en iyi sonuç |
+| 90° kaçış | 9/10 | -0.74 | -1.90 | |
+| 180° kaçış | 9/10 | -1.11 | -2.07 | 0.5 s'de yalnızca 75° döner |
+| 90° kaçış, hız 1.5 | 8/10 | -0.68 | -2.71 | hız 1.5 kararlı ama çözmüyor |
+| sıçrama 2.0 m/s, freeze YOK (`jump_fast`) | 0/10 | +2.05 | +1.73 | 4/10 koşuda fizik çöktü (mjWARN_BADQACC) |
+| sıçrama 0.3 m/s, freeze YOK | 0/10 | +2.32 | +1.37 | tarihsel |
+| freeze 100 ms + sıçrama 0.3 m/s, 45° (önceki varsayılan) | 0/10 | +1.77 | +1.24 | `outputs/escape3/`; sinek ~40 mm fırladı ve kaydı |
+| **freeze 100 ms + kararlı atılma 0.15 m/s, 15°, dönüşsüz (varsayılan `jump`)** | 0/10 | **+1.63** | +0.67 | `outputs/escape4/`; eğim <= 18°, fizik hatası yok |
+
+Yorum: yürüyen sinekle elde edilen en iyi sonuç geri yürümedir; sıçrama satırları onunla kıyaslanamaz (yukarıdaki uyarı). Kaçışlar başarısız, çünkü yürüyen sinek olduğu yerde dönemez (min dönüş yarıçapı 3.4) ve önündeki tehdide doğru gitmeye devam eder. Sınırlar: tek senaryo, disk 0.55 s'de kaybolur (clearance yalnızca o ana kadar ölçülür), anlamlılık testi yok.

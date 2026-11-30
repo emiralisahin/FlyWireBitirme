@@ -1,0 +1,5 @@
+C          : contrast of the brightest column above the held background: median 0.079, max 0.080; frames above the 0.05 gate: 100%
+H_clean_v2 : contrast of the brightest column above the held background: median 0.070, max 0.085; frames above the 0.05 gate: 96%
+B_med_1    : contrast of the brightest column above the held background: median 0.044, max 0.074; frames above the 0.05 gate: 42%
+B_med_2    : contrast of the brightest column above the held background: median 0.063, max 0.072; frames above the 0.05 gate: 100%
+B_med_3    : contrast of the brightest column above the held background: median 0.022, max 0.075; frames above the 0.05 gate: 39%

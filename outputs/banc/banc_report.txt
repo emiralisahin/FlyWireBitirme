@@ -1,0 +1,72 @@
+edges 3,037,361 (min syn_count 3), DNp01 2, MDN 4, motor 805
+
+1. DNp01 -> MDN direct: 0 synapses, 0 edges
+
+2. DNp01 top downstream targets (by cell type):
+    post                          cls  syn  n_neurons
+    GFC3 ventral_nerve_cord_intrinsic   43          7
+    GFC4 ventral_nerve_cord_intrinsic   40          6
+IN18B034 ventral_nerve_cord_intrinsic   21          2
+    GFC2 ventral_nerve_cord_intrinsic   21          2
+IN06B008 ventral_nerve_cord_intrinsic   21          2
+AN18B053                    ascending   18          3
+     PSI                        motor   15          2
+    TTMn                        motor   13          2
+ AMMC-A1      central_brain_intrinsic   12          2
+IN11A010 ventral_nerve_cord_intrinsic    9          1
+IN11A001 ventral_nerve_cord_intrinsic    8          1
+   DNp11                   descending    7          1
+IN11A040 ventral_nerve_cord_intrinsic    7          1
+  CB3877      central_brain_intrinsic    7          2
+AN19B001                    ascending    7          1
+
+3. DNp01 -> motor direct: 28 synapses
+4. MDN -> motor direct: 0 synapses
+   MDN top targets:
+    post                          cls  syn  n_neurons
+IN03B015 ventral_nerve_cord_intrinsic  414          4
+AN07B017                    ascending  198          2
+IN03B019 ventral_nerve_cord_intrinsic  185          4
+  CB0172      central_brain_intrinsic  165          2
+   DNa13                   descending  156          4
+  CB0543      central_brain_intrinsic  144          2
+   DNg88                   descending  138          2
+IN07B010 ventral_nerve_cord_intrinsic  123          2
+   LBL40 ventral_nerve_cord_intrinsic  122          2
+ DNit013                   descending  111          2
+
+DNp01 -> X -> MDN (2-hop): intermediates 0 path weight sum(s1*s2) = 0
+
+DNp01 -> X -> motor (2-hop): intermediates 39 motor neurons reached 202 total s2 7317
+          s1    s2
+X                 
+IN06B008   3  1378
+IN18B034   3  1132
+PSI        4   956
+AN19B001   7   848
+IN11A001   4   700
+IN08B003   3   544
+GFC3       3   397
+GFC1       3   342
+
+LC4: 114 neurons; -> MDN direct 0; -> DNp01 direct 71
+
+LPLC2: 181 neurons; -> MDN direct 0; -> DNp01 direct 403
+
+PVLP141: 2 neurons; -> MDN direct 34; -> DNp01 direct 0
+
+MDN top inputs:
+pre
+CB0095      330
+DNit013     274
+LAL160      203
+LAL112      194
+AN06B012    192
+AN06B075    191
+LAL051      149
+LAL171      145
+
+MDN -> X -> motor (2-hop): intermediates 181 motor neurons reached 427 total s2 32749
+motor body part: {'abdomen': 168, 'front_leg': 139, 'middle_leg': 126, 'hind_leg': 126, 'wing': 64, 'neck': 49}
+DNp01->motor by type: {'PSI': 15, 'TTMn': 13}
+MDN 2-hop motor by body part: {'hind_leg': 16076, 'middle_leg': 7889, 'front_leg': 7420, 'abdomen': 620, 'wing': 281, 'neck': 259, 'proboscis': 46, 'antenna,scape': 38, 'antenna': 31, 'haltere': 21, 'uterus': 10, 'thoracic_abdominal': 3}

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\emira\Desktop\bitirme\backups\with_head_v1\flysim\job.py", line 54, in <module>
+    main(Path(sys.argv[1]))
+  File "C:\Users\emira\Desktop\bitirme\backups\with_head_v1\flysim\job.py", line 41, in main
+    r = run("vision", cfg, record=bool(job["record"]), verbose=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\backups\with_head_v1\flysim\sim.py", line 38, in run
+    brain = LIFBrain(cfg.lif)
+            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\backups\with_head_v1\flysim\brain.py", line 19, in __init__
+    W = sp.load_npz(DATA_DIR / "W.npz")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\scipy\sparse\_matrix_io.py", line 138, in load_npz
+    with np.load(file, **PICKLE_KWARGS) as loaded:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emira\Desktop\bitirme\venv_flygym\Lib\site-packages\numpy\lib\_npyio_impl.py", line 455, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\emira\\Desktop\\bitirme\\backups\\with_head_v1\\data\\W.npz'

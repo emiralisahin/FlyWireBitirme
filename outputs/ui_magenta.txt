@@ -1,0 +1,8 @@
+2026-11-23 02:38:29.422 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+form inputs: ['Light color', 'Light X', 'Light Y', 'Fly initial heading (deg)', 'Max run length (physics steps)']
+exceptions: [] errors: []
+status: ['Reached the light and stopped at step 7,450.']
+metrics: [('Start distance', '5.41'), ('Final distance (true)', '1.25'), ('Distance-estimate error', '6% median')]
+video file: ['run.mp4']
+after editing an input, result still shown: True | job still True
+progress bar replay: 170 updates; at 10/25/50/75/90% of run time -> 6% 26% 55% 87% 100%; final 100%

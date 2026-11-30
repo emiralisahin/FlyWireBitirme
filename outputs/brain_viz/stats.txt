@@ -1,0 +1,5 @@
+pipeline ready in 6 s on cuda: front-end radial (hybrid_b trigger, primary channel cum, rate tau 120 ms), hfov 120, freeze threshold 3.91e-04 (1.3 x max over moving light + static), DNp01 neurons 2, LC4+LPLC2 drive neurons 314, brain update every 3 frames
+[B] looming disc      6 s | looming avg max 5.82e-03 (14.9x threshold) | frozen 39% of frames | DNp01 max 998 Hz | phototaxis turn +0.00..+0.00 | command +0.00..+0.00 | speed 0.00..0.75
+[L] moving light     15 s | looming avg max 2.68e-04 (0.7x threshold) | frozen 0% of frames | DNp01 max 2 Hz | phototaxis turn -0.76..+1.00 | command -0.50..+0.50 | speed 0.50..0.75
+    light truth check: corr(turn, -sin(true bearing)) = +0.88, sign correct for |bearing| > 5 deg: 94%
+[S] static            1 s | looming avg max 3.07e-06 (0.0x threshold) | frozen 0% of frames | DNp01 max 0 Hz | phototaxis turn +0.00..+0.00 | command +0.00..+0.00 | speed 0.75..0.75

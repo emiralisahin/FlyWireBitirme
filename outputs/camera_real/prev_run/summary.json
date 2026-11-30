@@ -1,0 +1,58 @@
+{
+ "hfov_deg": 60.0,
+ "threshold_motion_inclusive": 0.015967688883753803,
+ "A": {
+  "timing": {
+   "fps": 30.04,
+   "nominal_fps": 30.04,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.28894806924243
+  },
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "adaptive_episodes": [],
+  "max_M_avg": 0.007200638937020373,
+  "frontend_ms_per_frame": 0.574955785038981,
+  "frontend_plus_brain_ms_per_frame": 67.68222437971387,
+  "frame_budget_ms": 33.288948069241016,
+  "turn_sign_matches_light_frac": 0.8205128205128205,
+  "turn_corr_with_minus_sin_azimuth": 0.5523862967448561
+ },
+ "B": {
+  "timing": {
+   "fps": 30.227999999999994,
+   "nominal_fps": 30.228,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.081910811169735
+  },
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "adaptive_episodes": [],
+  "max_M_avg": 0.011441058916778536,
+  "frontend_ms_per_frame": 0.7532078192143896,
+  "frontend_plus_brain_ms_per_frame": 69.03598353902927,
+  "frame_budget_ms": 33.081910811168456,
+  "turn_sign_matches_light_frac": 0.4090909090909091,
+  "turn_corr_with_minus_sin_azimuth": 0.16093435166417996
+ },
+ "C": {
+  "timing": {
+   "fps": 29.896,
+   "nominal_fps": 29.896,
+   "dropped": 0,
+   "n_gaps": 0,
+   "worst_gap_ms": 33.449290875033455
+  },
+  "freeze_episodes": 0,
+  "episodes_onset_duration_s": [],
+  "adaptive_episodes": [],
+  "max_M_avg": 6.705764806987742e-05,
+  "frontend_ms_per_frame": 0.6907841666058328,
+  "frontend_plus_brain_ms_per_frame": 70.10443916660734,
+  "frame_budget_ms": 33.44929087503345,
+  "turn_sign_matches_light_frac": 0.9715639810426541,
+  "turn_corr_with_minus_sin_azimuth": 0.005373076682382792
+ }
+}

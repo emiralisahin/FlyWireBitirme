@@ -1,0 +1,20 @@
+jump       L 0: min clearance +2.36 ok | freezes 2 first 155 ms, frozen 0.34 s, longest 0.24 s, released at 0.6 | 40 s
+jump       L 1: min clearance +1.57 ok | freezes 2 first 230 ms, frozen 0.25 s, longest 0.15 s, released at 0.585 | 37 s
+jump       L 2: min clearance +2.13 ok | freezes 2 first 190 ms, frozen 0.17 s, longest 0.10 s, released at 0.455 | 38 s
+jump       L 3: min clearance +1.69 ok | freezes 2 first 215 ms, frozen 0.30 s, longest 0.20 s, released at 0.615 | 37 s
+jump       L 4: min clearance +1.47 ok | freezes 2 first 240 ms, frozen 0.20 s, longest 0.10 s, released at 0.545 | 38 s
+jump       R 0: min clearance +1.74 ok | freezes 2 first 235 ms, frozen 0.24 s, longest 0.14 s, released at 0.575 | 37 s
+jump       R 1: min clearance +0.67 ok | freezes 2 first 340 ms, frozen 0.55 s, longest 0.45 s, released at 0.9850000000000001 | 34 s
+jump       R 2: min clearance +1.70 ok | freezes 2 first 235 ms, frozen 0.24 s, longest 0.14 s, released at 0.5800000000000001 | 37 s
+jump       R 3: min clearance +1.40 ok | freezes 2 first 280 ms, frozen 0.40 s, longest 0.30 s, released at 0.78 | 36 s
+jump       R 4: min clearance +1.59 ok | freezes 2 first 255 ms, frozen 0.26 s, longest 0.16 s, released at 0.615 | 38 s
+
+      collisions  trials  mean_min_clearance  worst_clearance  mean_frozen_s  mean_longest_s  mean_first_freeze_ms
+case                                                                                                              
+jump           0      10                1.63             0.67           0.30            0.20                237.50
+
+per side:
+           collisions  trials  mean_min_clearance
+case side                                        
+jump L              0       5                1.84
+     R              0       5                1.42

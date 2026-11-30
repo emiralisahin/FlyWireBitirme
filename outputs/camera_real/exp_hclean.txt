@@ -1,0 +1,15 @@
+FILE: 640x480, container fps 29.61, 741 frames, duration 25.0 s | capture.json: fps 29.61, worst read gap 357.1 ms | processed at 320x240
+
+SIGNAL MAX (after 0.5 s):  front-end | H_clean | old H | ratio new/old
+  old                1.08e-02 | 1.47e-02 | 0.73x   (peak at t=24.7s)
+  radial             2.31e-03 | 3.40e-03 | 0.68x   (peak at t=2.2s)
+  radial+norm(0.03)  4.54e-03 | 8.53e-03 | 0.53x   (peak at t=2.2s)
+  context (same front-ends): C 6.7e-05/5.1e-05/4.0e-05; A 7.2e-03/1.1e-03/1.1e-03; M 1.2e-02/1.7e-03/9.9e-04   [old/radial/radial+norm]
+
+static dark pixels excluded (head etc.): 0.0% of the image
+DARK-AREA FRACTION per frame: min 0.067, mean 0.148, max 0.257; (max-min)/mean = 129%; p5-p95 0.092-0.208; std/mean 26%
+MAIN COMPONENT share of the dark area: mean 0.96, min 0.51; frames with >1 sizeable dark blob (arm/sleeve): 2%
+BOUNDING BOX of the main dark region: x 23..302 of 320, y 25..223 of 240; fraction of frames touching an image edge: left 0%, right 0%, top 0%, bottom 0%
+PAPER SIZE: width 65..180 px (median 148), height 88..137 px (median 111); centre x range 94..236 px (travel 142 px of 320)
+DEPTH PROXY (log main-area growth rate, 1/s): mean -0.004, std 0.700, p95 |rate| 1.450, max |rate| 3.111; fraction of frames growing faster than +10%/s: 39%; area max/min (p5-p95) 2.57
+At the radial+norm(0.03) peak (t=2.2s): paper area growth -0.52/s, centre x 178, touches: L0 R0 T0 B0
