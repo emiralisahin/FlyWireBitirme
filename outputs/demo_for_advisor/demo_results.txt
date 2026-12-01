@@ -18,3 +18,15 @@ thresholds: cumulative 1.85e-04, rate 7.16e-04
 03c_control_collision: 10 s simulated in 664 s | min clearance -0.93 | collision True | first freeze None ms | freezes 0, frozen 0.00 s
 03b_phototaxis: 10 s simulated in 407 s | min clearance n/a | collision False | first freeze None ms | freezes 0, frozen 0.00 s | fly ends at [8.48 5.58], distance to the light 0.67
 (03b was run twice: the first run crashed after writing its video on a still-frame bug in the script, fixed; the numbers above are from the clean second run.)
+
+--- 1 Dec: all demos re-rendered with the 2.5D brain map (verbatim run output; Demo 3 numbers vary slightly between renders) ---
+[B] looming disc     98 s | looming avg max 5.82e-03 (14.9x threshold) | frozen 39% of frames | DNp01 max 998 Hz | phototaxis turn +0.00..+0.00 | command +0.00..+0.00 | speed 0.00..0.75
+[L] moving light     79 s | looming avg max 2.68e-04 (0.7x threshold) | frozen 0% of frames | DNp01 max 2 Hz | phototaxis turn -0.76..+1.00 | command -0.50..+0.50 | speed 0.50..0.75
+[S] static           60 s | looming avg max 3.07e-06 (0.0x threshold) | frozen 0% of frames | DNp01 max 0 Hz | phototaxis turn +0.00..+0.00 | command +0.00..+0.00 | speed 0.75..0.75
+02a_looming: B_med_1  8.4 s clip  freeze episodes (onset s, duration s): [(2.0, 2.03), (4.17, 0.87), (6.33, 0.17), (6.67, 0.1)]  frozen 39%  max cum 5.3x thr  max rate 4.0x thr
+02b_lateral: H_clean_v2  26.7 s clip  freeze episodes (onset s, duration s): []  frozen 0%  max cum 0.8x thr  max rate 0.8x thr
+02c_static: C  8.5 s clip  freeze episodes (onset s, duration s): []  frozen 0%  max cum 0.3x thr  max rate 0.2x thr
+03a_loom_jump: 10 s simulated in 471 s | min clearance +0.96 | collision False | first freeze 250 ms | freezes 2, frozen 0.27 s | fly ends at [3.52 2.5 ], distance to the light 0.69
+03b_phototaxis: 10 s simulated in 418 s | min clearance n/a | collision False | first freeze None ms | freezes 0, frozen 0.00 s | fly ends at [8.45 5.6 ], distance to the light 0.68
+03c_control_collision: 10 s simulated in 412 s | min clearance -0.97 | collision True | first freeze None ms | freezes 0, frozen 0.00 s | fly ends at [3.5  2.53], distance to the light 0.68
+04 webcam (--cam 1 --synthetic --auto-demo): 1 fire (sector +1.00), webcam_brain_map_demo_212722.mp4, 180 frames @10 fps, capture ~25 fps, scene check 0%

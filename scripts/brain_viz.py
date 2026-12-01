@@ -27,6 +27,7 @@ from matplotlib import transforms as mtransforms
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import cv2
+from flysim.brain_map import BrainMap, EscapeState, glow
 from flysim.camera_replay import Phototaxis, Pinhole, _bins, columns_from_neurons, edge_drive, neuron_azimuth, neuron_luminance
 from flysim.config import Config, DATA_DIR, WARMUP_STEPS
 from flysim.control import Steering
@@ -137,7 +138,7 @@ class Pipeline:
             h.update(left=0.0, right=0.0, speed=0.0, tcmd=0.0)
         self.k += 1
         o_ = f["avg"] if self.other == "rate" else f.get("cum"); loom2 = float(np.clip(o_ / (2 * self.thetas[self.other]), 0, 1)) if (o_ is not None and self.other in self.thetas) else float("nan")
-        return dict(t=t, img=img, act=act, avg=v_, loom=float(np.clip(v_ / (2 * self.theta), 0, 1)), loom2=loom2, frozen=bool(frozen), waiting=waiting, turn_raw=h["turn"], dn=h["dn"], peak=h["peak"],
+        return dict(t=t, img=img, act=act, avg=v_, loom=float(np.clip(v_ / (2 * self.theta), 0, 1)), loom2=loom2, frozen=bool(frozen), waiting=waiting, turn_raw=h["turn"], dn=h["dn"], cum=f["cum"], rate=f["avg"], peak=h["peak"],
                     tcmd=h["tcmd"], speed=h["speed"], bearing=h["bearing"], mode=mode, eye=eye,
                     az_true=float(self.scene.amp * np.sin(2 * np.pi * t / 6.0)) if mode == "L" else float("nan"))
 
@@ -163,10 +164,10 @@ class Pipeline:
 
 # ---------------------------------------------------------------- visualisation
 class Viz:
-    def __init__(self, pipe, mode="L", figsize=(11, 6.5)):
+    def __init__(self, pipe, mode="L", figsize=(15.5, 6.5)):
         self.p, self.mode, self.t, self.paused, self.tr = pipe, mode, 0.0, False, deque(maxlen=2 * FPS)
         for k in ("keymap.save", "keymap.quit", "keymap.yscale", "keymap.xscale", "keymap.fullscreen", "keymap.grid", "keymap.home", "keymap.back", "keymap.forward", "keymap.pan", "keymap.zoom"): plt.rcParams[k] = []
-        self.fig = plt.figure(figsize=figsize); gs = self.fig.add_gridspec(2, 2, hspace=0.32, wspace=0.18, left=0.06, right=0.96, top=0.89, bottom=0.10)
+        self.fig = plt.figure(figsize=figsize); gs = self.fig.add_gridspec(2, 3, hspace=0.32, wspace=0.16, width_ratios=[1, 1, 1.05], left=0.045, right=0.985, top=0.89, bottom=0.10)
         a1 = self.fig.add_subplot(gs[0, 0]); self.im1 = a1.imshow(np.full((H, W), BASE), cmap="gray", vmin=0, vmax=1, aspect="auto"); a1.set_xticks([]); a1.set_yticks([]); self.t1 = a1.set_title("Camera view (320×180)")
         a1.set_xlabel(f"fly's left ← → right   (hfov {pipe.a.hfov:.0f}°)", fontsize=8)
         sub = gs[0, 1].subgridspec(2, 2, hspace=0.45, wspace=0.12); self.hm, self.hax = {}, {}
@@ -178,10 +179,10 @@ class Viz:
                 self.hm[(typ, eye)] = ax.imshow(np.full((6, len(self.sel)), np.nan), cmap=cm, vmin=0, vmax=0.45 if typ == "16" else 0.5, extent=ext, aspect="auto")
                 ax.set_yticks([]); ax.set_xticks([60, 0, -60] if lim > 60 else [30, 0, -30]); ax.tick_params(labelsize=7); ax.set_ylabel("R1-6" if typ == "16" else "R7/R8", fontsize=8) if c == 0 else None
                 ax.set_title(f"{eye.upper()} eye", fontsize=8, pad=2) if r == 0 else None
-        self.fig.text(0.735, 0.955, "Retinotopic activity  (azimuth °, + = left; brightness ∝ neurons × activity)", ha="center", fontsize=10)
+        self.fig.text(0.47, 0.955, "Retinotopic activity  (azimuth °, + = left; brightness ∝ neurons × activity)", ha="center", fontsize=10)
         self.a3 = self.fig.add_subplot(gs[1, 0]); self.a3b = self.a3.twinx(); self.a3.set_title("Brain output (last 2 s)"); self.a3.set_xlim(-2, 0); self.a3.set_ylim(-1.15, 1.3); self.a3b.set_ylim(0, 1100)
-        self.l_turn, = self.a3.plot([], [], color="tab:blue", label="phototaxis turn (−1..1)"); self.l_loom, = self.a3.plot([], [], color="tab:orange", label=("looming: cumulative, LPLC2-like (0..1)" if pipe.chan == "cum" else "looming: rate, LC4-like (0..1)"))
-        self.l_frz, = self.a3.plot([], [], color="red", lw=5, label="freeze"); self.l_dn, = self.a3b.plot([], [], color="tab:green", label="DNp01 rate (Hz)")
+        self.l_turn, = self.a3.plot([], [], color="tab:blue", label="phototaxis turn (ridge decoder over all DNs, −1..1)"); self.l_loom, = self.a3.plot([], [], color="tab:orange", label=("looming: cumulative, LPLC2-like (0..1)" if pipe.chan == "cum" else "looming: rate, LC4-like (0..1)"))
+        self.l_frz, = self.a3.plot([], [], color="red", lw=5, label="freeze"); self.l_dn, = self.a3b.plot([], [], color="tab:green", label="DNp01 rate (Hz, LIF readout)")
         self.l_loom2, = self.a3.plot([], [], color="#e9a66a", ls="--", lw=1.1, label=("secondary: rate, LC4-like" if pipe.chan == "cum" else "secondary: cumulative, LPLC2-like")); self.a3.axhline(0.5, color="tab:orange", ls=":", lw=0.8); self.a3.set_xlabel("seconds ago", fontsize=8); self.a3.set_ylabel("turn (−1..1)   looming (0..1)", fontsize=8); self.a3b.set_ylabel("DNp01 (Hz)", color="tab:green", fontsize=8); self.a3.tick_params(labelsize=8); self.a3b.tick_params(labelsize=8)
         hh = self.a3.get_legend_handles_labels()[0] + self.a3b.get_legend_handles_labels()[0]; self.a3.legend(handles=hh, loc="lower left", fontsize=7, ncol=2, framealpha=0.85)
         a4 = self.fig.add_subplot(gs[1, 1]); self.a4 = a4; a4.set_xlim(0, 1.7); a4.set_ylim(0, 1); a4.set_aspect("equal", adjustable="box"); a4.set_xticks([]); a4.set_yticks([]); a4.set_title("Fly decision")
@@ -190,11 +191,13 @@ class Viz:
         self.tx_frz = a4.text(0.85, 0.50, "", ha="center", va="center", fontsize=28, fontweight="bold")
         self.fly = [a4.add_patch(patches.Ellipse((0, 0), 0.09, 0.19, fc="#8b5a2b")), a4.add_patch(patches.Circle((0, 0.12), 0.042, fc="#5c3a1a")), a4.add_patch(patches.FancyArrow(0, 0.16, 0, 0.09, width=0.011, head_width=0.045, head_length=0.04, fc="k", length_includes_head=True))]
         self.tx_wait = a4.text(0.85, 0.385, "", ha="center", va="center", fontsize=9, color="#c07000"); self.fly_c = (0.85, 0.13); ast = self.fig.add_axes([0, 0, 1, 0.045]); ast.axis("off"); self.tx_mode = ast.text(0.5, 0.35, "", ha="center", va="center", fontsize=9, color="gray", transform=ast.transAxes)
+        am = self.fig.add_subplot(gs[:, 2]); am.set_xticks([]); am.set_yticks([]); [sp.set_visible(False) for sp in am.spines.values()]; am.set_title("Brain map: FlyWire cell bodies (2.5D)", fontsize=10)
+        self.bmap = BrainMap((560, 520), inset=True); self.esc = EscapeState(); self.label = "SAFE"; self.im_map = am.imshow(np.zeros((520, 560, 3), np.uint8), aspect="equal")
         self.fig.canvas.mpl_connect("key_press_event", self.on_key)
 
     def enable_blit(self):
         """Live window only: mark every artist that changes per frame as animated so FuncAnimation(blit=True) redraws just those (a full redraw costs ~115 ms; animated artists are skipped by a normal draw, so the GIF/MP4 recorder must not use this)."""
-        art = [self.im1, self.t1, self.l_turn, self.l_loom, self.l_loom2, self.l_frz, self.l_dn, self.bar, self.tx_turn, self.tx_cmd, self.tx_spd, self.tx_frz, self.tx_wait, self.tx_mode, *self.fly, *self.hm.values(), *(self.hax[("16", e)].title for e in ("left", "right"))]
+        art = [self.im_map, self.im1, self.t1, self.l_turn, self.l_loom, self.l_loom2, self.l_frz, self.l_dn, self.bar, self.tx_turn, self.tx_cmd, self.tx_spd, self.tx_frz, self.tx_wait, self.tx_mode, *self.fly, *self.hm.values(), *(self.hax[("16", e)].title for e in ("left", "right"))]
         art += [sp for ax in self.hax.values() for sp in ax.spines.values()]
         for a in art: a.set_animated(True)
         self.animated = art
@@ -210,7 +213,7 @@ class Viz:
         if hasattr(self, "card_ax"): self.card_ax.set_visible(False)
 
     def set_mode(self, m):
-        if m != self.mode: self.mode = m; self.p.reset(); self.t = 0.0                 # fresh front-end / trigger / steering for the new scene
+        if m != self.mode: self.mode = m; self.p.reset(); self.esc = EscapeState(); self.t = 0.0                 # fresh front-end / trigger / steering for the new scene
 
     def on_key(self, ev):
         k = (ev.key or "").lower()
@@ -220,7 +223,7 @@ class Viz:
 
     def advance(self):
         if self.paused: return
-        s = self.p.step(self.mode, self.t); self.t += 1.0 / FPS; self.tr.append(s); self.state = s
+        s = self.p.step(self.mode, self.t); self.label = self.esc.update(s["t"], trig_frozen=s["frozen"]); self.t += 1.0 / FPS; self.tr.append(s); self.state = s
 
     def draw(self, s=None):
         s = s or self.state; self.im1.set_data(s["img"]); self.t1.set_text(f"Camera view (320×180) — {MODES[s['mode']]}")
@@ -230,10 +233,10 @@ class Viz:
             for sp in ax.spines.values(): sp.set_edgecolor("#00e000" if eye == more else "k"); sp.set_linewidth(3 if eye == more else 0.8)
             if typ == "16": ax.set_title(f"{eye.upper()} eye  ({tot[eye]:.3f}/neuron)" + (" ★" if eye == more else ""), fontsize=8, pad=2, color="#009000" if eye == more else "k")
         T = np.array([x["t"] for x in self.tr]) - s["t"]; g = lambda key: np.array([x[key] for x in self.tr], float)
-        self.l_turn.set_data(T, g("turn_raw")); self.l_loom.set_data(T, g("loom")); self.l_loom2.set_data(T, g("loom2")); self.l_dn.set_data(T, g("dn")); self.l_frz.set_data(T, np.where(g("frozen") > 0, 1.2, np.nan))
+        self.l_turn.set_data(T, g("turn_raw")); self.l_loom.set_data(T, g("loom")); self.l_loom2.set_data(T, g("loom2")); self.l_dn.set_data(T, g("dn")); th = self.p.thetas; self.im_map.set_data(cv2.cvtColor(self.bmap.render(s["t"], glow(s["rate"], th["rate"]), glow(s["cum"], th["cum"]) if "cum" in th else 0.0, float(np.clip(s["dn"] / 1000.0, 0, 1)), self.label), cv2.COLOR_BGR2RGB)); self.l_frz.set_data(T, np.where(g("frozen") > 0, 1.2, np.nan))
         tn = float(np.clip(s["tcmd"] / (self.p.cfg.control.turn_max * self.p.cfg.control.turn_gain), -1, 1)); n = int(round(abs(tn) * 4))
         self.tx_turn.set_text("TURN: " + ("·" if n == 0 else ("→" if tn > 0 else "←") * n)); self.tx_cmd.set_text(f"raw decoder {s['turn_raw']:+.2f}  →  command {s['tcmd']:+.2f}" + ("  (suppressed by freeze)" if s["frozen"] else ""))
-        self.bar.set_width(1.3 * s["speed"]); self.tx_spd.set_text(f"{s['speed']:.2f}"); self.tx_frz.set_text("FREEZE" if s["frozen"] else "GO"); self.tx_frz.set_color("red" if s["frozen"] else "green"); self.tx_wait.set_text("rate high - waiting to re-trigger" if s["waiting"] else "")
+        self.bar.set_width(1.3 * s["speed"]); self.tx_spd.set_text(f"{s['speed']:.2f}"); jmp = self.label == "JUMP"; self.tx_frz.set_text("JUMP" if jmp else "FREEZE" if s["frozen"] else "GO"); self.tx_frz.set_color("#e07000" if jmp else "red" if s["frozen"] else "green"); self.tx_wait.set_text("rate high - waiting to re-trigger" if s["waiting"] else "")
         tr = mtransforms.Affine2D().rotate_deg(-tn * 35).translate(*self.fly_c) + self.a4.transData
         for p in self.fly: p.set_transform(tr)
         self.tx_mode.set_text(f"mode: {MODES[s['mode']]}   t={s['t']:.1f}s   [{self.p.trigger_kind}] looming {self.p.chan} {s['avg']:.2e} / threshold {self.p.theta:.2e}   [L] light  [B] looming  [S] static  [Space] pause  [Q] quit" + ("   PAUSED" if self.paused else ""))

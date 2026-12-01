@@ -9,6 +9,7 @@ The loop replicates flysim.sim_hybrid.run_hybrid (geometric mode, same front-end
 Overlays: simulated time, FREEZE while the trigger is active, COLLISION once the clearance is negative. Rendering: mujoco.Renderer, offscreen, about 2 ms per frame.
 """
 import argparse, subprocess, sys, time
+import torch
 from pathlib import Path
 
 import cv2
@@ -24,12 +25,13 @@ from flysim.looming import ThreatDisc, observe
 from flysim.looming_radial import HybridFreezeTrigger, RadialLoomingFrontEnd
 from flysim.policies import GeometricPolicy
 from flysim.retinotopy import Retinotopy
+from flysim.brain_map import BrainMap, BrainReadout, EscapeState, glow
 from flysim.sim_hybrid import ESC_FREEZE_S, JUMP_S, JUMPS, HybridParams, _tilt, channel_thresholds
 from flysim.world import ArenaWithLight, World, _contact_placements
 from flygym_gymnasium import Fly
 from flygym_gymnasium.examples.locomotion import HybridTurningController
 
-FONT = cv2.FONT_HERSHEY_SIMPLEX; PW, PH, BANNER, FPS_OUT = 480, 360, 64, 30; SLOWMO_UNTIL, SLOWMO = 1.5, 3
+FONT = cv2.FONT_HERSHEY_SIMPLEX; PW, PH, MW, BANNER, FPS_OUT = 480, 360, 560, 64, 30; SLOWMO_UNTIL, SLOWMO = 1.5, 3
 
 
 class ArenaWithThreat(ArenaWithLight):
@@ -81,6 +83,8 @@ def run_clip(kind, seconds, out_dir):
     world = DemoWorld(light, center, cfg.sim.light_radius, cfg.sim.cpg_freq, cfg.sim.light_color); brain = LIFBrain(cfg.lif); retino = Retinotopy(brain, cfg.retino)
     policy = GeometricPolicy(brain, retino, load_or_train(RETINO_PATH, train_retinotopic, brain, retino)); steer = Steering(cfg.control)
     th_r, th_c = channel_thresholds(HybridParams(), ms); fe = RadialLoomingFrontEnd(dt_ms=ms, tau_ms=120.0); trig = None if kind == "control" else HybridFreezeTrigger(th_c, th_r, retrigger="rate"); rng = np.random.default_rng(0)
+    ro = BrainReadout(brain, cfg.lif.dt); bmap = BrainMap((MW, PH)); esc = EscapeState(); I_base = torch.zeros(brain.N, device=brain.dev); I_base[brain.inL] = brain.p.base_current; I_base[brain.inR] = brain.p.base_current
+    dn_hold, k_ctl, glows, label = 0.0, 0, (0.0, 0.0, 0.0), "SAFE"
     m, d = world.mj_m, world.mj_d; m.vis.map.zfar = 10.0; ren = mujoco.Renderer(m, PH, PW)   # default far plane (3 x extent) blanks the view beyond camera distance ~40 (tracking camera pulls back to 60)
     top = mujoco.MjvCamera(); top.type = mujoco.mjtCamera.mjCAMERA_FREE; side = mujoco.MjvCamera(); side.type = mujoco.mjtCamera.mjCAMERA_FREE
     mid = np.array([4.5, 3.0 if kind == "phototaxis" else 1.0, 0.0]); top.lookat[:] = mid; top.distance, top.azimuth, top.elevation = (30.0 if kind == "phototaxis" else 24.0), 90, -90
@@ -112,6 +116,10 @@ def run_clip(kind, seconds, out_dir):
             else:
                 dec = policy.decide(world); steer.update(dec.turn, world.dist_to_light(), dec.bearing); amps = (steer.left_amp, steer.right_amp)
             R = None if (threat is None or t > threat.t_end) else threat.r0 + (threat.r1 - threat.r0) * min(t / threat.t_grow, 1.0); world.set_threat(R)
+            k_ctl += 1
+            if k_ctl % 3 == 1: dn_hold = ro.dnp01(I_base, min(5.0 * f["cum"] / th_c, 12.0), 30)          # DNp01 readout (LIF run with current into LC4 + LPLC2), every 3rd control step, held in between
+            label = esc.update(t, frozen=frozen, jumping=jumping)                                         # the REAL flags of this loop (same arbitration as sim_hybrid), so the map is synced with the physics
+            glows = (glow(f["avg"], th_r), glow(f["cum"], th_c), float(np.clip(dn_hold / 1000.0, 0, 1)))
             if t >= next_t:
                 next_t += 1.0 / FPS_OUT; imgs = []
                 if kind == "loom":                                  # tracking camera: midpoint of fly and disc, pulls back as the fly jumps away (cap 60) so both stay visible
@@ -123,11 +131,11 @@ def run_clip(kind, seconds, out_dir):
                 if clr is not None: put(imgs[0], f"clearance {clr:+.2f}", (8, PH - 12), 0.5, (120, 220, 255))
                 if collided: put(imgs[0], "COLLISION", (PW // 2 - 110, PH // 2), 1.2, (60, 60, 255), 3)
                 if t < SLOWMO_UNTIL: put(imgs[1], f"slow motion x{1 / SLOWMO:.2f} until t={SLOWMO_UNTIL} s", (8, PH - 12), 0.45, (200, 200, 200))
-                ban = np.full((BANNER, PW * 2, 3), 20, np.uint8); put(ban, headline, (10, 26), 0.75, (255, 255, 255), 2); put(ban, expect, (10, 52), 0.47, (120, 220, 255))
-                frames.append((t, np.vstack([ban, np.hstack(imgs)])))
+                ban = np.full((BANNER, PW * 2 + MW, 3), 20, np.uint8); put(ban, headline, (10, 26), 0.75, (255, 255, 255), 2); put(ban, expect, (10, 52), 0.47, (120, 220, 255))
+                frames.append((t, np.vstack([ban, np.hstack(imgs + [bmap.render(t, glows[0], glows[1], glows[2], label)])])))
         try: world.step(*amps)
         except Exception as ex: print("simulation error:", ex); break
-    end_pos = world.fly_pos()[:2].round(2); end_dist = world.dist_to_light(); world.close(); size = (PW * 2, PH + BANNER); tmp = out_dir / f"_{name}_tmp.mp4"; vw = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"mp4v"), FPS_OUT, size)
+    end_pos = world.fly_pos()[:2].round(2); end_dist = world.dist_to_light(); world.close(); size = (PW * 2 + MW, PH + BANNER); tmp = out_dir / f"_{name}_tmp.mp4"; vw = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"mp4v"), FPS_OUT, size)
     card = title_card([("FlyGym physics demo", 1.1, 2), (headline, 0.75, 1), ("hybrid B trigger" if kind != "control" else "no escape reflex (control)", 0.65, 1), ("fly: FlyGym/MuJoCo, brain: FlyWire LIF; the disc is virtual (drawn)", 0.5, 1)], size)
     for _ in range(int(1.5 * FPS_OUT)): vw.write(card)
     for t, fr in frames:

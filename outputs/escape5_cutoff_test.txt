@@ -1,0 +1,1 @@
+forced 0.3 m/s @15deg, cutoff ON (30 deg): 8 trials | max tilt mean 55.0 (max 179.5) | cutoff fired 4/8 | mean min clearance +1.72

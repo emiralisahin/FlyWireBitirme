@@ -20,8 +20,10 @@ from flysim.calibration import episodes, read_real
 from flysim.camera_replay import Pinhole, columns_from_neurons, edge_drive, neuron_azimuth, neuron_luminance
 from flysim.looming import TH
 from flysim.looming_radial import HybridFreezeTrigger, RadialLoomingFrontEnd
+from flysim.brain_map import BrainMap, BrainReadout, EscapeState, glow
 
 SRC = Path("outputs/camera_real/raw_paper_phone"); HFOV = 67.0; PW, PH = 480, 270; BANNER = 74; FONT = cv2.FONT_HERSHEY_SIMPLEX; SKIP = 15
+RO = {}                                                                         # filled in main(): BrainReadout + tonic input for the DNp01 readout
 EXPECT = {"B_med_1": "approaching paper: expect FREEZE", "H_clean_v2": "lateral camera motion: expect NO freeze", "C": "static scene: expect NO freeze"}
 
 
@@ -49,8 +51,9 @@ def render(name, label, clip, th, thr_c, thr_r, th16, cols_idx, out_dir, fps_out
     trig = HybridFreezeTrigger(thr_c, thr_r, retrigger="rate"); fz, wait = [], []
     for i in range(len(gray)):
         f = trig.update(i / fps, C[i], R[i]); fz.append(f); wait.append((not f) and R[i] > thr_r)
+    ro, I_base, WU = RO["ro"], RO["I"], RO["wu"]; bmap = RO["map"]; esc = EscapeState(); dn = 0.0
     fz, wait = np.array(fz), np.array(wait); ep = episodes(np.arange(len(gray)) / fps, fz.astype(int))
-    frames = []; W_out = PW * 3; H_out = PH + BANNER; still = None
+    frames = []; W_out = PW * 4; H_out = PH + BANNER; still = None
     for i in range(len(gray)):
         ok, bgr = disp.read(); bgr = cv2.resize(bgr, (PW, PH)); t = i / fps
         left = bgr.copy(); txt(left, f"input: {clip}.mp4   t={t:5.2f} s", (8, 22))
@@ -73,7 +76,9 @@ def render(name, label, clip, th, thr_c, thr_r, th16, cols_idx, out_dir, fps_out
         txt(right, "turn: 0 (no light source in this clip; phototaxis idle)", (8, 262), 0.42, (190, 190, 190))
         banner = np.full((BANNER, W_out, 3), 20, np.uint8); txt(banner, "Hybrid B: B_med fires, H/C clean", (10, 24), 0.8, (255, 255, 255), 2)
         txt(banner, f"{label}  |  {EXPECT[clip]}", (10, 50), 0.6, (120, 220, 255)); txt(banner, "thresholds calibrated on C and H_clean_v2 (so those two are clean by construction; B_med is the test)", (10, 68), 0.42, (190, 190, 190))
-        fr = np.vstack([banner, np.hstack([left, mid, right])]); frames.append(fr)
+        if i % 3 == 0: dn = ro.dnp01(I_base, min(5.0 * C[i] / thr_c, 12.0), WU)                         # DNp01 readout (LIF run with current into LC4 + LPLC2), every 3rd frame, held in between
+        esc_label = esc.update(t, trig_frozen=bool(fz[i]))                                                  # FREEZE 100 ms, JUMP 100 ms, then arbitration (the jump is an intent: nothing moves in a video)
+        fr = np.vstack([banner, np.hstack([left, mid, right, bmap.render(t, glow(R[i], thr_r), glow(C[i], thr_c), float(np.clip(dn / 1000.0, 0, 1)), esc_label)])]); frames.append(fr)
         if still is None and fz[i] and clip == "B_med_1" and t > 0.5: still = fr
     if still is None: still = frames[len(frames) // 2]
     hdr = card([("Real video replay - hybrid B trigger", 1.1, 2), (f"{clip}.mp4 (iPhone, fixed paper, moving camera)", 0.7, 1), (EXPECT[clip], 0.7, 1), ("one camera, one session; detection latency about 0.2 s", 0.55, 1)], (W_out, H_out))
@@ -89,6 +94,10 @@ def render(name, label, clip, th, thr_c, thr_r, th16, cols_idx, out_dir, fps_out
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="outputs/demo_for_advisor/02_real_video"); ap.add_argument("--clips", default="B_med_1:02a_looming,H_clean_v2:02b_lateral,C:02c_static"); a = ap.parse_args()
+    import torch
+    from flysim.brain import LIFBrain
+    from flysim.config import WARMUP_STEPS, Config
+    cfg = Config(); br = LIFBrain(cfg.lif); I0 = torch.zeros(br.N, device=br.dev); I0[br.inL] = br.p.base_current; I0[br.inR] = br.p.base_current; RO.update(ro=BrainReadout(br, cfg.lif.dt), I=I0, wu=WARMUP_STEPS, map=BrainMap((PW, PH)))
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); ids16, th16 = neuron_azimuth(["R1-6"]); az = np.degrees(TH); cols_idx = [k for k in np.argsort(-az) if abs(az[k]) <= HFOV / 2 + 5]
     base = {}
     for k in ("C", "H_clean_v2"):
