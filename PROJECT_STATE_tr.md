@@ -13,6 +13,8 @@ In the simulator the fly avoids every collision of a verified looming test (0/10
 On real phone footage the front-end separates an approach from sideways motion by about 5.8x; this is preliminary support (one phone, one session, three takes), not a full validation.
 There is no real robot yet.
 
+**Varsayılan looming yanıtı: Freeze (100 ms irkilme), ardından Jump (100 ms uzağa atılma), sonra normal hakemlik.** `run_hybrid` aksi söylenmedikçe `escape="jump"` kullanır (`flysim/sim_hybrid.py`); sadece-freeze davranışı karşılaştırma için `escape="freeze"` (veya `None`) ile mevcuttur ama varsayılan değildir. Aşağıdaki sadece-freeze sayıları (hibrit B 0/10, +0.61, 217 ms) karşılaştırma grubudur; varsayılan Freeze + Jump 0/10 ve ort. clearance +1.63 verir (atılma FlyGym'de bir fizik kestirmesidir, bölüm 11).
+
 (TR: FlyWire konnektom LIF beyni FlyGym sineğini ışığa yönlendirir; looming (üstüne gelen nesne) için konnektom yalnızca gecikmeli iletim yaptığından açık (explicit) bir front-end kullanılır.)
 
 ## 2. Durum tablosu (README ile aynı)

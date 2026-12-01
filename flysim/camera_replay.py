@@ -19,6 +19,7 @@ import pandas as pd
 import torch
 
 from .brain import LIFBrain
+from .brain_map import EscapeState
 from .config import Config, DATA_DIR, OUTPUT_DIR, RetinotopyParams, WARMUP_STEPS
 from .decoder import RETINO_PATH, TurnDecoder
 from .looming import FreezeTrigger, LoomingFrontEnd, NC, TH, calibrate_threshold
@@ -159,7 +160,7 @@ def replay(frames, theta, maps, hfov=HFOV_DEG, fps=FPS, delay_ms=None, photo=Non
     h, w = frames[0].shape; cam = Pinhole(w, h, hfov); dt_ms = 1000.0 / fps
     fe = (frontend or LoomingFrontEnd)(dt_ms=dt_ms, delay_ms=dt_ms if delay_ms is None else delay_ms, tau_ms=50.0)
     trig = FreezeTrigger(theta) if theta is not None else None
-    rows, V16, V78 = [], [], []; held = (0.0, 0.0)
+    rows, V16, V78 = [], [], []; held = (0.0, 0.0); esc = EscapeState()                       # default looming response: FREEZE 100 ms -> JUMP 100 ms -> RECOVER -> SAFE (open loop: the label is the intent, the fly does not move)
     for i, img in enumerate(frames):
         t_frame = time.perf_counter(); cols = cam.columns(img)
         lum16 = neuron_luminance(cols, th16); lum78 = neuron_luminance(cols, th78)
@@ -169,11 +170,11 @@ def replay(frames, theta, maps, hfov=HFOV_DEG, fps=FPS, delay_ms=None, photo=Non
         if sat_mask:
             e[saturated_columns(cam, img)] = 0.0
         f = fe.update(e, c16) if getattr(fe, "wants_lum", False) else fe.update(e)
-        frozen = trig.update(i / fps, f["avg"]) if trig else False
+        frozen = trig.update(i / fps, f["avg"]) if trig else False; escape = esc.update(i / fps, trig_frozen=bool(frozen))
         if photo is not None and i % photo_every == 0:
             held = photo.turn(columns_from_neurons(lum78, th78), bg if bg is not None else float(np.nanmedian(cols)))
         turn, peak = held
-        rows.append(dict(frame=i, t=i / fps, M_L=f["mL"], M_R=f["mR"], M=f["m"], M_avg=f["avg"], frozen=int(frozen), turn_raw=turn,
+        rows.append(dict(frame=i, t=i / fps, M_L=f["mL"], M_R=f["mR"], M=f["m"], M_avg=f["avg"], frozen=int(frozen), escape=escape, turn_raw=turn,
                          turn_cmd=0.0 if frozen else turn, blob_peak=peak, frame_ms=(time.perf_counter() - t_frame) * 1e3,
                          azimuth_of_max=float(np.degrees(cam.az[np.argmax(img[np.abs(cam.el) < np.deg2rad(20)].mean(0))]))))
     log = pd.DataFrame(rows)
@@ -221,7 +222,8 @@ def side_by_side(frames, log, theta, path):
         heat = np.array(hist[-90:]).T; heat = np.pad(heat, ((0, 0), (90 - heat.shape[1], 0)))
         hm = cv2.resize(cv2.applyColorMap((np.clip(heat / 0.25, 0, 1) * 255).astype(np.uint8), cv2.COLORMAP_INFERNO), (w, h), interpolation=cv2.INTER_NEAREST)[::-1]
         row = log.iloc[i]; panel = np.zeros((h, w, 3), np.uint8); col = (0, 0, 255) if row.frozen else (80, 200, 80)
-        cv2.putText(panel, "FREEZE" if row.frozen else "walking", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1.0, col, 2)
+        st = getattr(row, "escape", None); col = {"FREEZE": (0, 230, 255), "JUMP": (60, 60, 255), "RECOVER": (255, 160, 70)}.get(st, col)
+        cv2.putText(panel, st if st in ("FREEZE", "JUMP", "RECOVER") else ("FREEZE" if row.frozen else "walking"), (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1.0, col, 2)
         cv2.putText(panel, f"M_avg {row.M_avg:.1e}  thr {theta:.1e}", (10, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
         cv2.putText(panel, f"turn {row.turn_cmd:+.2f}", (10, 78), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
         cv2.rectangle(panel, (10, 95), (10 + int(min(row.M_avg / max(theta * 2, 1e-12), 1) * 140), 105), col, -1)

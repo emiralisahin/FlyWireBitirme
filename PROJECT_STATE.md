@@ -13,6 +13,8 @@ In the simulator the fly avoids every collision of a verified looming test (0/10
 On real phone footage the front-end separates an approach from sideways motion by about 5.8x; this is preliminary support (one phone, one session, three takes), not a full validation.
 There is no real robot yet.
 
+**Default looming response: Freeze (100 ms startle) followed by Jump (100 ms dash away), then normal arbitration.** `run_hybrid` uses `escape="jump"` unless told otherwise (`flysim/sim_hybrid.py`); the freeze-only behaviour is available via `escape="freeze"` (or `None`) for comparison, but is not the default. The freeze-only numbers quoted in section 11 (hybrid B 0/10, +0.61, 217 ms) are the comparison group; the default Freeze + Jump gives 0/10 with mean clearance +1.63 (the jump is a physics shortcut in FlyGym, see section 11).
+
 ## 2. Status table (same as the README)
 
 | part | status | evidence |

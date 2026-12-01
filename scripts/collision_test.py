@@ -4,7 +4,8 @@ Fly starts at (0.5, 0) facing +x, phototaxis (geometric mode); a virtual disc gr
 on the R side; 12000 physics steps = 240 control steps = 1.2 s; collision = minimum clearance < 0 (the clearance is in the units of the arena).
 
     python scripts/collision_test.py [--trials 5] [--cases control,freeze,hybrid_b] [--out outputs/hybrid_b]
-cases: control (no freeze), freeze (legacy: 50 ms front-end + FreezeTrigger), rate, cumulative, hybrid_b (default trigger of run_hybrid)
+cases: control (no freeze), freeze (legacy: 50 ms front-end + FreezeTrigger), rate, cumulative, hybrid_b (default trigger of run_hybrid). NOTE: these five cases pass escape=None to run_hybrid on purpose (FREEZE-ONLY comparison groups, the numbers quoted in the README);
+the DEFAULT looming response of run_hybrid is escape='jump' (FREEZE 100 ms -> JUMP 100 ms -> normal) and is measured by the case `jump`  (--cases jump). The escape of every case is printed.
 Writes one CSV per trial and summary.csv; prints the table.
 """
 import argparse, sys, time
@@ -34,6 +35,7 @@ def main():
     ap.add_argument("--steps", type=int, default=12000); a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); rows = []
     for case in a.cases.split(","):
         trig, hp = CASES[case]
+        print(f"case {case}: trigger {trig}, escape {ESC.get(case) or 'None = FREEZE-ONLY comparison group (the default Freeze + Jump is case jump)'}", flush=True)
         for side, cy in (("L", 1.5), ("R", -1.5)):
             for k in range(a.trials):
                 t0 = time.time(); res = run_hybrid("geometric", Config(), ThreatDisc(center=(5.5, cy)), hp, n_steps=a.steps, trigger=trig, escape=ESC.get(case)); res.log.to_csv(out / f"{case}_{side}_{k}.csv", index=False)
