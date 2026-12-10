@@ -233,3 +233,29 @@ Sabit zayıf nokta: sağda 17-23° olan ışık yaklaşık +0.3 yerine yaklaşı
 **Sentetik kontrol:** `scripts/test_light_phototaxis.py`: -33..33° arasında her 1°'de bir nokta; algılayıcı yönü tam bulur; 3 beyin koşusunun ortalaması 25-33°'lik her abs(azimut) için doğru işareti verir.
 
 **Sınırlamalar.** (1) Açık döngü: hiçbir şey dönmez; kapalı döngü robot içindir. (2) Konnektom tek başına yaklaşık 20° içinde güvenilmez; yedek kural konnektom değil bir kuraldır ve Demo 5 karelerinin %37'sine karar verir; Demo 5 her gösterildiğinde bu söylenmelidir. (3) Ortalama alma dönüşe yaklaşık 0.5 s gecikme ekler. (4) 0.18 gürültü düzeyi bu GPU'da ölçüldü. (5) 0.9 tabanı tek tür ışıktan geliyor (kamerayı doyuran bir el feneri); soluk, uzak veya renkli bir ışık altında kalabilir. (6) iPhone için hfov 67 varsayılıyor. (7) Demo 1 (`brain_viz.py`, donmuş) eski kolon yolunu ortalamasız kullanır, bu yüzden aynı merkeze yakın gürültüye sahiptir; Demo 2 (donmuş) hâlâ eski 0.05 kapısını kullanır ve dönüşü 0 gösterir (kliplerinde ışık yok). (8) FlyGym 8/8 fototaksi sonucu bu algılayıcıyı değil, render edilen sinek gözlerini kullanır ve yeniden çalıştırılmadı.
+
+## 15. DNa aktivasyon tanısı (10 Ara): 1. Aşamadan sonra DURDURULDU
+Betik `scripts/dna_diagnostic.py` (yalnızca okur), rapor `outputs/dna_diagnostic.txt`. Işık +20 ve -20°'de, 30 ısınma + 200 LIF adımı.
+
+**Sonuç: DNa01 / DNa02 zayıf uyarım yüzünden değil, net inhibisyon yüzünden susuyor.**
+- Model birimleri: nöron dinlenmenin 7 mV üstünde ateşler; her girdi spike'ı 0.1 x sinaps sayısı (mV) ekler; ateşlemek için ortalama girdi en az 0.35 mV/adım olmalı. "Eşik 1.0" diye bir şey yok.
+- Tüm uyarıcı girdiler ateşlese DNa 389-933 mV/adım alırdı, gerekenin 55-130 katı. Gerçekte gelen girdi +20..+67 mV/adım uyarıma karşı -33..-92 inhibisyon (inhibisyon uyarımın 1.5-3 katı), net **-10..-36 mV/adım**.
+- Voltajın alt sınırı olmadığı için ortalama v -240..-760 mV'a iniyor. Dört DNa da iki yönde 0 Hz.
+- Başlıca aktif inhibitörler: LT51, CB0283 (100-600 Hz), PS059 (yaklaşık 990 Hz, her adımda spike), LAL046 ve AOTU019.
+- AOTU019 ateşliyor ve ışığın tarafına ayarlı (440'a karşı 295 Hz), ama DNa02'ye sinapsı inhibitör ve karşı taraflı.
+- Uyarıcı girdilerin çoğu sessiz: DNa03, DNae005, LAL018, AOTU025 (0 Hz). DNp09 sessiz; P9 FlyWire etiketlerinde yok.
+- Yukarı akış canlı (AOTU019, TuBu 38-42 Hz, PFN 60-73 Hz, R7/R8 570-620 Hz), yani optik lob hatası değil. 500-1000 Hz'lik hızlar ağın doyuma yakın çalıştığını gösteriyor; bu modelin ikinci bir sınırı.
+
+**2. Aşama (tümseği genişletme, DNp09/P9 akımı) neden denenmedi:**
+- Girdi tümseği zaten sigma 45° Gauss, tepe değerin %10'unda yaklaşık 193° genişlikte (R7/R8 girdilerinin %56'sı). Planlanan 72 kolonun 10-20'si daha dar olurdu. (`bearing_profile` kamera yolunun yardımcısıydı, beyne hiç ulaşmadı.)
+- P9 etiketli değil. DNp09 -> DNa02 31 ve 42 sinaps: 10-36 mV/adım açığa karşı en fazla 4.2 mV/adım.
+- 29 Kasım'da zaten denendi: Test B dönüş DN'lerine doğrudan 10'a kadar akım verdi; DNa01-R 0'da kaldı, diğerleri en fazla 0.09 spike/adım. Test C (v_floor -70 mV artı W yeniden ölçekleme, hile olarak elendi) DNa'yı ateşletti ama 10 dönüş DN'i üzerindeki dekoder yine başarısız oldu (R2 < 0) ve kapalı döngüde dönüş DN'leri tek başına 5 başlangıç açısının 2'sinden yöneltti.
+- 3. Aşama (T4/T5 Reichardt) 2. Aşamaya bağlıydı ve denenmedi. Hiçbir demo değiştirilmedi.
+
+**Ridge dekoder neden yine çalışıyor:** 10 dönüş DN'ini (DNa01, DNa02, DNb01, DNb02) çıkarmak 1.305-DN dekoderin R2'sini değiştirmiyor (0.853'e karşı 0.852). Bu modelde yön sinyali diğer inen nöronlara dağılmış.
+
+**Yorum.** Devre kısmen bağlandığı gibi davranıyor: AOTU019 ışığın tarafına tepki veriyor ve karşı DNa02'yi inhibe ediyor. Akım tabanlı LIF'te inhibisyonun ters dönme potansiyeli yok, bu yüzden voltajı sınırsız düşürüp uyarımı bastırıyor. En olası neden bu sinaps modeli. Bölüm 4.4'teki (MDN) gibi, verimiz gerçek bağlantıların da burada inhibisyonu kayırdığı ihtimalini dışlamıyor ve AOTU019 -> DNa02'nin gerçek sineklerde nasıl çalıştığını kontrol etmedik.
+
+**Gelecek çalışma.** İnhibitör ters dönme potansiyelli iletkenlik tabanlı sinapslar (örneğin E_Cl yaklaşık -70 mV): voltaj E_Cl'ye yaklaştıkça inhibisyon zayıflar, böylece uyarım kazanabilir. Basit bir voltaj tabanı yetmez (net girdi negatif kalır). Bu, LIF entegrasyonunu yeniden yazmak ve dekoder, fototaksi ve looming hatlarını yeniden çalıştırmak demek; hızlı bir düzeltme değil.
+
+**Sunum için tek cümle:** "Modelimizde DNa01/02 bol uyarım alıyor ama inhibisyon 1.5-3 kat daha güçlü; sinapslar akım tabanlı olduğu için inhibisyonun tabanı yok ve onları eşiğin yüzlerce mV altına itiyor. Yön sinyali dekoderin okuduğu diğer inen nöronlara dağılmış. Sıradaki adım iletkenlik tabanlı sinapslar."

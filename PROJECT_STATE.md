@@ -234,3 +234,29 @@ Sign flips: 5, equal to the 5 centre crossings of the light. Single brain runs i
 **Synthetic check:** `scripts/test_light_phototaxis.py`: a spot at every 1 deg over -33..33 deg; the detector returns the exact bearing; the mean of 3 brain runs has the right sign for every abs(azimuth) of 25-33 deg.
 
 **Limitations.** (1) Open loop: nothing turns; the closed loop is for the robot. (2) The connectome alone is unreliable within about 20 deg; the fallback is a rule, not the connectome, and decides 37% of the Demo 5 frames; this must be said whenever Demo 5 is shown. (3) The averaging adds about 0.5 s of lag to the turn. (4) The 0.18 noise level was measured on this GPU. (5) The 0.9 floor comes from one kind of light (a flashlight that saturates the camera); a dim, distant or coloured light may fall below it. (6) hfov 67 is assumed for the iPhone. (7) Demo 1 (`brain_viz.py`, frozen) uses the old column path without averaging, so it has the same near-centre noise; Demo 2 (frozen) still uses the old 0.05 gate and shows the turn as 0 (its clips contain no light). (8) The 8/8 FlyGym phototaxis result uses the rendered fly eyes, not this detector, and was not re-run.
+
+## 15. DNa activation diagnostic (10 Dec): STOPPED after Phase 1
+Script `scripts/dna_diagnostic.py` (read-only), report `outputs/dna_diagnostic.txt`. Light at +20 and -20 deg, 30 warm-up + 200 LIF steps.
+
+**Result: DNa01 / DNa02 are blocked by net inhibition, not by weak excitation.**
+- Model units: a neuron fires 7 mV above rest; each input spike adds 0.1 x synapse count (mV); firing needs a mean input of at least 0.35 mV/step. There is no "threshold 1.0".
+- If every excitatory input fired, DNa would get 389-933 mV/step, 55-130x what firing needs. The input that actually arrives is +20 to +67 mV/step excitation against -33 to -92 inhibition (inhibition 1.5-3x excitation), net **-10 to -36 mV/step**.
+- With no lower bound on voltage, mean v sinks to -240 to -760 mV. All four DNa: 0 Hz at both bearings.
+- Main active inhibitors: LT51, CB0283 (100-600 Hz), PS059 (about 990 Hz, a spike every step), LAL046, and AOTU019.
+- AOTU019 fires and is tuned to the light's side (440 vs 295 Hz), but its synapse onto DNa02 is inhibitory and contralateral.
+- Most excitatory inputs are silent: DNa03, DNae005, LAL018, AOTU025 (0 Hz). DNp09 is silent; P9 is not in the FlyWire annotations.
+- Upstream is alive (AOTU019, TuBu 38-42 Hz, PFN 60-73 Hz, R7/R8 570-620 Hz), so this is not an optic-lobe failure. Rates of 500-1000 Hz show the network runs near saturation, a second limit of the model.
+
+**Why Phase 2 (widen the bump, inject DNp09/P9 current) was not attempted:**
+- The input bump is already a Gaussian with sigma 45 deg, about 193 deg wide at 10% of peak (56% of R7/R8 inputs). The planned 10-20 of 72 columns would be narrower. (`bearing_profile` was a camera-path helper and never reached the brain.)
+- P9 is not annotated. DNp09 -> DNa02 is 31 and 42 synapses: at most 4.2 mV/step against a 10-36 mV/step shortfall.
+- Already tested on 29 Nov: Test B injected current straight into the turning DNs up to 10; DNa01-R stayed at 0, the others reached at most 0.09 spikes/step. Test C (v_floor -70 mV plus W rescaling, ruled out as a cheat) made DNa fire, but a decoder on the 10 turning DNs still failed (R2 < 0), and in closed loop the turning DNs alone steered from 2 of 5 start angles.
+- Phase 3 (T4/T5 Reichardt) depended on Phase 2 and was not attempted. No demo was changed.
+
+**Why the ridge decoder still works:** removing the 10 turning DNs (DNa01, DNa02, DNb01, DNb02) leaves the 1,305-DN decoder's R2 unchanged (0.853 vs 0.852). The bearing signal in this model is spread across other descending neurons.
+
+**Interpretation.** The circuit is partly behaving as wired: AOTU019 responds to the light's side and inhibits the opposite DNa02. In the current-based LIF, inhibition has no reversal potential, so it can drive voltage without limit and overwhelms excitation. The most likely cause is this synapse model. As in section 4.4 (MDN), our data cannot rule out that the real connectivity also favours inhibition here, and we did not check how AOTU019 -> DNa02 behaves in real flies.
+
+**Future work.** Conductance-based synapses with an inhibitory reversal potential (for example E_Cl about -70 mV): inhibition then weakens as voltage approaches E_Cl, so excitation can win. A plain voltage floor is not enough (net input stays negative). This means rewriting the LIF integration and re-running the decoder, phototaxis and looming pipelines, so it is not a quick fix.
+
+**One line for the presentation:** "In our model DNa01/02 get plenty of excitation, but the inhibition is 1.5-3 times stronger, and because the synapses are current-based it has no floor and pushes them hundreds of mV below threshold. The bearing signal is spread across other descending neurons, which the decoder reads. Conductance-based synapses are the next step."

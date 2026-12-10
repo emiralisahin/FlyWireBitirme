@@ -113,6 +113,13 @@ Whether the silence comes from the point-neuron LIF simplification (uniform syna
 Dendritic computation as a way to recruit the path is a hypothesis for future work, not a result.
 An earlier remark that the missing DNp01 -> MDN link was "biologically correct" is withdrawn.
 
+### 4.5 DNa01 / DNa02: blocked by net inhibition (10 Dec)
+Source: `scripts/dna_diagnostic.py`, `outputs/dna_diagnostic.txt`; full write-up in `PROJECT_STATE.md` section 15.
+- With a light at +-20 deg, the excitation that reaches DNa is +20 to +67 mV/step but inhibition is -33 to -92 (1.5-3x), net -10 to -36 mV/step against the +0.35 needed to fire; voltages sink to -240 to -760 mV and all four DNa stay at 0 Hz.
+- Main inhibitors: LT51, CB0283, PS059 (about 990 Hz) and AOTU019, which is tuned to the light's side (440 vs 295 Hz) but inhibits the contralateral DNa02. Upstream (AOTU019, TuBu, PFN, R7/R8) is active.
+- Widening the input bump (already sigma 45 deg) or driving DNp09 (at most 4.2 mV/step onto DNa02) cannot close the gap; current injection and W rescaling were tried on 29 Nov without a working turning-DN readout. Phase 2 and the T4/T5 phase were not attempted.
+- Most likely cause: current-based synapses give inhibition no reversal potential. As in 4.4, real connectivity favouring inhibition is not ruled out. Future work: conductance-based synapses.
+
 ## 5. The looming front-end
 
 ### 5.1 The legacy front-end and its flaw
@@ -340,6 +347,8 @@ Caveats of this test:
 - Brain alone: each run is a noisy draw (sd about 0.18 at a fixed bearing, from GPU rounding in the spiking network). Single-run sign correct 76% / 56% / 75% / 96% at 1-10 / 10-15 / 15-20 / 20-33 deg; mean of 8 runs 89 / 70 / 90 / 100%. A light 17-23 deg to the right gives a turn of about -0.05 instead of +0.3.
 - Arbitration shown in Demo 5: the mean of the last 5 brain runs from the light's current side is used when it is at least 2 standard errors from 0 and the light is at least 5 deg off-centre; otherwise the turn is -sin(bearing) from the detector (a rule, not the connectome). Arrow colour and the CSV `source` column say which.
 - Demo 5 (`outputs/demo_for_advisor/05_webcam_phototaxis/`, 15 s, 302 frames with a light): turn sign correct on 100% of frames, 5 sign flips at 5 centre crossings, brain in control on 62.6% of frames (0% within 5 deg by design, 32% at 5-10, 68% at 10-15, 81% at 15-20, 83% beyond 20 deg).
+
+Phototaxis on the live camera works via a hybrid: the ridge decoder (62.6% of Demo 5 frames) and a bearing rule (37%). The connectome's DNa neurons do not fire in this LIF model because inhibition overwhelms excitation (diagnostic, 10 Dec, section 4.5). The steering signal is spread across other descending neurons, which is why the ridge decoder still works (removing the 10 turning DNs leaves its R2 at 0.853). Future work: conductance-based synapses to give inhibition a physiological floor.
 
 ## 7. Brain visualizer (`scripts/brain_viz.py`, no physics)
 `python scripts/brain_viz.py` opens a live four-panel window (keys L light, B looming disc, S static, Space pause, Q quit); `--record` saves a GIF and an MP4 per mode plus a still. Recordings of all three modes (with title cards) are in `outputs/demo_for_advisor/01_synthetic/` (section 8).
