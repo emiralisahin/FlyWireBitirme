@@ -37,3 +37,4 @@ outputs/**/*.mov
 *.pkl
 *.npz
 data/*.csv.gz
+outputs/webcam_phototaxis_20261210_10*.csv
