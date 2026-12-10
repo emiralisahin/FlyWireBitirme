@@ -1,7 +1,7 @@
-# flysim: Final state as of 2026-11-30
+# flysim: Final state as of 2026-12-10
 
 Bu dosya oturum-devam (session-resume) belgesidir: ne yapıldı, ne bulundu, ne bırakıldı, nasıl çalıştırılır, sırada ne var.
-Ayrıntılar ve tablolar `README.md` içinde; ham sayılar `outputs/` altında (her sayı bir dosyaya bağlı). Eski uzun notlar: `docs/README_latest_experiments_before_restore.md`.
+Ayrıntılar ve tablolar `README.md` içinde; ham sayılar `outputs/` altında (her sayı bir dosyaya bağlı). Eski uzun notlar: `docs/README_latest_experiments_before_restore.md`. İngilizce sürüm: `PROJECT_STATE.md`.
 
 ## 1. Proje özeti (README ile aynı)
 
@@ -12,10 +12,11 @@ The front-end uses radial opponency, so that sideways motion is not mistaken for
 In the simulator the fly avoids every collision of a verified looming test (0/10, against 9/10 without the reflex), at the cost of a 217 ms detection latency.
 On real phone footage the front-end separates an approach from sideways motion by about 5.8x; this is preliminary support (one phone, one session, three takes), not a full validation.
 There is no real robot yet.
+Phototaxis also runs on a live camera (10 Dec): a brightest-region light detector gives the bearing, the connectome gives the turn when its output is decided, and a bearing rule takes over otherwise; in the Demo 5 recording the turn has the right sign on every frame and the connectome decides 62.6% of them.
 
 **Varsayılan looming yanıtı: Freeze (100 ms irkilme), ardından Jump (100 ms uzağa atılma), sonra normal hakemlik.** `run_hybrid` aksi söylenmedikçe `escape="jump"` kullanır (`flysim/sim_hybrid.py`); sadece-freeze davranışı karşılaştırma için `escape="freeze"` (veya `None`) ile mevcuttur ama varsayılan değildir. Aşağıdaki sadece-freeze sayıları (hibrit B 0/10, +0.61, 217 ms) karşılaştırma grubudur; varsayılan Freeze + Jump 0/10 ve ort. clearance +1.63 verir (atılma FlyGym'de bir fizik kestirmesidir, bölüm 11).
 
-(TR: FlyWire konnektom LIF beyni FlyGym sineğini ışığa yönlendirir; looming (üstüne gelen nesne) için konnektom yalnızca gecikmeli iletim yaptığından açık (explicit) bir front-end kullanılır.)
+(TR: FlyWire konnektom LIF beyni FlyGym sineğini ışığa yönlendirir; looming (üstüne gelen nesne) için konnektom yalnızca gecikmeli iletim yaptığından açık (explicit) bir front-end kullanılır. 10 Ara'dan beri fototaksi canlı kamerada da çalışır: en parlak bölge algılayıcısı yönü verir, konnektom çıkışı kararlıysa dönüşü o verir, değilse bir yön kuralı devralır; Demo 5 kaydında her karede dönüş işareti doğru ve karelerin %62.6'sına konnektom karar veriyor.)
 
 ## 2. Durum tablosu (README ile aynı)
 
@@ -26,7 +27,7 @@ There is no real robot yet.
 | Radial opponency | tamam | sentetik oran ortalama 4.88 (eski 1.66); gerçek telefon: destekleniyor, ön kanıt |
 | Simülatör çarpışma testi | tamam | hibrit B 0/10, kontrol 9/10, ilk freeze 217 ms |
 | Brain visualizer + demo paketi | tamam | `scripts/brain_viz.py`, `outputs/demo_for_advisor/` |
-| Gerçek videoda fototaksi | ENGELLİ | ışık algılayıcı duvar gradyanında tetikleniyor (39-100% kare) |
+| Canlı kamerada fototaksi (`scripts/webcam_phototaxis.py`, en parlak bölge algılayıcısı + beyin / yön-kuralı hakemliği) | tamam (10 Ara), bölüm kapandı | algılayıcı: 4/4 canlı test; Demo 5: 302 karenin 0'ında yanlış işaret, kontrol %62.6 beyinde (bölüm 14) |
 | Kaçış refleksi (freeze 100 ms + kararlı atılma 0.15 m/s, varsayılan; geri yürüme duruyor) | tamam (atılma = fizik kestirmesi) | 0/10, clearance +1.63 (geri yürüme +0.88); BANC: DNp01 -> MDN yok (bölüm 11) |
 | Canlı webcam looming refleksi (`scripts/realtime_webcam.py`, gerçek iPhone görüntüsü üzerine sentetik disk, `--synthetic --cam 1`) | tamam (1 Ara), bölüm kapandı | iPhone Aşama 1: yaklaşma 5/5, yanal 0/5, statik 0; demo: 1 tetik (bölüm 12) |
 | Gerçek robot (mecanum araba) | başlamadı | sıradaki adım |
@@ -49,7 +50,10 @@ There is no real robot yet.
 - 29 Kas: hibrit-B tetikleyici (`HybridFreezeTrigger`) ve `sim_hybrid.run_hybrid(trigger=...)`.
 - 29-30 Kas: simülatör çarpışma testi (50 deneme, `outputs/hybrid_b`), gecikme analizi (`latency_analysis.txt`).
 - 29-30 Kas: brain visualizer (`scripts/brain_viz.py`) ve danışman demo paketi (3 demo, `outputs/demo_for_advisor`).
-- 30 Kas: README ve bu dosya son kez yazıldı; sayılar CSV/log dosyalarıyla çapraz kontrol edildi.
+- 30 Kas: README ve bu dosya yeniden yazıldı; sayılar CSV/log dosyalarıyla çapraz kontrol edildi.
+- 30 Kas: kaçış refleksi (freeze + kararlı atılma, varsayılan), BANC kontrolü, fizik alternatifleri (`outputs/escape*`, `outputs/banc`; bölüm 11).
+- 1 Ara: canlı webcam looming refleksi (`scripts/realtime_webcam.py`, iPhone görüntüsü üzerine sentetik disk; bölüm 12) ve dört demonun hepsinde 2.5B beyin haritası (`flysim/brain_map.py`; bölüm 13).
+- 10 Ara: en parlak bölge ışık algılayıcısı (çevrimdışı `exp_bright_region`, canlı `scripts/live_light.py`), beyin / yön-kuralı hakemliğiyle fototaksiye bağlandı; Demo 5 (bölüm 14).
 
 ## 4. Ne bulundu (anahtar sonuçlar)
 
@@ -62,7 +66,9 @@ There is no real robot yet.
 - Hibrit B: kümülatif ayrım + hız kanalı serbest bırakma + hız teyidiyle yeniden tetikleme: korumasız genişleme <= 0.03 s, en uzun freeze 2.0 s.
 - Simülatör: hibrit B 0/10 çarpışma (kontrol 9/10), clearance +0.61 (eski freeze +1.52), ilk freeze 217 ms (eski 27 ms).
 - Gecikme nedeni: radial kanallar küçük/uzak diske zayıf yanıt verir. 10 yörünge ortalaması: t=0.1 s'de eski sinyal rate kanalının 13 katı, tepe noktasında 2.7 katı; eşik geçişleri 28 / 104 / 206 ms (eski / rate / kümülatif).
-- Fototaksi ışık algılayıcı (arka plandan >= 0.05 parlak kolon) gerçek duvarda yanlış tetikleniyor: ışıksız 5 telefon klibinde karelerin %39-100'ü.
+- Eski fototaksi ışık algılayıcısı (arka plandan >= 0.05 parlak kolon) gerçek duvarda yanlış tetikleniyor: ışıksız 5 telefon klibinde karelerin %39-100'ü. 10 Ara'da değiştirildi (bölüm 14).
+- 0.9 tabanlı en parlak bölge algılayıcısı: ışıksız karelerin %0'ı kabul (webcam ve telefon klipleri), el feneri görüş alanındaki her karede kabul; canlı iPhone: 4/4 test.
+- Konnektomun gerçek bir ışık için dönüşü her koşuda gürültülü bir çekiliştir (standart sapma yaklaşık 0.18) ve yaklaşık 20° içinde güvenilmez (orada tek koşu %56-76 işaret doğru, 20°'nin ötesinde %96); ortalaması alınmış, kapılı koşular ve bir yön yedek kuralı Demo 5'te 0 yanlış işaretli kare verir, karelerin %62.6'sında kontrol beyindedir.
 - Fototaksi kapalı döngü: 8 başlangıç yönünün hepsi durdu (son mesafe 1.12-1.25); decoder gain 12 / 200 adım: R2 0.84, işaret %94.
 - hfov 65-70 derece: telefon B/H radial 3.57x -> 2.57x; en kötü take 70 derecede 1.69x (2x altı).
 
@@ -77,14 +83,19 @@ There is no real robot yet.
 - hibrit A (birebir): korumasız genişleme (B_med_3: 0.5 s freeze, 1.8 s korumasız).
 - rate-crossing ile tespit: eklenmedi (gecikme/ayrım takası), robotta gecikme sorunsa yeniden bakılacak.
 - Strategy B ve "10-DN turning" modeli: denenmedi / başarısız.
+- Sabit 0.05 kolon-kontrast ışık kapısı: duvar gradyanında tetikleniyor (en parlak bölge algılayıcısıyla değiştirildi).
+- 0.6 mutlak ışık tabanı: iki ışıksız telefon klibinin karelerinin %100'ünü kabul etti (telefonun ton eşlemesi parlak duvar noktalarını 0.67-0.82'ye çıkarıyor); 0.9 kullanılıyor.
+- 1 - güven ağırlıklı konum yumuşatma ve güvenliyken-kilitle tutması: parlak ışıkta yaklaşık 9 kare gecikme ve ışık hareket ederken donan daire; max(güven, 0.3) ağırlığı ve kayıpta-tut ile değiştirildi.
+- Yalnızca abs(yumuşatılmış dönüş) ile dönüş güveni: kaç koşunun ortalandığını hesaba katmaz; standart hata testiyle değiştirildi.
+- 3.0 beyin-güven eşiği (beyin payı %45 -> %27) ve 10°'lik merkez kapısı (geçiş gecikmesini gidermek yerine gizler): kullanılmadı; 5°'lik kapı + aynı-taraf filtresi kullanılıyor.
 
 ## 6. Dosyalar ve klasörler
 
-- `flysim/`: brain, retinotopy, decoder, control, policies, world, vision, sim, sim_hybrid, looming (eski front-end, DONDURULDU), looming_radial (radial + hibrit trigger), camera_replay, calibration, config.
-- `scripts/`: brain_viz, collision_test, make_demo_video, make_flygym_demo, convert_phone, record_clips / record_bh / record_paper, camera_replay, sweep_decoder, probe_* (eski).
-- `outputs/`: ablation, freeze, hybrid, hybrid_b, camera, camera_real (raw, raw_paper, raw_paper_phone, exp_*.py/.txt/.csv), calibration, related_work, brain_viz, demo_for_advisor (01_synthetic, 02_real_video, 03_flygym, README_DEMO.md, demo_results.txt).
+- `flysim/`: brain, retinotopy, decoder, control, policies, world, vision, sim, sim_hybrid, looming (eski front-end, DONDURULDU), looming_radial (radial + hibrit trigger), camera_replay, calibration, config, brain_map (2.5B beyin haritası), light_detector (gerçek video ışık algılayıcısı).
+- `scripts/`: brain_viz, collision_test, make_demo_video, make_flygym_demo, convert_phone, record_clips / record_bh / record_paper, camera_replay, sweep_decoder, realtime_webcam + expansion (+ test_expansion, test_foe, eval_centroid_clips), banc_analysis, live_light, webcam_phototaxis, test_light_phototaxis, probe_* (eski).
+- `outputs/`: ablation, freeze, hybrid, hybrid_b, camera, camera_real (raw, raw_paper, raw_paper_phone, exp_*.py/.txt/.csv), calibration, related_work, brain_viz, escape / escape2 / escape3 / escape4, banc, realtime_webcam_*.csv, live_light_*.csv, webcam_phototaxis_*.csv, demo_for_advisor (01_synthetic, 02_real_video, 03_flygym, 04_webcam_looming, 05_webcam_phototaxis, README_DEMO.md, demo_results.txt).
 - `data/` (W.npz, annotation dosyaları), `models/` (decoder pkl), `docs/` (eski README sürümleri), `README.md`, bu dosya.
-- Donmuş kod: `sim.py`, `flysim/looming.py` (hiç değiştirilmedi); `sim_hybrid.py`, `looming_radial.py`, `brain_viz.py` danışman sunumu için donduruldu.
+- Donmuş kod: `sim.py`, `flysim/looming.py` (hiç değiştirilmedi); `sim_hybrid.py`, `looming_radial.py`, `brain_viz.py` danışman sunumu için donduruldu. `flysim/camera_replay.py` 10 Ara'da tek bir ek metot aldı (`Phototaxis.turn_at_bearing`); var olan hiçbir şey değişmedi.
 
 ## 7. Nasıl çalıştırılır
 
@@ -95,22 +106,26 @@ There is no real robot yet.
 - `python scripts/convert_phone.py` — iPhone .MOV -> analiz mp4 (HLG tone-map, 30 fps, 640x360).
 - `python -m flysim.calibration --synth` / `--real <klasör> --hfov 60` — eşik kalibrasyonu.
 - `sim_hybrid.run_hybrid(mode, ..., trigger='hybrid_b'|'cumulative'|'rate'|'freeze')`.
+- `python scripts/realtime_webcam.py --cam 1 --synthetic --refractory 1.5` — Demo 4, sentetik diskle canlı looming.
+- `python -m flysim.light_detector` — algılayıcı self-check; `python scripts/test_light_phototaxis.py` — sentetik algılayıcı -> beyin kontrolü.
+- `python scripts/live_light.py --cam 1` — yalnızca canlı algılayıcı (`--cam <video>` de olur); `python scripts/webcam_phototaxis.py --cam 1 [--record <mp4>]` — Demo 5.
 
 ## 8. Bilinen sınırlamalar
 
-- Gecikme: hibrit B 217 ms, eski tetikleyici 27 ms; clearance +0.61 vs +1.52 (kabul edildi).
+- Gecikme: hibrit B 217 ms, eski tetikleyici 27 ms; sadece-freeze clearance +0.61, eski tetikleyici +1.52 (kabul edildi); varsayılan freeze + atılma +1.63 verir (bölüm 11).
 - Gerçek-dünya kanıtı ön kanıt: tek telefon, tek seans, 3 yaklaşma (yavaş-orta hız, kenar hızı 1-5 deg/s), telefonda hareketli ışık yok, baseline farklı seans.
 - Eşikler kamera/ışık/gürültü başına; FOV tahmini (webcam 60 varsayım, iPhone 67 spesifikasyon; 68.2 çapraz kontrol).
-- Fototaksi ışık algılayıcı gerçek videoda kullanılamaz (yukarıda); demo 2'de dönüş 0 gösterilir.
+- Gerçek videoda fototaksi: bkz. bölüm 14 (açık döngü; konnektom tek başına yaklaşık 20° içinde güvenilmez, Demo 5 karelerinin %37'sine bir yön yedek kuralı karar verir; 0.9 tabanı tek bir el fenerinden). Demo 2 (donmuş) hâlâ eski kapıyı kullanır ve dönüşü 0 gösterir.
 - 1-D temsil: yükseklik ezilir, kamera 72 kolonun 12-24'ünü kapsar; kısmen görüş dışı nesne bir kenarı kaybeder.
 - LIF nokta-nöron modeli: looming'i konnektom hesaplamıyor, loom -> MDN sessiz.
 - Çarpışma testi: temiz sahne, tek senaryo, clearance toraks merkezinden, R tarafı kontrolü zayıf (4/5 çarpışma, ortalama -0.05); disk sanal.
 - Gerçek zaman: snapshot ~64 ms (GPU), görselleştirici 12-18 fps.
+- Canlı webcam looming: bkz. bölüm 12 (sentetik disk; gerçek nesnelerde kol, ince yatay nesne ve kenardan yaklaşma tetiklemedi; kilitli ayarlara sonradan `--sector-confirm 2`, `--fps 30`, `--disc-fade 0.15` eklendi).
 
 ## 9. Sıradaki adımlar
 
 1. Mecanum araba entegrasyonu: canlı kamera -> radial front-end + hibrit-B tetikleyici; gecikme ve eşik kalibrasyonu robotta ölçülecek.
-2. Fototaksi ışık algılayıcısını düzelt (mutlak parlaklık / doygunluk veya yerel arka plana göre kontrast); gerçek videoda doğrula. Bu, rastgele gerçek videoda fototaksi için ön koşul.
+2. Fototaksi ışık algılayıcısı: 10 Ara'da TAMAM (bölüm 14). İsteğe bağlı devamı: 0.9 tabanını soluk, uzak veya renkli bir ışıkla test et; döngüyü robotta kapat (dönüş arabayı sürer); merkeze yakın gürültü veya sağdaki 17-23°'lik zayıf nokta önemliyse decoder'ı yön başına birkaç gürültü çekilişiyle yeniden eğit.
 3. (Opsiyonel) Gecikme sorunsa rate-crossing ile tespit veya eşik taraması; ayrımdan ödün verir.
 4. (Opsiyonel) Telefonda hareketli ışık (A) ve yavaş/hızlı yaklaşma (B_slow, B_fast, hızlı yanal baseline) klipleri.
 
@@ -122,6 +137,7 @@ There is no real robot yet.
 - Robotta eşikler kamera ve ışıkla ne kadar değişir; otomatik kalibrasyon mümkün mü? (adaptive eşik tek başına çözmedi.)
 - PVLP141 yolunun LIF'te sessizliği model sadeleştirmesinden mi, bağlantıdan mı?
 - H_clean_v2 kayıt mesafesi doğrulanmadı (FOV çapraz kontrolü bunu bekliyor).
+- Konnektomun merkeze yakın güvenilmezliği bir decoder özelliği mi (birkaç gürültü çekilişiyle yeniden eğitilerek düzelir), yoksa LIF gürültüsünün kendi sınırı mı?
 
 ## 11. Kaçış refleksi, BANC kontrolü, fizik alternatifleri (30 Kas)
 
@@ -171,7 +187,7 @@ Durum: webcam looming refleksi TAMAM. Betik: `scripts/realtime_webcam.py` (radia
 - Taban değerler şart: `--min-cum 3e-5`, `--min-rate 1.2e-4` (varsayılan). iPhone'un sabit sahnesi cum/rate = 0 olarak kalibre oluyor; taban olmadan hibrit mandal basılı kalıyor (`outputs/realtime_webcam_20261201_185615.csv` içinde 884 karenin 712'si) ve yeniden tetikleme hiç olmuyor. Demo cum eşiğinin yalnızca 1.01 katında tetiklendi; marj ince.
 - Bilinen sınırlamalar: (1) gerçek nesneler: uzanmış kol, ince yatay dikdörtgen ve kenardan yaklaşma elle yapılan testlerde tetiklemedi; ortadan yaklaşan dikey kompakt nesne tetikledi; yanal sessiz kaldı; nedenleri doğrulanmadı (bölüm 8). Sentetik bindirme bunu aşar ve kontrollü bir uyarandır, gerçek nesneler için kanıt değildir. (2) Düz disk: `--disc-texture 0` yanal harekette 5/5 yanlış tetik verdi (disk belirme anındaki tek geçici kare 5 karelik sektör tutmasını açıyor); doku (30 gri seviye, varsayılan) vermedi. (3) Dizüstü webcam (`--cam 0`) aynı Aşama 1 testinde tutarsızdı (5 yaklaşma tetiği ama 3'ü disk kaybolduktan sonra, cum/th en çok 1.2, sektör +0.37 ile 1 yanlış yanal tetik); demo `--cam 1` kullanıyor, bu araştırılmadı. (4) FOE varyantı (`--center foe`): uzun sentetik kapsülü çözüyor (+1.00, merkez noktası ile +0.07), kliplerde yaklaşma skorlarını artırıyor, ama 0.35 üstü yanal kareler %0-2'den %9-12'ye çıktı ve canlıda kararsızdı; seçenek olarak duruyor, varsayılan değil. (5) Bu uyaranda tespit hareket başlangıcından yaklaşık 550 ms sonra (1 s'lik yaklaşma); simülatördeki 217 ms ile karşılaştırılamaz. (6) Freeze, jump, normal dizisi yalnızca ekrandaki bir durum makinesidir.
 - Demo klasörü notu: `04_webcam_looming/` içinde `wave_slowmo_185213.mp4` (tek yaklaşma için 3 tetik) ve `wave_slowmo_185640.mp4` (59 s, başarısız yeniden tetikleme) de duruyor; önceki gerçek nesne klipleri, tarihçe olarak saklanıyor.
-- Kalan işler: (1) gerçek robot / mecanum araba (sıradaki adım, başlamadı); (2) gerçek videoda fototaksi ışık algılayıcısı (engelli); (3) danışman için dokümantasyonun tamamlanması.
+- Kalan işler: (1) gerçek robot / mecanum araba (sıradaki adım, başlamadı); (2) gerçek videoda fototaksi ışık algılayıcısı (10 Ara'da tamam, bölüm 14); (3) danışman için dokümantasyonun tamamlanması.
 
 ## 13. Tüm demolarda 2.5B beyin haritası (1 Ara)
 
@@ -183,3 +199,37 @@ Durum: webcam looming refleksi TAMAM. Betik: `scripts/realtime_webcam.py` (radia
 - Demo 3 sayıları (güncel render, 1 Ara): loom atılma min clearance +0.96, ilk freeze 250 ms, çarpışma yok, ışığa 0.69 kala biter; fototaksi ışığa 0.68 kala biter; kontrol çarpışır (-0.97). Renderlar arasında fizik tam tekrarlanabilir olmadığı için biraz değişir (önceki renderlar +2.21, +1.93, +1.71).
 - Bilinen sınırlama: webcam beyin haritasında (Demo 4) DNp01 çubuğu atılmada düşük kalır, çünkü webcam sinyali yaklaşma tetiğinde eşiğinin yalnızca 1.2-1.9 katına ulaşır; sentetik klipler yaklaşık 20.000 katına çıkar ve DNp01'i 1000 Hz tavanında doyurur. Yeniden ölçeklenmedi.
 - Webcam Aşama 1 varsayılanları (`--fps 30`, `--sector-confirm 2`, `--disc-fade 0.15`): Aşama 1 sabit bir sahne ister; sahne hareket ederse yanlış tetikler çıkar (disksiz karelerin %12-28'inde sektör > 0.35). Bkz. README bölüm 9, madde 9.
+
+## 14. Canlı kamerada fototaksi (Demo 5): KAPANDI (10 Ara)
+
+Durum: tamam. Kod: `flysim/light_detector.py` (algılayıcı; self-check `python -m flysim.light_detector`), `scripts/live_light.py` (yalnızca algılayıcı, canlı), `scripts/webcam_phototaxis.py` (Demo 5), `scripts/test_light_phototaxis.py` (sentetik uçtan uca kontrol), `outputs/camera_real/exp_bright_region.py` / `.txt` (çevrimdışı algılayıcı testi). Açık döngü: kamera bir sineğin üzerinde değil, dönüş bir komut (ok) olarak gösterilir.
+
+**Algılayıcı.** Parlaklık = max(R, G, B), kare 320 piksel genişliğe ölçeklenir. Işık, karedeki en parlak pikselin 0.1 içindeki en büyük 8-bağlantılı bölgedir; yalnızca ortalama parlaklığı >= 0.9 ise (mutlak taban) kabul edilir. Güven = (ortalama - 0.9) / 0.1; konum max(güven, 0.3) ağırlığıyla yumuşatılır (parlak tespit hızlı izlenir); ışık kaybolursa son konum 10 kare tutulur (HOLD), sonra NONE. Yön (bearing) = yumuşatılmış ağırlık merkezinin pinhole azimutu (+ = sol; iPhone için hfov 67).
+- Neden 0.9: çevrimdışı, ışıksız kliplerde seçilen bölge webcam'de en çok 0.48'e, telefonda ise 0.82'ye kadar çıkar (duvarda 27 piksellik bir nokta, lamba yansıması); 0.6 tabanı telefon C ve H_clean_v2 karelerinin %100'ünü kabul etti. El feneri 0.98 (webcam klipleri A ve B_old_flashlight: görüş alanındaki her karede kabul). Canlı iPhone: duvar yaklaşık 0.70, el feneri 0.95-0.99.
+- Canlı algılayıcı testi (`outputs/live_light_20261210_104513.csv`, iPhone, 1.628 kare, yaklaşık 41 fps): sabit, yavaş, hızlı ve elle örtme testlerinin hepsi geçti (örtme: 719-720. kareler HOLD, 721'de yeniden TRACK); aydınlık odada daire el fenerinde kalır. Çevrimdışı ağırlık merkezi titreşimi 320 pikselde yaklaşık 1 piksel.
+
+**Beyin.** Yön `Phototaxis.turn_at_bearing` (`flysim/camera_replay.py`; decoder'ın eğitim girdisi olan `Retinotopy.current`) -> LIF -> tüm DN'ler üzerinde ridge decoder yolundan geçer. Her beyin koşusu gürültülü bir çekilistir: GPU kayan nokta yuvarlaması hangi nöronların ateşlediğini değiştirir, bu yüzden sabit bir yönde dönüşün standart sapması yaklaşık 0.18'dir (bir süreç içinde deterministik, süreçler arasında farklı). Yalnızca beyin, -33..33° arasında her 1°'de 8 çekiliş:
+
+| abs(yön) | 1-10° | 10-15 | 15-20 | 20-33 |
+|---|---|---|---|---|
+| tek koşu, işaret doğru | %76 | %56 | %75 | %96 |
+| 8 koşu ortalaması, işaret doğru | %89 | %70 | %90 | %100 |
+
+Sabit zayıf nokta: sağda 17-23° olan ışık yaklaşık +0.3 yerine yaklaşık -0.05 ortalama dönüş verir (her taramada görüldü). Eski kolon yolu (`Phototaxis.turn`, bulanıklaştırılmış 5°'lik kolonlar) bu gürültü içinde aynı performansı gösterir.
+
+**Demo 5'te gösterilen dönüş (hakemlik).** Girdi yönü ışığın şu anki tarafında olan son 5 beyin koşusunun ortalaması (yaklaşık 11 Hz'de yaklaşık 0.5 s). Bu ortalama 0'dan en az 2 standart hata uzaktaysa (abs(ortalama) >= 2 x 0.18 / sqrt(n)) ve abs(yön) >= 5° ise beynin dönüşü kullanılır; aksi halde dönüş, yedek kural -sin(yön)'dür (decoder'ın kendi eğitim hedefi; algılayıcının yönünden hesaplanır, konnektomdan DEĞİL). Ok turuncu = beyin, mavi = yedek kural; CSV sütunları `source`, `brain_conf`, `runs_used` (karenin arkasındaki her koşunun girdi_yönü:dönüş değeri).
+- Her kuralın nedeni (canlı CSV'ler): `webcam_phototaxis_20261210_111255.csv` (yalnızca güven testi): beynin emin olduğu ama işaretinin yanlış olduğu 11 kare, hepsi abs(yön) < 5° ve ışık merkezden geçerken (5° içinde hedef en çok 0.087, 5 koşu ortalamasının bir standart hatasının altında) -> merkez kapısı. `..._111833.csv` (+ merkez kapısı): -7.4 / -9.2°'de 2 yanlış kare, çünkü pencerede hâlâ geçişten önceki koşular vardı -> aynı-taraf filtresi. İki CSV yeniden puanlandığında: 0 yanlış kare, beyin payı %45 -> %44 (10°'lik kapı da orada 0 verdi ama gecikmeyi gidermek yerine gizler; 3.0 güven eşiği beyin payını %27'ye düşürdü).
+
+**Son Demo 5** (`outputs/demo_for_advisor/05_webcam_phototaxis/demo.mp4`; log `demo_log.csv` = `outputs/webcam_phototaxis_20261210_112204.csv`; iPhone, 15 s, 334 kare, 302'sinde yön var, -21.7..+26.5°):
+
+| abs(yön) | 0-5° | 5-10 | 10-15 | 15-20 | 20+ | hepsi |
+|---|---|---|---|---|---|---|
+| kare | 44 | 34 | 44 | 77 | 103 | 302 |
+| gösterilen dönüş, işaret doğru | %100 | %100 | %100 | %100 | %100 | %100 |
+| kontrol beyinde | %0 (kapı) | %32 | %68 | %81 | %83 | %62.6 |
+
+İşaret değişimi: 5, ışığın 5 merkez geçişine eşit. Aynı kayıtta tek beyin koşuları (yalnızca beyin, ortalamasız): 10°'nin altında %83, 10-20°'de %78, 20°'nin ötesinde %97 işaret doğru. HOLD ve NONE klibin sonunda çalışıyor (10 HOLD kare, sonra 32 NONE).
+
+**Sentetik kontrol:** `scripts/test_light_phototaxis.py`: -33..33° arasında her 1°'de bir nokta; algılayıcı yönü tam bulur; 3 beyin koşusunun ortalaması 25-33°'lik her abs(azimut) için doğru işareti verir.
+
+**Sınırlamalar.** (1) Açık döngü: hiçbir şey dönmez; kapalı döngü robot içindir. (2) Konnektom tek başına yaklaşık 20° içinde güvenilmez; yedek kural konnektom değil bir kuraldır ve Demo 5 karelerinin %37'sine karar verir; Demo 5 her gösterildiğinde bu söylenmelidir. (3) Ortalama alma dönüşe yaklaşık 0.5 s gecikme ekler. (4) 0.18 gürültü düzeyi bu GPU'da ölçüldü. (5) 0.9 tabanı tek tür ışıktan geliyor (kamerayı doyuran bir el feneri); soluk, uzak veya renkli bir ışık altında kalabilir. (6) iPhone için hfov 67 varsayılıyor. (7) Demo 1 (`brain_viz.py`, donmuş) eski kolon yolunu ortalamasız kullanır, bu yüzden aynı merkeze yakın gürültüye sahiptir; Demo 2 (donmuş) hâlâ eski 0.05 kapısını kullanır ve dönüşü 0 gösterir (kliplerinde ışık yok). (8) FlyGym 8/8 fototaksi sonucu bu algılayıcıyı değil, render edilen sinek gözlerini kullanır ve yeniden çalıştırılmadı.

@@ -151,6 +151,12 @@ class Phototaxis:
         rates = br.snapshot(I, warmup=WARMUP_STEPS).cpu().numpy()
         return self.dec.predict(rates), float(peak)
 
+    def turn_at_bearing(self, bearing):
+        """Turn for a light at a known bearing (rad, + = left), through Retinotopy.current (the decoder's training input; turn() above rebuilds
+        the bump from 5-deg columns and performs the same within noise). One call is one noisy draw: GPU float rounding changes which neurons
+        spike, sd ~0.18 per call vs |turn| ~0.3 at 20 deg; single-draw sign correct ~96% at 20-33 deg, 60-80% at 10-20 deg. Average several calls."""
+        return float(self.dec.predict(self.brain.snapshot(self.retino.current(bearing), warmup=WARMUP_STEPS).cpu().numpy())) if np.isfinite(bearing) else 0.0
+
 
 # ------------------------------------------------------------------ replay
 def replay(frames, theta, maps, hfov=HFOV_DEG, fps=FPS, delay_ms=None, photo=None, bg=None, keep_vectors=False, sat_mask=False, photo_every=1, frontend=None):

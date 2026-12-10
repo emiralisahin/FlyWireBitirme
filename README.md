@@ -7,11 +7,12 @@ The front-end uses **radial opponency**, so that sideways motion is not mistaken
 In the simulator the fly avoids every collision of a verified looming test (0/10, against 9/10 without the reflex), at the cost of a 217 ms detection latency.
 On real phone footage the front-end separates an approach from sideways motion by about 5.8x; this is preliminary support (one phone, one session, three takes), not a full validation.
 There is no real robot yet.
+Phototaxis also runs on a live camera (10 Dec): a brightest-region light detector gives the bearing, the connectome gives the turn when its output is decided, and a bearing rule takes over otherwise; in the Demo 5 recording the turn has the right sign on every frame and the connectome decides 62.6% of them.
 
 **Default looming response: Freeze (100 ms startle) followed by Jump (100 ms dash away), then normal arbitration.** `run_hybrid` uses `escape="jump"` unless told otherwise (`flysim/sim_hybrid.py`); the freeze-only behaviour is available via `escape="freeze"` (or `None`) for comparison, but is not the default. The freeze-only numbers quoted below (hybrid B 0/10, +0.61, 217 ms) are the comparison group; the default Freeze + Jump gives 0/10 with mean clearance +1.63 (the jump is a physics shortcut in FlyGym, see the escape-reflex section).
 
-- Status summary in Turkish and the session-resume notes: `PROJECT_STATE.md`.
-- Advisor demo package (three demos and a short guide): `outputs/demo_for_advisor/`.
+- Status summary and session-resume notes: `PROJECT_STATE.md` (English) and `PROJECT_STATE_tr.md` (Turkish).
+- Advisor demo package (five demos and a short guide): `outputs/demo_for_advisor/`.
 - Every number below is in `outputs/` (the file is named under each table) or in `PROJECT_STATE.md`; numbers that were first only console output were saved as `.txt` files next to their scripts.
 - `docs/README_latest_experiments_before_restore.md` is an older, longer experiment log (631 lines, with a duplicated body); it is kept for the detail it holds.
 
@@ -25,7 +26,7 @@ There is no real robot yet.
 | Live webcam looming reflex (`scripts/realtime_webcam.py`, synthetic disc overlay on the real iPhone feed, `--synthetic --cam 1`) | done (1 Dec), chapter closed | Stage 1 on iPhone: approach 5/5, lateral 0/5, static 0; demo: 1 fire (section 8 demo 4, section 9 item 9) |
 | Simulator collision test | done | hybrid B 0/10 collisions, control 9/10, first freeze 217 ms (section 6.5) |
 | Brain visualizer and advisor demos | done | sections 7 and 8 |
-| Phototaxis on arbitrary real-world video | **blocked** | the light detector fires on wall brightness gradients (section 9, item 3) |
+| Phototaxis on a live camera (`scripts/webcam_phototaxis.py`, brightest-region detector + brain / bearing-rule arbitration) | done (10 Dec), chapter closed | detector 4/4 live tests; Demo 5: turn sign correct on all 302 frames, brain in control 62.6% (section 6.6) |
 | Real robot (mecanum car) | not started | next step |
 
 ## 2. Architecture
@@ -333,6 +334,13 @@ Caveats of this test:
 - The radial thresholds were set at equal false-positive margin (rate 0.028, cumulative 0.0113; 1.3 x the maximum over a no-threat run at the noise level where the legacy trigger's calibrated threshold equals its theta = 0.05); other settings would move the latency/clearance trade-off (untested).
 - Clean scene only; the noisy stress scenario was not rerun.
 
+### 6.6 Phototaxis on a live camera (Demo 5, 10 Dec)
+`flysim/light_detector.py` finds the light as the largest region within 0.1 of the frame's brightest pixel and accepts it only if its mean brightness is >= 0.9; the position is smoothed by confidence and held for 10 frames when the light is lost. The bearing then drives the brain (`Phototaxis.turn_at_bearing`: retinotopy -> W -> LIF -> ridge decoder). Full method, rationale and numbers: `PROJECT_STATE.md` section 14.
+- Detector: offline, light-free regions reach at most 0.48 (webcam) / 0.82 (phone) and the flashlight 0.98, so the 0.9 floor accepts no light-free frame (0.6 accepted every frame of two phone clips; `outputs/camera_real/exp_bright_region.txt`). Live on the iPhone: static, slow, fast and hand-occlusion tests pass, and it stays on the flashlight in a lit room (`outputs/live_light_20261210_104513.csv`).
+- Brain alone: each run is a noisy draw (sd about 0.18 at a fixed bearing, from GPU rounding in the spiking network). Single-run sign correct 76% / 56% / 75% / 96% at 1-10 / 10-15 / 15-20 / 20-33 deg; mean of 8 runs 89 / 70 / 90 / 100%. A light 17-23 deg to the right gives a turn of about -0.05 instead of +0.3.
+- Arbitration shown in Demo 5: the mean of the last 5 brain runs from the light's current side is used when it is at least 2 standard errors from 0 and the light is at least 5 deg off-centre; otherwise the turn is -sin(bearing) from the detector (a rule, not the connectome). Arrow colour and the CSV `source` column say which.
+- Demo 5 (`outputs/demo_for_advisor/05_webcam_phototaxis/`, 15 s, 302 frames with a light): turn sign correct on 100% of frames, 5 sign flips at 5 centre crossings, brain in control on 62.6% of frames (0% within 5 deg by design, 32% at 5-10, 68% at 10-15, 81% at 15-20, 83% beyond 20 deg).
+
 ## 7. Brain visualizer (`scripts/brain_viz.py`, no physics)
 `python scripts/brain_viz.py` opens a live four-panel window (keys L light, B looming disc, S static, Space pause, Q quit); `--record` saves a GIF and an MP4 per mode plus a still. Recordings of all three modes (with title cards) are in `outputs/demo_for_advisor/01_synthetic/` (section 8).
 Options: `--frontend radial|old`, `--trigger hybrid_b|cum|rate`, `--tau-ms 120`, `--hfov 120`, `--photo-every 3`, `--seconds 8`, `--modes LBS`, `--names`, `--card-seconds`.
@@ -358,22 +366,24 @@ A guide in English and Turkish is in `outputs/demo_for_advisor/README_DEMO.md`; 
 | 3. FlyGym physics | `03_flygym/` (3 MP4s) | the simulated fly with a virtual disc: it freezes at 250 ms and does not collide (min clearance +0.96, current render); phototaxis stops 0.68 from the light with no freeze; the control collides (-0.97). These numbers vary slightly between renders (physics is not bit-reproducible: earlier renders +2.21, +1.93, +1.71; first freeze 205-250 ms) |
 
 Demo 2 thresholds are calibrated on C and H_clean_v2, so those two are clean by construction and B_med_1 is the actual test.
-Demo 2 shows the turn as 0 because the phototaxis light detector cannot be run on this footage (section 9, item 3).
+Demo 2 shows the turn as 0: its clips contain no light, and demo 2 is frozen with the old column-contrast detector, which fires on wall gradients (section 9, item 3).
 Demo 3 reproduces the 10-trial test of section 6.5 (the first 1.5 s are shown in x0.33 slow motion).
 | 4. live webcam looming | `04_webcam_looming/` (`wave_slowmo_191352_trimmed.mp4`, 15 s, 1280x720, 10 fps playback of ~37 fps capture) | `--synthetic --cam 1 --refractory 1.5`: a synthetic textured black disc composited on the live iPhone wall feed before the pipeline; one approach gives one freeze, jump, normal, safe sequence (1 fire, sector +0.89, cum/th 1.01). Synthetic overlay, not a real object. The folder also holds two earlier real-object clips (`wave_slowmo_185213.mp4`: 3 fires per approach, `wave_slowmo_185640.mp4`: 59 s with failed re-triggers) kept as history, not for presentation |
-Scripts: `scripts/brain_viz.py`, `scripts/make_demo_video.py`, `scripts/make_flygym_demo.py`, `scripts/realtime_webcam.py`.
+| 5. live camera phototaxis | `05_webcam_phototaxis/` (`demo.mp4`, 15 s; log `demo_log.csv`) | iPhone feed, a flashlight swept left and right: green circle = detected light, line from the bottom centre = bearing; right panel: the turn command arrow (orange = connectome, blue = bearing-rule fallback), the brain's own average and its confidence. 0 wrong-sign frames, the arrow flips only when the light crosses the centre, the connectome decides 62.6% of frames (section 6.6). Open loop: the arrow is a command |
+Scripts: `scripts/brain_viz.py`, `scripts/make_demo_video.py`, `scripts/make_flygym_demo.py`, `scripts/realtime_webcam.py`, `scripts/webcam_phototaxis.py`.
 
 ## 9. Known limitations
 
 1. **Latency.** Hybrid-B detection is about 190 ms later than the legacy trigger in the collision test (217 ms against 27 ms; section 6.5), so the clearance is smaller (+0.61 against +1.52). Accepted; rate-crossing detection (lower latency, some loss of separation) was deliberately not added and will be revisited on the robot if latency matters.
 2. **Thin real-world evidence.** One phone, one session, three approach takes of slow-to-medium speed, no moving-light clip on the phone, no slow or fast approaches, a baseline from a different session; the webcam evidence is indirect. Thresholds are per camera and lighting; the FOV is an estimate; ratios resting on a margin below about 2x are not decisive.
-3. **Phototaxis on real footage is blocked by the light detector (the wall-gradient blocker).** The brain's light detector (a column at least 0.05 brighter than the held background) fires on the wall's own brightness gradient: on the five light-free phone clips it is above the gate on 39-100% of frames (100% on C and B_med_2, 96% on H_clean_v2, contrast 0.07-0.08; `outputs/camera_real/exp_light_gate.txt`). Run on arbitrary real video it would produce false turns toward the brightest part of the wall, so phototaxis has not been run on real footage, and the demo shows the turn as 0. A better detector (absolute brightness or saturation, or a contrast measure relative to the local background) is needed before real-world use.
+3. **The old phototaxis light detector fails on real footage (replaced 10 Dec, see item 10 and section 6.6).** It accepted a column at least 0.05 brighter than the held background and fired on the wall's own brightness gradient: on the five light-free phone clips it is above the gate on 39-100% of frames (100% on C and B_med_2, 96% on H_clean_v2, contrast 0.07-0.08; `outputs/camera_real/exp_light_gate.txt`). The frozen demos 1 and 2 still use it; demo 2 shows the turn as 0.
 4. **1-D representation.** Elevation is collapsed before the detector, and the camera covers only 12 to 24 of the 72 azimuth columns; an object partly outside the field of view loses one flank.
 5. **LIF model.** A point-neuron model with uniform weights: looming is not computed by the connectome (4.1), the loom -> MDN path is silent (4.4), and Strategy B was not attempted (4.3).
 6. **Collision test.** Clean scene, one scenario, clearance measured from the thorax centre, a weak R-side control (section 6.5); the looming disc is virtual.
 7. **Real time.** A brain snapshot takes about 64 ms; the live visualizer ran at 12-18 fps; the webcam delivers frames in bursts (read gaps up to 90 ms), so recorder "dropped frame" counts measure read jitter, not frame loss.
 8. **No real robot yet.**
 9. **Live webcam looming (1 Dec).** Validated with a synthetic disc overlaid on the real iPhone feed (`--synthetic --cam 1`, `--refractory 1.5`, textured disc): Stage 1 approach 5/5, lateral 0/5, static 0 (fire about 550 ms after motion onset, disc radius about 120 of 200 px, sector +0.97; `outputs/realtime_webcam_20261201_190441.csv`); demo run: 1 fire. This is a controlled stimulus, not evidence for real objects. (a) With REAL objects an extended arm, a thin horizontal rectangle and an approach from the frame edge did not trigger in hand-held tests (a vertical compact object approaching the centre did); the causes (motion-centroid drift, too few moving pixels above `--flow-cutoff 1.0` / `--moving-min-px 50`, sector averaging) are hypotheses, not verified. A focus-of-expansion variant (`--center foe`) solved an elongated synthetic capsule but was unstable live and is not the default. (b) The thresholds need floors: the iPhone still scene calibrates to exactly 0, so `--min-cum 3e-5 --min-rate 1.2e-4` (webcam-derived) are applied; without them the hybrid latch stays held and nothing re-triggers. At the floors the demo fired at only 1.01x the cum threshold. (c) The flat black disc (`--disc-texture 0`) gave 5/5 false fires on lateral motion: one transient frame at disc onset opens the 5-frame `--sector-hold` gate; the textured disc did not. (d) The laptop webcam (`--cam 0`) was inconsistent in the same test (approach signal barely above threshold, 3 of 5 fires after the disc had vanished, 1 lateral false fire); the demo uses `--cam 1` and the webcam case was not investigated further. (e) The escape sequence on screen is simulated (border colours only), nothing moves. (f) **Stage 1 requires a static scene; moving scenes can trigger false positives** (in runs where the real scene moved, 12-28% of the frames WITHOUT a disc had sector > 0.35, against 0-3% in a still scene; the script prints a scene check). (h) The DNp01 bar of the webcam brain map stays low at the jump: the webcam signal only reaches 1.2-1.9x its threshold at the approach fire (the synthetic clips of demos 1-3 reach about 20,000x and saturate DNp01 at the 1000 Hz simulation cap), so the LIF readout is small on a 0-1000 Hz scale; known limitation, not rescaled. (g) Defaults of `scripts/realtime_webcam.py` after a lateral-false-fire regression: `--fps 30` (the start-up frame-rate estimate swung 15-64 fps on a 30 fps camera and cum scales with dt while the floors do not), `--sector-confirm 2` (the sector score must exceed 0.35 on 2 consecutive frames; the old 5-frame hold turned one onset frame into a gate leak), `--disc-fade 0.15` (the synthetic disc fades in and out, a pop is not an expansion).
+10. **Phototaxis on a live camera (10 Dec, section 6.6).** Open loop (the arrow is a command; nothing turns). The connectome alone is unreliable within about 20 deg of the light (a noisy draw per run, sd about 0.18; a weak spot 17-23 deg to the right), so Demo 5 uses averaged, gated brain runs and falls back to a bearing rule (-sin(bearing), not the connectome) on 37% of its frames; the averaging adds about 0.5 s of lag. The 0.18 noise level was measured on this GPU; the 0.9 floor comes from one kind of light (a flashlight that saturates the camera), so a dim, distant or coloured light may fall below it; hfov 67 is assumed. Demo 1 (frozen) has the same near-centre noise (no averaging); demo 2 (frozen) still uses the old gate. The 8/8 FlyGym phototaxis result (section 6.1) uses the rendered fly eyes, not this detector, and was not re-run.
 
 ## 10. Reproducing
 
@@ -390,14 +400,18 @@ python scripts/convert_phone.py                        # iPhone .MOV -> analysis
 python scripts/record_clips.py | record_bh.py | record_paper.py   # webcam recorders (interactive)
 python scripts/realtime_webcam.py --cam 1 --synthetic --refractory 1.5   # live looming test with a synthetic disc on the camera feed (keys 1-5, v, q; --auto-stage1 runs the 5/5/static script)
 python scripts/sweep_decoder.py                        # retinotopy gain x snapshot-length sweep
+python -m flysim.light_detector                        # light detector self-check
+python scripts/test_light_phototaxis.py                # synthetic light -> detector -> brain sign check
+python scripts/live_light.py --cam 1                   # live light detector only (or --cam <video>)
+python scripts/webcam_phototaxis.py --cam 1 --record outputs/demo_for_advisor/05_webcam_phototaxis/demo.mp4   # demo 5
 ```
 
 Layout:
-- `flysim/`: `brain`, `retinotopy`, `decoder`, `control`, `policies`, `world`, `vision`, `sim`, `sim_hybrid`, `looming` (legacy front-end), `looming_radial` (radial front-end, hybrid trigger), `camera_replay`, `calibration`, `config`.
+- `flysim/`: `brain`, `retinotopy`, `decoder`, `control`, `policies`, `world`, `vision`, `sim`, `sim_hybrid`, `looming` (legacy front-end), `looming_radial` (radial front-end, hybrid trigger), `camera_replay`, `calibration`, `config`, `brain_map` (2.5D brain map), `light_detector` (real-video light detector).
 - `scripts/`: the tools above plus the early probes (`probe_*.py`, `eval_positions.py`, `turn_radius.py`).
 - `outputs/`: raw logs and results (`ablation`, `freeze`, `hybrid`, `hybrid_b`, `camera`, `camera_real`, `calibration`, `related_work`, `brain_viz`, `demo_for_advisor`, the vision evaluations `eval_v_head_*.txt`).
-- `data/` (FlyWire matrix and annotations), `models/` (decoders), `docs/` (older notes), `PROJECT_STATE.md` (Turkish status and resume notes).
-- `sim.py`, `flysim/looming.py` and the phototaxis pipeline are unchanged; the code was frozen for the advisor presentation.
+- `data/` (FlyWire matrix and annotations), `models/` (decoders), `docs/` (older notes), `PROJECT_STATE.md` / `PROJECT_STATE_tr.md` (status and resume notes, English / Turkish).
+- `sim.py`, `flysim/looming.py` and the phototaxis pipeline are unchanged (10 Dec: one additive method, `Phototaxis.turn_at_bearing` in `flysim/camera_replay.py`); the code was frozen for the advisor presentation.
 
 ## Two-stage escape reflex, BANC check, physics alternatives (30 Nov)
 
@@ -427,7 +441,7 @@ Conclusion: **BANC v888 (brain + VNC) confirms FAFB.** There are 0 DNp01 -> MDN 
 | group | collisions | mean min clearance | worst | note |
 |---|---|---|---|---|
 | freeze only (hybrid B) | 0/10 | +0.61 | +0.33 | |
-| **freeze + backward (default)** | 0/10 | **+0.88** | +0.33 | 38 deg heading change |
+| freeze + backward (earlier default) | 0/10 | +0.88 | +0.33 | 38 deg heading change |
 | 90 deg swerve + run (1.0) | 9/10 | -0.74 | -1.90 | pivot then run: still runs toward the threat |
 | 180 deg swerve + run (1.0) | 9/10 | -1.11 | -2.07 | turns only 75 deg in 0.5 s |
 | 90 deg swerve + run at 1.5 | 8/10 | -0.68 | -2.71 | speed 1.5 is stable (26 vs 18 mm/s, no NaN) but does not fix it |

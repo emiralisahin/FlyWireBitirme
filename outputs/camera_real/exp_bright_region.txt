@@ -1,0 +1,20 @@
+clip                         light var region mean (med / min / max)   >=0.6  cx std  cy std |dcx| med area med
+raw/H                            0 A   0.442 / 0.407 / 0.448                 0%    12.1     5.8       0.3     1057
+raw/H                            0 B   0.399 / 0.363 / 0.408                 0%    22.7     3.6       0.2    27211
+raw/C                            0 A   0.423 / 0.419 / 0.427                 0%     1.1     1.8       0.3      890
+raw/C                            0 B   0.376 / 0.374 / 0.385                 0%     0.5     1.4       0.2    33256
+raw_paper/H_clean                0 A   0.455 / 0.424 / 0.495                 0%    35.4    23.1       0.6      963
+raw_paper/H_clean                0 B   0.414 / 0.377 / 0.479                 0%    34.4    21.9       0.3    17760
+raw_paper/B_med                  0 A   0.392 / 0.056 / 0.407                 0%    57.3    16.3       1.0     1096
+raw_paper/B_med                  0 B   0.348 / 0.028 / 0.369                 0%    72.7    18.3       0.2    30461
+raw_paper_phone/H_clean_v2       0 A   0.590 / 0.553 / 0.647                38%    15.1     5.0       0.3      602
+raw_paper_phone/H_clean_v2       0 B   0.672 / 0.599 / 0.737               100%    28.3    65.5       0.5       44
+raw_paper_phone/C                0 A   0.631 / 0.621 / 0.635               100%    22.4     9.0       2.1      865
+raw_paper_phone/C                0 B   0.816 / 0.801 / 0.824               100%     1.2     1.0       0.0       27
+raw_paper_phone/B_med_1          0 A   0.593 / 0.577 / 0.629                34%    53.5    22.0       0.5      646
+raw_paper_phone/B_med_1          0 B   0.545 / 0.524 / 0.822                35%   103.1    15.1       0.5     6700
+raw/A                            1 A   0.992 / 0.437 / 0.993                89%    90.3    11.3       1.2     5549
+raw/A                            1 B   0.981 / 0.389 / 0.984                88%    87.2     9.1       1.2     7975
+raw/B_old_flashlight             1 A   0.992 / 0.992 / 0.993               100%    10.5    20.5       0.3     7434
+raw/B_old_flashlight             1 B   0.981 / 0.979 / 0.984               100%    10.4    20.2       0.3    10045
+C = B gated by region mean >= 0.6: the '>=0.6' column of the B rows is C's detection rate (light clips) / false-positive rate (no-light clips).
