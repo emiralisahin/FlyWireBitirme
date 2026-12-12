@@ -14,10 +14,12 @@ from sklearn.linear_model import RidgeCV
 from sklearn.preprocessing import StandardScaler
 
 from .brain import LIFBrain
-from .config import MODELS_DIR, WARMUP_STEPS
+from .config import MALECNS, MODELS_DIR, RESEARCH, WARMUP_STEPS
 from .retinotopy import Retinotopy
 
-RETINO_PATH = MODELS_DIR / "decoder_retinotopic_ridge_warmup30.pkl"   # TEMP: baseline pkl left untouched
+RETINO_PATH = MODELS_DIR / ("decoder_malecns.pkl" if MALECNS          # MaleCNS connectome: own file
+                            else "decoder_research.pkl" if RESEARCH    # research preset: own file
+                            else "decoder_retinotopic_ridge_warmup30.pkl")
 
 
 class TurnDecoder:

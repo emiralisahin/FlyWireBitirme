@@ -1,0 +1,19 @@
+Graded DNp01 threshold sweep (first crossing, either side; loom half-angle 3 -> 60 deg over 500 ms)
+
+membrane x minimum-to-maximum over the whole 700 ms for non-loom stimuli: recede az +45: -537..-318, static disc 30 deg az +45: -454..-312, translating 12 deg disc: -496..-298, grey: -491..-285
+membrane x range before the loom reaches 30 deg (steps 0-47): loom az +45: L -479.2..-368.6 R -394.8..-314.5, loom az -45: L -491.8..-359.4 R -400.8..-318.6, loom az 0: L -490.8..-365.8 R -399.5..-316.2, loom az +20: L -489.9..-363.6 R -400.5..-316.0, loom az +80: L -486.9..-394.6 R -393.1..-326.8, loom az +45, el +30: L -456.4..-346.4 R -397.2..-316.8
+
+== threshold on rate r ==
+  +0.5: loom az +45 (right): 500 ms R (60 deg); loom az -45 (left): 525 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 520 ms R (60 deg); loom az +45, el +30: 540 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  +0.3: loom az +45 (right): 500 ms R (60 deg); loom az -45 (left): 525 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 520 ms R (60 deg); loom az +45, el +30: 540 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  +0.2: loom az +45 (right): 500 ms R (60 deg); loom az -45 (left): 525 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 520 ms R (60 deg); loom az +45, el +30: 540 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  +0.1: loom az +45 (right): 500 ms R (60 deg); loom az -45 (left): 525 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 520 ms R (60 deg); loom az +45, el +30: 535 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  +0.01: loom az +45 (right): 500 ms R (60 deg); loom az -45 (left): 525 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 520 ms R (60 deg); loom az +45, el +30: 535 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+
+== threshold on membrane x ==
+  -1: loom az +45 (right): 500 ms R (60 deg); loom az -45 (left): 525 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 520 ms R (60 deg); loom az +45, el +30: 535 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  -50: loom az +45 (right): 480 ms R (58 deg); loom az -45 (left): 515 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 505 ms R (60 deg); loom az +45, el +30: 510 ms R (60 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  -100: loom az +45 (right): 455 ms R (55 deg); loom az -45 (left): 500 ms L (60 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 485 ms R (59 deg); loom az +45, el +30: 490 ms R (59 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  -150: loom az +45 (right): 430 ms R (53 deg); loom az -45 (left): 480 ms L (58 deg); loom az 0 (centre): -; loom az +20: -; loom az +80: 465 ms R (57 deg); loom az +45, el +30: 465 ms R (57 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  -200: loom az +45 (right): 360 ms R (44 deg); loom az -45 (left): 460 ms L (56 deg); loom az 0 (centre): -; loom az +20: 555 ms R (60 deg); loom az +80: 375 ms R (46 deg); loom az +45, el +30: 440 ms R (54 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -
+  -250: loom az +45 (right): 300 ms R (38 deg); loom az -45 (left): 355 ms L (44 deg); loom az 0 (centre): -; loom az +20: 360 ms R (44 deg); loom az +80: 305 ms R (38 deg); loom az +45, el +30: 360 ms R (44 deg); recede az +45: -; static disc 30 deg az +45: -; translating 12 deg disc: -; grey: -

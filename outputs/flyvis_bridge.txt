@@ -1,0 +1,37 @@
+bridged FlyWire neurons: 64532 (49900 by own column, 14632 by type mean); flyvis frame: rotation 2 x 60 deg, mirrored True
+
+== K 100 Hz per unit, poisson spikes ==
+  LPC1   Hz baseline 0.02, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4    Hz baseline 65.40, loom 63.19, recede 64.30, bar 54.68; loom/recede 0.98; every loom run above every other run: no
+  DNp01  Hz baseline 153.80, loom 150.80, recede 141.20, bar 137.80; loom/recede 1.07; every loom run above every other run: no
+  T4a    Hz baseline 10.98, loom 11.19, recede 14.52, bar 19.02; loom/recede 0.77; every loom run above every other run: no
+  T5a    Hz baseline 13.49, loom 14.30, recede 14.67, bar 19.94; loom/recede 0.97; every loom run above every other run: no
+  Mi1    Hz baseline 88.83, loom 86.88, recede 85.76, bar 81.95; loom/recede 1.01; every loom run above every other run: no
+
+== K 100 Hz per unit, deterministic spikes ==
+  LPC1   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4    Hz baseline 64.78, loom 63.17, recede 62.57, bar 56.13; loom/recede 1.01; every loom run above every other run: no
+  DNp01  Hz baseline 150.20, loom 147.00, recede 156.80, bar 144.40; loom/recede 0.94; every loom run above every other run: no
+  T4a    Hz baseline 10.97, loom 11.20, recede 14.58, bar 18.98; loom/recede 0.77; every loom run above every other run: no
+  T5a    Hz baseline 13.48, loom 14.33, recede 14.69, bar 19.99; loom/recede 0.98; every loom run above every other run: no
+  Mi1    Hz baseline 88.79, loom 86.81, recede 85.72, bar 81.94; loom/recede 1.01; every loom run above every other run: no
+
+== K 30 Hz per unit, poisson spikes ==
+  LPC1   Hz baseline 0.02, loom 0.02, recede 0.03, bar 0.01; loom/recede 0.77; every loom run above every other run: no
+  LPLC2  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4    Hz baseline 3.03, loom 3.18, recede 3.18, bar 2.68; loom/recede 1.00; every loom run above every other run: no
+  DNp01  Hz baseline 10.20, loom 14.20, recede 10.00, bar 7.60; loom/recede 1.41; every loom run above every other run: no
+  T4a    Hz baseline 3.31, loom 3.38, recede 4.37, bar 5.69; loom/recede 0.77; every loom run above every other run: no
+  T5a    Hz baseline 4.00, loom 4.25, recede 4.37, bar 5.97; loom/recede 0.97; every loom run above every other run: no
+  Mi1    Hz baseline 26.66, loom 26.08, recede 25.74, bar 24.60; loom/recede 1.01; every loom run above every other run: no
+
+== K 30 Hz per unit, deterministic spikes ==
+  LPC1   Hz baseline 0.01, loom 0.01, recede 0.00, bar 0.00; loom/recede 3.00; every loom run above every other run: no
+  LPLC2  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4    Hz baseline 2.67, loom 2.92, recede 2.62, bar 2.37; loom/recede 1.11; every loom run above every other run: no
+  DNp01  Hz baseline 14.60, loom 8.80, recede 7.00, bar 8.20; loom/recede 1.25; every loom run above every other run: no
+  T4a    Hz baseline 3.30, loom 3.37, recede 4.39, bar 5.69; loom/recede 0.77; every loom run above every other run: no
+  T5a    Hz baseline 4.04, loom 4.29, recede 4.39, bar 6.00; loom/recede 0.98; every loom run above every other run: no
+  Mi1    Hz baseline 26.62, loom 26.03, recede 25.72, bar 24.58; loom/recede 1.01; every loom run above every other run: no

@@ -1,0 +1,65 @@
+== Fix 1: dual-tau conductance (tau_E 5 ms, tau_I 10 ms), whole network ==
+  scaling unchanged: exc 0.00192, inh 0.00556 per synapse; each spike adds k*W/tau to a conductance that decays with tau.
+  Test 1 (fix 1)  DNa01 L  DNa01 R  DNa02 L  DNa02 R   push-pull L-R   spikes/step
+  +60 deg             0.0      0.0      0.0      0.0           +0.0       10681
+  +20 deg             0.0      0.0      0.0      0.0           +0.0       10607
+  -20 deg             0.0      0.0      0.0      0.0           +0.0       10973
+  -60 deg             0.0      0.0      0.0      0.0           +0.0       11035
+  no light            0.0      0.0      0.0      0.0           +0.0        9791
+  push-pull follows the light's side at all 4 bearings (either polarity): False; no light +0.0 Hz vs |light| mean 0.0 Hz
+  Test 2 (fix 1) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.2  bar +a 0.6  bar -a 0.0   LC4 Hz: baseline 23.2  loom 11.5  recede 3.6  bar +a 7.7  bar -a 8.4
+  500 steps: finite True, 0.930 ms/step, GPU memory allocated 94 MiB
+
+== Fix 2: DNp01 raised threshold + adaptation (Fix 1 active), Test 2 only ==
+  Test 2 (thr +5, adapt 0.5) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.0  bar +a 0.4  bar -a 0.0   LC4 Hz: baseline 25.6  loom 11.7  recede 8.6  bar +a 12.9  bar -a 12.4
+  Test 2 (thr +5, adapt 1.0) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.0  bar +a 0.4  bar -a 0.0   LC4 Hz: baseline 25.6  loom 12.8  recede 8.6  bar +a 13.9  bar -a 12.4
+  Test 2 (thr +5, adapt 2.0) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.0  bar +a 0.4  bar -a 0.0   LC4 Hz: baseline 25.6  loom 12.8  recede 8.6  bar +a 13.8  bar -a 12.4
+  Test 2 (thr +10, adapt 0.5) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.0  bar +a 0.4  bar -a 0.0   LC4 Hz: baseline 24.7  loom 18.6  recede 12.9  bar +a 13.8  bar -a 6.8
+  Test 2 (thr +10, adapt 1.0) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.0  bar +a 0.4  bar -a 0.0   LC4 Hz: baseline 24.7  loom 18.6  recede 12.9  bar +a 13.8  bar -a 6.8
+  Test 2 (thr +10, adapt 2.0) DNp01 Hz: baseline 0.0  loom 0.0  recede 0.0  bar +a 0.0  bar -a 0.0   loom/recede 0.00
+      LPLC2 Hz: baseline 0.0  loom 0.3  recede 0.0  bar +a 0.4  bar -a 0.1   LC4 Hz: baseline 24.7  loom 18.6  recede 12.9  bar +a 13.8  bar -a 6.5
+  kept for Fixes 3-4: thr +5 mV, adapt 0.5 mV (largest loom minus max(recede, baseline) = +0.0 Hz)
+
+== Fix 3: DNa push-pull readout (Fixes 1-2 active), Test 1 only ==
+  Test 1 (fix 1-3)  DNa01 L  DNa01 R  DNa02 L  DNa02 R   push-pull L-R   spikes/step
+  +60 deg           140.0      0.0      0.0      0.0         +140.0       10688
+  +20 deg             0.0      0.0      0.0      0.0           +0.0       10607
+  -20 deg             0.0      0.0      0.0      0.0           +0.0       10973
+  -60 deg             0.0      0.0      0.0      0.0           +0.0       11035
+  no light            0.0      0.0      0.0      0.0           +0.0        9791
+  push-pull follows the light's side at all 4 bearings (either polarity): False; no light +0.0 Hz vs |light| mean 35.0 Hz
+
+== Fix 4: LC4 / LPLC2 linear readout (Fixes 1-3 active) ==
+  Not a W change: a 2-weight readout of population rates, like the ridge decoder.
+  It bypasses DNp01, so it is a decoder of LC4/LPLC2, not DNp01 firing.
+  fit on centred stimuli (loom 500 ms): decision = +0.0014 * LC4 + +0.0952 * LPLC2 +0.167  (LC4, LPLC2 in Hz, 50 ms bins, target 1 = loom)
+  train (centred, 500 ms): mean decision loom +0.21  recede +0.18  baseline +0.20  bar +0.20 | bins above 0.5: loom 0%  recede 0%  baseline 0%  bar 0%
+      loom/recede of the decision: 1.17
+  held-out (centre +15/+10 deg, 300 ms loom): mean decision loom +0.24  recede +0.24  baseline +0.20  bar +0.20 | bins above 0.5: loom 0%  recede 0%  baseline 0%  bar 0%
+      loom/recede of the decision: 1.01
+== Fix 1 variant (one-off run, copied by hand): each spike adds k*W instead of k*W/tau ==
+  (5x / 10x the charge per spike). DNa 0 Hz at every bearing and no light; network
+  15,500-16,000 spikes/step; DNp01 baseline 0, loom 0, recede 4.0, bar 0 Hz;
+  LPLC2 baseline 34.1, loom 28.3, recede 27.5 Hz. Finite. Worse than the normalised version.
+
+== Verdict (written by hand) ==
+  Fix 1 (dual tau): no explosion (finite, 0.93 ms/step, 94 MiB). It silences DNa (0 Hz
+    everywhere), DNp01 (0 Hz) and LPLC2 (0-0.6 Hz); the network gets busier (9,800-11,000
+    spikes/step vs 8,500-9,600 with one-step conductances). Did not help.
+  Fix 2 (DNp01 threshold +5/+10 mV, adaptation 0.5-2 mV): DNp01 0 Hz in all 6 settings.
+    A higher threshold and adaptation can only lower firing, and DNp01 was already silent.
+  Fix 3 (push-pull): with Fixes 1-2, the only DNa activity is DNa01-L 140 Hz at +60 deg
+    (all other bearings 0), so push-pull is +140 at +60 and 0 elsewhere: not
+    side-consistent. Fix 1 alone gave 0 at +60 in the same test, so even this one
+    response is run-to-run variability, not tuning.
+  Fix 4 (LC4/LPLC2 readout): not a W change, but it bypasses DNp01. Fit gives
+    decision = 0.0014*LC4 + 0.0952*LPLC2 + 0.167; mean decision loom 0.21 vs recede 0.18
+    (train, ratio 1.17) and 0.24 vs 0.24 held-out (ratio 1.01); no bin of any condition
+    crosses 0.5. Below the 1.5 target.
+  None of the four fixes gives stimulus-selective DNa or DNp01.

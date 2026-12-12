@@ -1,0 +1,42 @@
+
+== named inhibitors x 1: 47 edges onto AOTU019 (-3813 synapses) scaled ==
+  bearing +60: AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 376.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing +20: AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 252.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -20: AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 183.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -60: AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 207.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing none: AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 190.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+
+== named inhibitors x 0.1: 47 edges onto AOTU019 (-3813 synapses) scaled ==
+  bearing +60: AOTU019 L 142.0, AOTU019 R 330.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 152.0, DNa02 R 0.0 Hz; AOTU019 L-R -188.0 +- 210.5
+  bearing +20: AOTU019 L 197.0, AOTU019 R 365.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 48.0, DNa02 R 0.0 Hz; AOTU019 L-R -168.0 +- 128.5
+  bearing -20: AOTU019 L 160.0, AOTU019 R 317.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 143.0, DNa02 R 0.0 Hz; AOTU019 L-R -157.0 +- 129.9
+  bearing -60: AOTU019 L 171.0, AOTU019 R 322.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 107.0, DNa02 R 0.0 Hz; AOTU019 L-R -151.0 +- 74.1
+  bearing none: AOTU019 L 166.0, AOTU019 R 374.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 114.0, DNa02 R 0.0 Hz; AOTU019 L-R -208.0 +- 95.4
+
+== named inhibitors x 0.01: 47 edges onto AOTU019 (-3813 synapses) scaled ==
+  bearing +60: AOTU019 L 377.0, AOTU019 R 461.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 118.0, DNa02 R 0.0 Hz; AOTU019 L-R -84.0 +- 213.2
+  bearing +20: AOTU019 L 411.0, AOTU019 R 503.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 20.0, DNa02 R 0.0 Hz; AOTU019 L-R -92.0 +- 157.4
+  bearing -20: AOTU019 L 395.0, AOTU019 R 430.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 138.0, DNa02 R 0.0 Hz; AOTU019 L-R -35.0 +- 195.0
+  bearing -60: AOTU019 L 349.0, AOTU019 R 425.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 116.0, DNa02 R 0.0 Hz; AOTU019 L-R -76.0 +- 197.1
+  bearing none: AOTU019 L 438.0, AOTU019 R 519.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 69.0, DNa02 R 1.0 Hz; AOTU019 L-R -81.0 +- 92.9
+
+== named inhibitors x 0.001: 47 edges onto AOTU019 (-3813 synapses) scaled ==
+  bearing +60: AOTU019 L 379.0, AOTU019 R 461.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 189.0, DNa02 R 0.0 Hz; AOTU019 L-R -82.0 +- 155.0
+  bearing +20: AOTU019 L 414.0, AOTU019 R 511.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 16.0, DNa02 R 0.0 Hz; AOTU019 L-R -97.0 +- 140.5
+  bearing -20: AOTU019 L 428.0, AOTU019 R 528.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 89.0, DNa02 R 0.0 Hz; AOTU019 L-R -100.0 +- 109.8
+  bearing -60: AOTU019 L 401.0, AOTU019 R 497.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 31.0, DNa02 R 0.0 Hz; AOTU019 L-R -96.0 +- 218.8
+  bearing none: AOTU019 L 382.0, AOTU019 R 432.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 155.0, DNa02 R 0.0 Hz; AOTU019 L-R -50.0 +- 176.1
+
+== ALL inhibitory inputs x 0.01 (upper bound): 345 edges onto AOTU019 (-13370 synapses) scaled ==
+  bearing +60: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 26.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing +20: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 17.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -20: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 37.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -60: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 65.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing none: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 35.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+
+== ALL inhibitory inputs x 0 (upper bound): 345 edges onto AOTU019 (-13370 synapses) scaled ==
+  bearing +60: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 26.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing +20: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 17.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -20: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 37.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -60: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 65.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing none: AOTU019 L 1000.0, AOTU019 R 1000.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 35.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0

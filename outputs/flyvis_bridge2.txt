@@ -1,0 +1,56 @@
+== Step 1: LPLC2 inputs, absolute bridge (K 100, deterministic), loom, run 0 ==
+  LPLC2 mean membrane potential -65.0 mV (rest -52, threshold -45, E_inh -70); net synaptic events per LPLC2 neuron -20224 (excitatory +1758, inhibitory -21982) over 500 ms
+  largest inhibitory: PVLP011 -10471 events (-59.9 synapses/LPLC2, 355.0 Hz, LIF); Li21 -3955 events (-11.3 synapses/LPLC2, 670.6 Hz, LIF); Li33 -2297 events (-5.7 synapses/LPLC2, 806.0 Hz, LIF); LPi15 -2117 events (-8.7 synapses/LPLC2, 489.0 Hz, LIF); LPi14 -946 events (-3.9 synapses/LPLC2, 475.5 Hz, LIF); LPi11 -824 events (-29.4 synapses/LPLC2, 35.9 Hz, LIF); TmY5a -257 events (-8.6 synapses/LPLC2, 59.7 Hz, bridged); LPi12 -221 events (-1.5 synapses/LPLC2, 320.0 Hz, LIF)
+  largest excitatory: Tm20 +561 events (+19.8 synapses/LPLC2, 58.9 Hz, bridged); T4c +154 events (+32.5 synapses/LPLC2, 10.8 Hz, bridged); T5b +147 events (+30.3 synapses/LPLC2, 10.3 Hz, bridged); T5d +134 events (+21.2 synapses/LPLC2, 11.2 Hz, bridged); T5c +132 events (+35.7 synapses/LPLC2, 7.8 Hz, bridged); T4b +109 events (+18.7 synapses/LPLC2, 11.9 Hz, bridged); T5a +101 events (+16.4 synapses/LPLC2, 14.3 Hz, bridged); T4a +64 events (+13.5 synapses/LPLC2, 11.2 Hz, bridged)
+
+  LPLC2 disinhibition: 3487 inhibitory edges onto LPLC2 (-40760 synapses) scaled by 0.01
+
+-- Step 1: absolute bridge K 100, LPLC2 inhibition x 0.01
+  LPLC2  Hz baseline 20.62, loom 22.59, recede 29.55, bar 36.16; loom/recede 0.76; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4    Hz baseline 64.32, loom 62.06, recede 62.80, bar 55.35; loom/recede 0.99; every loom run above every other run: no
+  DNp01  Hz baseline 179.00, loom 173.00, recede 174.80, bar 208.80; loom/recede 0.99; every loom run above every other run: no
+  T4a    Hz baseline 10.97, loom 11.20, recede 14.58, bar 18.98; loom/recede 0.77; every loom run above every other run: no
+  T5a    Hz baseline 13.48, loom 14.33, recede 14.69, bar 19.99; loom/recede 0.98; every loom run above every other run: no
+
+-- Step 2: baseline-subtracted bridge K 100, LPLC2 inhibition x 0.01
+  LPLC2  Hz baseline 0.02, loom 0.59, recede 2.84, bar 4.42; loom/recede 0.21; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4    Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01  Hz baseline 2.20, loom 0.60, recede 3.40, bar 2.60; loom/recede 0.22; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.23, recede 3.47, bar 8.73; loom/recede 0.07; every loom run above every other run: no
+  T5a    Hz baseline 1.13, loom 2.07, recede 3.54, bar 9.42; loom/recede 0.58; every loom run above every other run: no
+
+-- Step 2: baseline-subtracted bridge K 300, LPLC2 inhibition x 0.01
+  LPLC2  Hz baseline 0.07, loom 4.63, recede 20.54, bar 37.10; loom/recede 0.23; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.07, recede 0.10, bar 0.00; loom/recede 0.74; every loom run above every other run: no
+  LC4    Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01  Hz baseline 1.60, loom 2.40, recede 15.20, bar 24.60; loom/recede 0.17; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.69, recede 10.44, bar 26.18; loom/recede 0.07; every loom run above every other run: no
+  T5a    Hz baseline 3.35, loom 6.15, recede 10.62, bar 28.24; loom/recede 0.58; every loom run above every other run: no
+
+-- Step 2: baseline-subtracted bridge K 100, W unchanged
+  LPLC2  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 0.50; every loom run above every other run: no
+  LC4    Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01  Hz baseline 1.80, loom 2.40, recede 2.20, bar 2.60; loom/recede 1.08; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.23, recede 3.47, bar 8.73; loom/recede 0.07; every loom run above every other run: no
+  T5a    Hz baseline 1.13, loom 2.07, recede 3.54, bar 9.42; loom/recede 0.58; every loom run above every other run: no
+
+-- Step 2: baseline-subtracted bridge K 300, W unchanged
+  LPLC2  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.01; loom/recede 1.00; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.06, recede 0.09, bar 0.00; loom/recede 0.62; every loom run above every other run: no
+  LC4    Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01  Hz baseline 2.40, loom 1.80, recede 2.40, bar 2.80; loom/recede 0.77; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.69, recede 10.44, bar 26.18; loom/recede 0.07; every loom run above every other run: no
+  T5a    Hz baseline 3.35, loom 6.15, recede 10.62, bar 28.24; loom/recede 0.58; every loom run above every other run: no
+
+== alignment check: flyvis grid rotation 3 x 60 deg, mirrored (second-best fit; c/d within 9-15 deg, a/b 46-58 deg) ==
+
+-- baseline-subtracted bridge K 300, LPLC2 inhibition x 0.01, alternative alignment
+  LPLC2  Hz baseline 0.07, loom 5.44, recede 22.62, bar 21.53; loom/recede 0.24; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.09, recede 0.04, bar 0.00; loom/recede 1.89; every loom run above every other run: no
+  LC4    Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01  Hz baseline 1.60, loom 4.60, recede 16.20, bar 10.60; loom/recede 0.29; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.69, recede 10.49, bar 28.37; loom/recede 0.07; every loom run above every other run: no
+  T5a    Hz baseline 3.37, loom 6.18, recede 10.90, bar 26.92; loom/recede 0.57; every loom run above every other run: no

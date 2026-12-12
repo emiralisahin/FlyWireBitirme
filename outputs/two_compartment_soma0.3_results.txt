@@ -1,0 +1,33 @@
+Synaptic input split: 70% dendrite / 30% soma (W unchanged)
+== Step 1: DNp01 two-compartment (single-tau full conductance base) ==
+  g_c per ms (leak 1/tau = 0.05 per ms); DNp01 Hz:
+  setting            baseline     loom   recede   bar +a   bar -a  loom/rec
+  point neuron           20.0     22.0     22.0     19.2     25.4     1.00   LPLC2 loom/recede 3.1/1.3
+  2-comp g_c 0.1          0.0      0.0      1.0      0.8      3.3     0.00   LPLC2 loom/recede 2.8/1.3
+      loom: soma -68.2..-46.6 mV, dendrite -68.8..-11.0 mV
+  2-comp g_c 0.5          0.0      2.0      4.0      2.9      9.6     0.50   LPLC2 loom/recede 2.8/1.3
+      loom: soma -68.5..-45.1 mV, dendrite -68.7..-14.3 mV
+  2-comp g_c 1.0          0.0     10.0      9.0      3.3      6.2     1.11   LPLC2 loom/recede 3.2/1.3
+      loom: soma -68.6..-45.8 mV, dendrite -68.6..-16.0 mV
+  chosen g_c 1.0 (largest loom minus max(recede, baseline) = +1.0 Hz); target met (loom > 1.5 x recede and > baseline): False
+
+== Step 2: DNp01 + DNa01/02 two-compartment (g_c 1.0), push-pull ==
+  skipped: Step 1 did not meet its target
+
+== Step 3: stability and cost ==
+  point neuron     500 steps: finite True, v range [-69.8, -45.0] mV, 1.018 ms/step
+  two-compartment  500 steps: finite True, v range [-69.7, -45.0] mV, 1.889 ms/step
+  extra state: one dendrite voltage per two-compartment neuron (6 floats).
+  default current-based brain, 500 steps: two identical point-neuron runs differ in 0 of 139249 other neurons; with the 6 decision neurons two-compartment, 2 other neurons differ (decision neurons: point [1, 1, 3, 3, 2, 4], two-comp [1, 1, 2, 3, 2, 4] spikes)
+== Verdict (written by hand) ==
+  The 70/30 split closes the 2 mV gap: DNp01 fires again (soma reaches threshold) at
+  g_c 0.5 and 1.0, but it is not loom-selective. Best (g_c 1.0): baseline 0, loom 10.0,
+  recede 9.0, bar 3.3 / 6.2 Hz (loom/recede 1.11, target 1.5). g_c 0.5: loom 2.0, recede 4.0,
+  bar -a 9.6. g_c 0.1: loom 0, recede 1.0, bar -a 3.3. Over 500 ms, 10 Hz is 10 spikes summed
+  over the two DNp01, so these counts are small and noisy.
+  The one gain: baseline is now 0 Hz at every g_c (the point neuron fired 20 Hz on a plain
+  background).
+  Step 2 (DNa push-pull) skipped: its condition was Step 1 success.
+  Stable. Step time 1.89 vs 1.02 ms (single measurement under different machine load than
+  the 0% run; not profiled). Default brain: 2 other neurons differ (was 29,669 with no soma
+  input), because the 6 neurons now spike almost as point neurons do.

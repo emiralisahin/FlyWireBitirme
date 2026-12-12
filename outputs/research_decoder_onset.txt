@@ -1,0 +1,1 @@
+research preset, gain 20, warm-up 0 (onset-transient readout): decoder held-out-block R2=+0.741, sign correct (|bearing|>15deg)=0.95 -> decoder_research.pkl

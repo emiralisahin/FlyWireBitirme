@@ -17,7 +17,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import flysim  # noqa: F401
 from flysim.brain import LIFBrain
-from flysim.config import OUTPUT_DIR, RetinotopyParams
+from flysim.config import OUTPUT_DIR, RESEARCH, RetinotopyParams
 from flysim.decoder import TurnDecoder
 from flysim.retinotopy import Retinotopy
 
@@ -50,7 +50,8 @@ for gain in GAINS:
               f"mean_rate={rows[-1]['mean_rate']}", flush=True)
 
 OUTPUT_DIR.mkdir(exist_ok=True)
-with open(OUTPUT_DIR / "decoder_sweep.csv", "w", newline="") as f:
+# the research preset (FLYSIM_RESEARCH=1) writes its own file so the original sweep is kept
+with open(OUTPUT_DIR / ("decoder_sweep_research.csv" if RESEARCH else "decoder_sweep.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
 
 print("\nheld-out R2 (rows=gain, cols=steps)")

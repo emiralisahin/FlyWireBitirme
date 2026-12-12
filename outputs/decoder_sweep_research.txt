@@ -1,0 +1,63 @@
+gain=  1 steps= 25  R2=+0.094  sign=0.63  mean_rate=0.0401
+gain=  1 steps= 50  R2=-0.020  sign=0.56  mean_rate=0.051
+gain=  1 steps=100  R2=-0.049  sign=0.54  mean_rate=0.0563
+gain=  1 steps=200  R2=-0.057  sign=0.55  mean_rate=0.059
+gain=  1 steps=400  R2=-0.320  sign=0.45  mean_rate=0.0603
+gain=  2 steps= 25  R2=+0.075  sign=0.66  mean_rate=0.0413
+gain=  2 steps= 50  R2=+0.139  sign=0.67  mean_rate=0.0514
+gain=  2 steps=100  R2=+0.083  sign=0.63  mean_rate=0.0563
+gain=  2 steps=200  R2=+0.010  sign=0.63  mean_rate=0.059
+gain=  2 steps=400  R2=+0.082  sign=0.65  mean_rate=0.0604
+gain=  3 steps= 25  R2=+0.466  sign=0.86  mean_rate=0.0419
+gain=  3 steps= 50  R2=+0.380  sign=0.85  mean_rate=0.0515
+gain=  3 steps=100  R2=+0.317  sign=0.81  mean_rate=0.0564
+gain=  3 steps=200  R2=+0.307  sign=0.85  mean_rate=0.0591
+gain=  3 steps=400  R2=+0.286  sign=0.81  mean_rate=0.0604
+gain=  5 steps= 25  R2=+0.409  sign=0.77  mean_rate=0.0431
+gain=  5 steps= 50  R2=+0.331  sign=0.76  mean_rate=0.052
+gain=  5 steps=100  R2=+0.333  sign=0.77  mean_rate=0.0568
+gain=  5 steps=200  R2=+0.226  sign=0.74  mean_rate=0.0592
+gain=  5 steps=400  R2=+0.196  sign=0.69  mean_rate=0.0605
+gain=  8 steps= 25  R2=+0.645  sign=0.82  mean_rate=0.0442
+gain=  8 steps= 50  R2=+0.556  sign=0.82  mean_rate=0.0525
+gain=  8 steps=100  R2=+0.514  sign=0.81  mean_rate=0.0569
+gain=  8 steps=200  R2=+0.547  sign=0.83  mean_rate=0.0591
+gain=  8 steps=400  R2=+0.588  sign=0.87  mean_rate=0.0603
+gain= 12 steps= 25  R2=+0.702  sign=0.90  mean_rate=0.045
+gain= 12 steps= 50  R2=+0.654  sign=0.89  mean_rate=0.053
+gain= 12 steps=100  R2=+0.658  sign=0.91  mean_rate=0.0571
+gain= 12 steps=200  R2=+0.714  sign=0.91  mean_rate=0.0592
+gain= 12 steps=400  R2=+0.715  sign=0.91  mean_rate=0.0603
+gain= 20 steps= 25  R2=+0.652  sign=0.91  mean_rate=0.0452
+gain= 20 steps= 50  R2=+0.669  sign=0.91  mean_rate=0.0528
+gain= 20 steps=100  R2=+0.679  sign=0.93  mean_rate=0.0571
+gain= 20 steps=200  R2=+0.700  sign=0.93  mean_rate=0.0594
+gain= 20 steps=400  R2=+0.749  sign=0.95  mean_rate=0.0605
+gain= 30 steps= 25  R2=+0.719  sign=0.90  mean_rate=0.0454
+gain= 30 steps= 50  R2=+0.708  sign=0.90  mean_rate=0.053
+gain= 30 steps=100  R2=+0.674  sign=0.91  mean_rate=0.0572
+gain= 30 steps=200  R2=+0.695  sign=0.91  mean_rate=0.0594
+gain= 30 steps=400  R2=+0.746  sign=0.94  mean_rate=0.0604
+gain= 45 steps= 25  R2=+0.522  sign=0.83  mean_rate=0.0451
+gain= 45 steps= 50  R2=+0.454  sign=0.84  mean_rate=0.0529
+gain= 45 steps=100  R2=+0.411  sign=0.83  mean_rate=0.057
+gain= 45 steps=200  R2=+0.546  sign=0.83  mean_rate=0.0594
+gain= 45 steps=400  R2=+0.523  sign=0.87  mean_rate=0.0605
+gain= 60 steps= 25  R2=+0.548  sign=0.84  mean_rate=0.0452
+gain= 60 steps= 50  R2=+0.472  sign=0.82  mean_rate=0.053
+gain= 60 steps=100  R2=+0.502  sign=0.85  mean_rate=0.0572
+gain= 60 steps=200  R2=+0.546  sign=0.89  mean_rate=0.0596
+gain= 60 steps=400  R2=+0.627  sign=0.88  mean_rate=0.0607
+
+held-out R2 (rows=gain, cols=steps)
+gain       25      50     100     200     400
+   1    +0.09   -0.02   -0.05   -0.06   -0.32
+   2    +0.07   +0.14   +0.08   +0.01   +0.08
+   3    +0.47   +0.38   +0.32   +0.31   +0.29
+   5    +0.41   +0.33   +0.33   +0.23   +0.20
+   8    +0.65   +0.56   +0.51   +0.55   +0.59
+  12    +0.70   +0.65   +0.66   +0.71   +0.71
+  20    +0.65   +0.67   +0.68   +0.70   +0.75
+  30    +0.72   +0.71   +0.67   +0.69   +0.75
+  45    +0.52   +0.45   +0.41   +0.55   +0.52
+  60    +0.55   +0.47   +0.50   +0.55   +0.63

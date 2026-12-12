@@ -1,0 +1,32 @@
+model: research preset True, warm-up 0
+
+== Test 1, LPLC2 population (210 neurons), stock (photoreceptor drive only) ==
+  cond        mean Hz (runs)  peak 50-ms Hz  trigger > 3.09 Hz
+  baseline      1.54 +- 0.10     2.34 +- 0.20              0/5
+  loom          1.55 +- 0.14     2.57 +- 0.32              0/5
+  recede        1.46 +- 0.08     2.50 +- 0.17              0/5
+  bar           1.25 +- 0.03     2.23 +- 0.33              0/5
+  loom / recede (mean rate): 1.06; detection loom 0/5, recede 0/5, bar 0/5, baseline 0/5 (target loom > 80%, recede / baseline < 20%)
+
+== Test 1, LPLC2 population (210 neurons), Reichardt T4/T5 input (ds_gain 60) ==
+  cond        mean Hz (runs)  peak 50-ms Hz  trigger > 3.09 Hz
+  baseline      1.54 +- 0.10     2.34 +- 0.20              0/5
+  loom          1.49 +- 0.14     2.44 +- 0.34              0/5
+  recede        1.48 +- 0.09     2.72 +- 0.36              1/5
+  bar           1.12 +- 0.05     2.40 +- 0.14              0/5
+  loom / recede (mean rate): 1.01; detection loom 0/5, recede 1/5, bar 0/5, baseline 0/5 (target loom > 80%, recede / baseline < 20%)
+
+== Test 2, AOTU019 (left 1, right 1 neurons), 0 warm-up + 200 steps, 5 runs ==
+   bearing   AOTU019_L Hz   AOTU019_R Hz       L - R Hz  target -sin
+      60.0    238.0 +- 13.6    184.0 +- 16.6    +54.0 +- 19.6        -0.87
+      20.0    251.0 +- 21.5    189.0 +- 17.4    +62.0 +- 20.4        -0.34
+     -20.0    248.0 +- 33.3    200.0 +- 20.7    +48.0 +- 31.2        +0.34
+     -60.0    245.0 +-  6.3    179.0 +- 11.6    +66.0 +- 15.9        +0.87
+      None    292.0 +- 16.0    201.0 +- 15.9    +91.0 +- 16.9        +0.00
+  correlation of mean L - R with the target -sin(bearing) over the 4 bearings: +0.30
+  sign split: +60/+20 vs -20/-60 means [54.0, 62.0, 48.0, 66.0]; consistent with the target no, with the opposite polarity no
+  k 0.01 : turn mean 60.0: +0.54, 20.0: +0.62, -20.0: +0.48, -60.0: +0.66, None: +0.87
+  k 0.05 : turn mean 60.0: +1.00, 20.0: +1.00, -20.0: +0.75, -60.0: +1.00, None: +1.00
+  k 0.1  : turn mean 60.0: +1.00, 20.0: +1.00, -20.0: +0.70, -60.0: +1.00, None: +1.00
+  k 0.5  : turn mean 60.0: +1.00, 20.0: +1.00, -20.0: +0.60, -60.0: +1.00, None: +1.00
+  k 1    : turn mean 60.0: +1.00, 20.0: +1.00, -20.0: +0.60, -60.0: +1.00, None: +1.00

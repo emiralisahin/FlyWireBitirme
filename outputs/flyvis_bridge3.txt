@@ -1,0 +1,55 @@
+== Step 1: flyvis alone; change from the end of the still period, summed over 500 ms ==
+-- original (bright first, sudden onset)
+  baseline T4 mean change    -7.85, T5 mean change    +2.80, radial readout change    +854.3
+  loom     T4 mean change    -6.34, T5 mean change    +6.81, radial readout change   +5662.5
+  recede   T4 mean change    +4.69, T5 mean change   +12.26, radial readout change   -4418.5
+  bar      T4 mean change    +8.29, T5 mean change   +18.90, radial readout change   +3419.8
+-- clean, hard edge
+  baseline T4 mean change    -7.85, T5 mean change    +2.80, radial readout change    +854.3
+  loom     T4 mean change    -6.72, T5 mean change    +6.38, radial readout change   +5666.6
+  recede   T4 mean change   +23.38, T5 mean change   -23.87, radial readout change  -24412.2
+  bar      T4 mean change    +8.29, T5 mean change   +18.90, radial readout change   +3419.8
+-- clean, soft edge 5 deg
+  baseline T4 mean change    -7.85, T5 mean change    +2.80, radial readout change    +854.3
+  loom     T4 mean change    -6.57, T5 mean change    +6.54, radial readout change   +5916.7
+  recede   T4 mean change   +22.54, T5 mean change   -23.73, radial readout change  -24410.2
+  bar      T4 mean change    +8.29, T5 mean change   +18.90, radial readout change   +3419.8
+
+== Step 3: normal polarity; baseline-subtracted bridge K 300, LPLC2 inhibition x 0.01 ==
+-- original (bright first, sudden onset)
+  LPLC2  Hz baseline 0.06, loom 4.68, recede 20.72, bar 39.66; loom/recede 0.23; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.05, recede 0.11, bar 3.16; loom/recede 0.50; every loom run above every other run: no
+  LC4    Hz baseline 0.27, loom 0.42, recede 0.37, bar 0.43; loom/recede 1.13; every loom run above every other run: no
+  DNp01  Hz baseline 4.80, loom 5.00, recede 18.40, bar 30.80; loom/recede 0.28; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.70, recede 10.46, bar 0.94; loom/recede 0.07; every loom run above every other run: no
+  T5a    Hz baseline 3.28, loom 6.11, recede 10.57, bar 8.41; loom/recede 0.58; every loom run above every other run: no
+-- clean, hard edge
+  LPLC2  Hz baseline 0.05, loom 4.13, recede 65.39, bar 42.81; loom/recede 0.06; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.06, recede 0.00, bar 1.07; loom/recede 12.00; every loom run above every other run: no
+  LC4    Hz baseline 0.27, loom 0.30, recede 296.67, bar 14.99; loom/recede 0.00; every loom run above every other run: no
+  DNp01  Hz baseline 5.40, loom 3.00, recede 357.80, bar 34.20; loom/recede 0.01; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.49, recede 90.15, bar 2.55; loom/recede 0.01; every loom run above every other run: no
+  T5a    Hz baseline 3.28, loom 5.80, recede 14.78, bar 11.41; loom/recede 0.39; every loom run above every other run: no
+-- clean, soft edge 5 deg
+  LPLC2  Hz baseline 0.05, loom 4.08, recede 64.73, bar 42.74; loom/recede 0.06; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.05, recede 0.00, bar 1.02; loom/recede 11.50; every loom run above every other run: no
+  LC4    Hz baseline 0.32, loom 0.15, recede 291.34, bar 15.05; loom/recede 0.00; every loom run above every other run: no
+  DNp01  Hz baseline 3.80, loom 2.80, recede 358.00, bar 30.80; loom/recede 0.01; every loom run above every other run: no
+  T4a    Hz baseline 0.00, loom 0.54, recede 89.47, bar 2.55; loom/recede 0.01; every loom run above every other run: no
+  T5a    Hz baseline 3.28, loom 5.92, recede 14.67, bar 11.41; loom/recede 0.40; every loom run above every other run: no
+
+== Step 2: T4 <-> T5 SWAPPED (non-biological diagnostic); baseline-subtracted bridge K 300, LPLC2 inhibition x 0.01 ==
+-- clean, hard edge
+  LPLC2  Hz baseline 0.09, loom 2.08, recede 94.58, bar 43.75; loom/recede 0.02; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.01, recede 0.01, bar 2.09; loom/recede 0.86; every loom run above every other run: no
+  LC4    Hz baseline 0.27, loom 0.17, recede 297.91, bar 14.73; loom/recede 0.00; every loom run above every other run: no
+  DNp01  Hz baseline 4.20, loom 5.40, recede 397.60, bar 32.80; loom/recede 0.01; every loom run above every other run: no
+  T4a    Hz baseline 3.29, loom 5.75, recede 14.78, bar 11.37; loom/recede 0.39; every loom run above every other run: no
+  T5a    Hz baseline 0.00, loom 0.48, recede 89.62, bar 2.56; loom/recede 0.01; every loom run above every other run: no
+-- clean, soft edge 5 deg
+  LPLC2  Hz baseline 0.07, loom 2.06, recede 93.88, bar 43.90; loom/recede 0.02; every loom run above every other run: no
+  LPC1   Hz baseline 0.00, loom 0.00, recede 0.00, bar 2.09; loom/recede 0.67; every loom run above every other run: no
+  LC4    Hz baseline 0.28, loom 0.28, recede 301.16, bar 14.44; loom/recede 0.00; every loom run above every other run: no
+  DNp01  Hz baseline 3.00, loom 3.00, recede 405.00, bar 34.80; loom/recede 0.01; every loom run above every other run: no
+  T4a    Hz baseline 3.29, loom 5.86, recede 14.68, bar 11.37; loom/recede 0.40; every loom run above every other run: no
+  T5a    Hz baseline 0.00, loom 0.53, recede 88.97, bar 2.56; loom/recede 0.01; every loom run above every other run: no

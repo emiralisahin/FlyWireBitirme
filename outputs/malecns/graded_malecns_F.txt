@@ -1,0 +1,21 @@
+
+== F: M+ layered, no feedback from outside their graph onto the optic lobe (diagnostic) ==
+  neurons 164789, edges 6946774 (added 1134498), fitted edges 1626450 over 1431 type pairs; 67709 neurons of 83 fitted types; removed feedback edges 423406; homeostat bias on 0 pooling types
+  T4/T5 direction index: T4aL +0.40, T4aR +0.62, T5aL +0.12, T5aR +0.37, T4bL +0.38, T4bR +0.40, T5bL +0.13, T5bR +0.03, T4cL +0.67, T4cR +0.86, T5cL +0.58, T5cR +0.78, T4dL +0.41, T4dR +0.72, T5dL +0.31, T5dR +0.65; mean +0.46
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   1.226   0.000   0.035   0.000   0.056   0.000   0.000   0.000 | loom/recede 35.38, selectivity vs worst +0.91
+  LPLC2R top5:   0.000   4.033   0.000   0.026   0.000   0.360   0.000   0.000 | loom/recede 156.31, selectivity vs worst +0.84
+  LPLC2L mean:   0.083   0.000   0.002   0.000   0.003   0.000   0.000   0.000 | loom/recede 45.24, selectivity vs worst +0.92
+  LPLC2R mean:   0.000   0.321   0.000   0.001   0.000   0.020   0.000   0.000 | loom/recede 226.40, selectivity vs worst +0.88
+  LC4L top5:   1.048   0.001   0.003   0.000   0.000   0.000   0.000   0.000 | loom/recede 405.85, selectivity vs worst +0.99
+  LC4R top5:   0.008   2.992   0.000   0.021   0.000   0.000   0.000   0.000 | loom/recede 142.85, selectivity vs worst +0.99
+  LC4L mean:   0.085   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 469.59, selectivity vs worst +0.98
+  LC4R mean:   0.003   0.345   0.000   0.002   0.000   0.000   0.000   0.000 | loom/recede 181.28, selectivity vs worst +0.98
+  DNp01L mean:   0.026   0.026   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 26332.81, selectivity vs worst +0.00
+  DNp01R mean:   0.027   0.027   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 26625.38, selectivity vs worst +0.00
+  bearing +60: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 0.000, DNa02R 0.000, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing +20: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 0.000, DNa02R 0.000, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing -20: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 0.000, DNa02R 0.000, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing -60: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 0.000, DNa02R 0.000, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing none: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 0.000, DNa02R 0.000, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  under grey: 4.3% of all neurons saturated (r > 9 of 10); optic lamina L1-L3 mean 0.001

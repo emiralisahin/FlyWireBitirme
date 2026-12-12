@@ -1,0 +1,87 @@
+LIF: v_rest -52.0, thr -45.0 (gap 7.0 mV), tau 20.0 ms, w_syn 0.1, dt 1.0 ms, 200 steps + 30 warm-up
+Firing needs mean drive >= gap/tau = 0.35 mV/step (drive ratio = tau*drive/gap >= 1).
+NOTE: the model has no 'threshold 1.0'; one spike through a W=70 synapse alone is a full 7 mV.
+
+== 1.1 Incoming weights and drive (bearing +20 = light on the LEFT) ==
+
+DNa02 right (idx 332, in decoder out_idx: True)
+  inputs 579 pre neurons; total +15255 / -7770 synapses -> all-fire drive 1525.5 mV exc, 777.0 mV inh per step
+  bearing +20: rate 0.0 Hz, mean v -1325.25 mV; drive exc 139.081 inh -203.189 net -64.108 mV/step -> ratio -183.16
+  bearing -20: rate 0.0 Hz, mean v -1303.58 mV; drive exc 142.963 inh -207.594 net -64.632 mV/step -> ratio -184.66
+  top 10 inputs by |W|:   weight  type        side   rate+20  rate-20 (Hz)
+       +717  AN03A008    right     0.0     0.0
+       -528  PS049       right     0.0     0.0
+       +319  LAL018      right     0.0     0.0
+       +307  CB0431      right     0.0     0.0
+       +297  DNa03       right     0.0     0.0
+       -289  AOTU019     left      0.0     0.0
+       +266  PS013       right     0.0    25.0
+       -263  PS059       right  1000.0  1000.0
+       -259  PS059       right   995.0   995.0
+       +255  DNae005     right     0.0     0.0
+
+DNa01 left (idx 406, in decoder out_idx: True)
+  inputs 296 pre neurons; total +6269 / -5359 synapses -> all-fire drive 626.9 mV exc, 535.9 mV inh per step
+  bearing +20: rate 0.0 Hz, mean v -1302.10 mV; drive exc 28.713 inh -92.820 net -64.106 mV/step -> ratio -183.16
+  bearing -20: rate 0.0 Hz, mean v -1291.01 mV; drive exc 27.970 inh -92.714 net -64.744 mV/step -> ratio -184.98
+  top 10 inputs by |W|:   weight  type        side   rate+20  rate-20 (Hz)
+       +448  VES007      left      0.0     0.0
+       -391  LT51        left      0.0     0.0
+       -308  LAL124      right     0.0     0.0
+       +284  VES074      right     0.0     0.0
+       +264  CB0297      right     0.0     0.0
+       -254  CB0283      left    985.0  1000.0
+       -239  AN_multi_100 right    25.0     0.0
+       -226  DNge123     right     5.0    35.0
+       -213  LAL054      left    270.0   215.0
+       +207  CB0202      left      0.0     0.0
+
+DNa01 right (idx 704, in decoder out_idx: True)
+  inputs 305 pre neurons; total +6660 / -5821 synapses -> all-fire drive 666.0 mV exc, 582.1 mV inh per step
+  bearing +20: rate 0.0 Hz, mean v -1103.29 mV; drive exc 23.458 inh -77.267 net -53.809 mV/step -> ratio -153.74
+  bearing -20: rate 0.0 Hz, mean v -1102.61 mV; drive exc 22.833 inh -76.980 net -54.147 mV/step -> ratio -154.70
+  top 10 inputs by |W|:   weight  type        side   rate+20  rate-20 (Hz)
+       +449  VES007      right     0.0     0.0
+       -390  LT51        right     0.0     0.0
+       +320  VES074      left      0.0     0.0
+       -310  DNge123     left      0.0     0.0
+       -285  AN_multi_100 left      0.0     0.0
+       +281  CB0297      left      0.0     0.0
+       -259  LAL124      left      0.0     0.0
+       -247  CB0283      right   960.0   950.0
+       +225  CB4105      left      0.0     0.0
+       -218  CB0677      left      0.0     0.0
+
+DNa02 left (idx 130268, in decoder out_idx: True)
+  inputs 557 pre neurons; total +15464 / -7411 synapses -> all-fire drive 1546.4 mV exc, 741.1 mV inh per step
+  bearing +20: rate 430.0 Hz, mean v -127.54 mV; drive exc 183.146 inh -166.428 net 16.718 mV/step -> ratio 47.77
+  bearing -20: rate 480.0 Hz, mean v -88.95 mV; drive exc 188.663 inh -170.072 net 18.590 mV/step -> ratio 53.12
+  top 10 inputs by |W|:   weight  type        side   rate+20  rate-20 (Hz)
+       +741  AN03A008    left      0.0     0.0
+       -492  PS049       left      0.0     0.0
+       +311  CB0441      right     0.0     0.0
+       -297  AOTU019     right     0.0     0.0
+       +293  DNae005     left      0.0     0.0
+       +276  PS013       left    970.0   940.0
+       +263  VES072      right     0.0     0.0
+       +255  DNa03       left      0.0     0.0
+       -244  PS059       left   1000.0  1000.0
+       +244  LAL018      left    210.0   180.0
+
+== 1.2 Mean firing rate by group (Hz), bearing +20 / -20 ==
+  DNa01    n=   2    0.00 (  0% active)     0.00 (  0% active)
+  DNa02    n=   2  215.00 ( 50% active)   240.00 ( 50% active)
+  AOTU019  n=   2    0.00 (  0% active)     0.00 (  0% active)
+  AOTU025  n=   2    0.00 (  0% active)     0.00 (  0% active)
+  TuBu     n= 156  263.65 ( 40% active)   263.33 ( 42% active)
+  PFN      n= 456   96.37 ( 39% active)    93.89 ( 39% active)
+  DNp09    n=   2    0.00 (  0% active)     0.00 (  0% active)
+  P9       not in connectome annotations
+  R7       n=1299  341.27 ( 83% active)   312.36 ( 85% active)
+  R8       n=1329  529.36 ( 98% active)   486.32 ( 98% active)
+
+== 1.3 Input bump width ==
+  Brain input is Retinotopy.current (Gaussian over R7/R8 angle, sigma 45 deg, gain 30.0, base 2.0).
+  R7/R8 inputs receiving the bump: 1864; above 10% of peak: 1038 (56%).
+  Full width at 10% of peak = 2*sigma*sqrt(2 ln 10) = 193 deg.
+  (bearing_profile / 72 columns belonged to the camera path and was removed; the brain never sees it.)

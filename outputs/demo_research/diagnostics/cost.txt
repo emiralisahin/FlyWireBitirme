@@ -1,0 +1,2 @@
+research=True: 2.332 ms/step (429 steps/s), one 200-step snapshot 466 ms, peak GPU 99 MiB
+research=False: 0.520 ms/step (1921 steps/s), one 200-step snapshot 104 ms, peak GPU 48 MiB

@@ -38,3 +38,6 @@ outputs/**/*.mov
 *.npz
 data/*.csv.gz
 outputs/webcam_phototaxis_20261210_10*.csv
+
+# MaleCNS rebuild (scripts/malecns_build_data.py), regenerated from the 2.7 GB release
+data_malecns/

@@ -1,0 +1,6 @@
+gain   12, warm-up 30: R2 +0.264, sign correct 0.81
+gain   12, warm-up  0: R2 +0.650, sign correct 0.88
+gain   20, warm-up 30: R2 +0.400, sign correct 0.83
+gain   20, warm-up  0: R2 +0.741, sign correct 0.95
+gain   30, warm-up 30: R2 +0.366, sign correct 0.84
+gain   30, warm-up  0: R2 +0.749, sign correct 0.93

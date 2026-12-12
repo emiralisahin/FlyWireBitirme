@@ -1,0 +1,2 @@
+default (current-based), gain 12: decoder held-out-block R2=+0.852, sign correct (|bearing|>15deg)=0.99
+research preset, gain 20: decoder held-out-block R2=+0.400, sign correct (|bearing|>15deg)=0.83

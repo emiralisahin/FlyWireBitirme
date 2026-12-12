@@ -1,0 +1,73 @@
+== 1. inputs onto DNp01 (L+R) by presynaptic type: summed weight | weight x rate under grey (t 0) | at 300 ms of loom +45 (disc 37 deg) ==
+  PVLP010      weight   -14.22 | grey   -142.2 | loom     +0.0
+  CB3707       weight   -23.54 | grey   -138.8 | loom    -94.7
+  CB0563       weight   -10.74 | grey   -106.8 | loom    -53.1
+  GNG300       weight    -9.48 | grey    -94.8 | loom    -94.8
+  CL038        weight   -10.98 | grey    -70.2 | loom    -60.6
+  AN_GNG_SAD_3 weight   -10.50 | grey    -38.0 | loom    -32.6
+  IN05B032     weight    -3.12 | grey    -28.5 | loom    -17.2
+  CB3513       weight    -3.78 | grey    -27.8 | loom    -27.4
+  IN12B015     weight    -2.48 | grey    -24.7 | loom    -24.4
+  AN_GNG_SAD_18 weight    -2.44 | grey    -24.4 | loom    -24.4
+  CB0307       weight    -5.34 | grey    -23.8 | loom    -23.8
+  CB0104       weight    -4.00 | grey    -22.5 | loom    -22.5
+  total (949 edges, 361 inhibitory): weight +210.3 | grey -848.0 | loom 300 ms -574.5; excitatory part: grey +57.7, loom +144.5
+
+== latency (rate > 0.5) ==
+  baseline                : loom +45: 500 ms (60 deg); loom -45: 525 ms (60 deg); loom 0: - | false positives: none
+  inhibition x 0.5        : loom +45: 395 ms (48 deg); loom -45: 410 ms (50 deg); loom 0: - | false positives: none
+  inhibition x 0.1        : loom +45: 180 ms (24 deg); loom -45: 250 ms (32 deg); loom 0: 360 ms (44 deg) | false positives: recede +45
+  inhibition x 0.01       : loom +45: 0 ms (3 deg); loom -45: 0 ms (3 deg); loom 0: 0 ms (3 deg) | false positives: recede +45, static 30 +45, translating, grey
+  inhibition x 0.0        : loom +45: 0 ms (3 deg); loom -45: 0 ms (3 deg); loom 0: 0 ms (3 deg) | false positives: recede +45, static 30 +45, translating, grey
+  bias +5                 : loom +45: 495 ms (60 deg); loom -45: -; loom 0: - | false positives: none
+  bias +10                : loom +45: 520 ms (60 deg); loom -45: -; loom 0: - | false positives: none
+  bias +20                : loom +45: 495 ms (60 deg); loom -45: -; loom 0: - | false positives: none
+  bias +100               : loom +45: 460 ms (56 deg); loom -45: 490 ms (59 deg); loom 0: - | false positives: none
+  bias +200               : loom +45: 405 ms (50 deg); loom -45: 435 ms (53 deg); loom 0: - | false positives: none
+  bias +300               : loom +45: 250 ms (32 deg); loom -45: 300 ms (38 deg); loom 0: 375 ms (46 deg) | false positives: static 30 +45, translating, grey
+
+== 3. predictive: dx/dt of DNp01 membrane over 25 ms (5 steps), max over L/R ==
+  largest 25 ms rise for non-loom stimuli: 52.9 (recede +45 32.1, static 30 +45 12.0, translating 52.9, grey 36.6)
+  rise > 58.2: loom +45: 105 ms (15 deg); loom -45: 490 ms (59 deg); loom 0: -
+  rise > 79.4: loom +45: -; loom -45: 515 ms (60 deg); loom 0: -
+
+== 4. centred loom: DNp01 L / R membrane every 50 ms, and L <-> R edges ==
+  L: -477 -491 -447 -411 -368 -380 -353 -351 -381 -388 -433 -418 -439 -393
+  R: -388 -399 -373 -324 -317 -330 -296 -291 -307 -313 -300 -319 -330 -353
+  loom -45 DNp01L: -478 -492 -442 -398 -364 -366 -304 -253 -254 -213 -93 89 115 19
+  loom +45 DNp01R: -381 -395 -351 -315 -333 -308 -246 -209 -181 -108 1 54 27 -43
+  DNp01 -> DNp01 edges: 0 (summed weight +0.000)
+
+== inhibition scale, finer sweep ==
+  inhibition x 0.3        : loom +45: 315 ms (39 deg); loom -45: 330 ms (41 deg); loom 0: 495 ms (60 deg) | false positives: none
+  inhibition x 0.2        : loom +45: 250 ms (32 deg); loom -45: 305 ms (38 deg); loom 0: 440 ms (54 deg) | false positives: none
+  inhibition x 0.15       : loom +45: 220 ms (28 deg); loom -45: 275 ms (35 deg); loom 0: 410 ms (50 deg) | false positives: none
+
+== follow-up: DNp01 excitatory inputs: 588 edges (summed weight +463.5); from LPLC2/LC4: 309 edges (summed weight +224.44) ==
+  inhibition x 0.13       : loom +45: 210 ms (27 deg); loom -45: 270 ms (34 deg); loom 0: 390 ms (48 deg) | false positives: none
+  inhibition x 0.12       : loom +45: 195 ms (25 deg); loom -45: 265 ms (34 deg); loom 0: 375 ms (46 deg) | false positives: none
+  inh 0.15, LPLC2/LC4 x 1.5: loom +45: 200 ms (26 deg); loom -45: 260 ms (33 deg); loom 0: 380 ms (47 deg) | false positives: none
+  inh 0.15, LPLC2/LC4 x 2.0: loom +45: 190 ms (25 deg); loom -45: 250 ms (32 deg); loom 0: 360 ms (44 deg) | false positives: none
+  inh 0.15, all exc x 1.5 : loom +45: 190 ms (25 deg); loom -45: 260 ms (33 deg); loom 0: 360 ms (44 deg) | false positives: recede +45
+  inh 0.15, all exc x 2.0 : loom +45: 0 ms (3 deg); loom -45: 0 ms (3 deg); loom 0: 0 ms (3 deg) | false positives: recede +45, translating, grey
+  centred loom, inh 0.15: max(L, R) > 0.5: 410 ms (50 deg); L + R > 0.5: 410 ms (50 deg)
+
+== cross-excitation x_L += k max(0, x_R) (and back), inh 0.15 + LPLC2/LC4 x 2 ==
+  k 0.0 : loom 0: 360 ms (44 deg); loom +45: 190 ms (25 deg); loom -45: 250 ms (32 deg) | false positives: none
+  k 0.05: loom 0: 360 ms (44 deg); loom +45: 190 ms (25 deg); loom -45: 250 ms (32 deg) | false positives: none
+  k 0.1 : loom 0: 360 ms (44 deg); loom +45: 190 ms (25 deg); loom -45: 250 ms (32 deg) | false positives: none
+  k 0.2 : loom 0: 360 ms (44 deg); loom +45: 190 ms (25 deg); loom -45: 250 ms (32 deg) | false positives: none
+  k 0.5 : loom 0: 360 ms (44 deg); loom +45: 190 ms (25 deg); loom -45: 250 ms (32 deg) | false positives: none
+  centred loom, both DNp01 membranes every 50 ms (k 0.5): L -34 -36 -43 -41 -42 -47 -47 -16 127 1680 16933 159564 1488033 13860072 | R -33 -34 -29 -27 -30 -31 -29 -7 130 1678 16928 159562 1488037 13860077
+
+== sum readout x_L + x_R > theta (inh 0.15 + LPLC2/LC4 x 2) ==
+  x_L + x_R range: recede +45 -81..-53, static 30 +45 -88..-29, translating -87..-54, grey -96..-65
+  x_L + x_R during looms before 300 ms: loom 0 -79..-65, loom +45 -80..107, loom -45 -78..72
+  theta  -200: loom 0: 0 ms (3 deg); loom +45: 0 ms (3 deg); loom -45: 0 ms (3 deg) | false positives: recede +45, static 30 +45, translating, grey
+  theta  -150: loom 0: 0 ms (3 deg); loom +45: 0 ms (3 deg); loom -45: 0 ms (3 deg) | false positives: recede +45, static 30 +45, translating, grey
+  theta  -100: loom 0: 0 ms (3 deg); loom +45: 0 ms (3 deg); loom -45: 0 ms (3 deg) | false positives: recede +45, static 30 +45, translating, grey
+  theta   -50: loom 0: 335 ms (42 deg); loom +45: 180 ms (24 deg); loom -45: 230 ms (29 deg) | false positives: static 30 +45
+  theta   -40: loom 0: 345 ms (43 deg); loom +45: 190 ms (25 deg); loom -45: 240 ms (31 deg) | false positives: static 30 +45
+  theta   -30: loom 0: 350 ms (43 deg); loom +45: 200 ms (26 deg); loom -45: 250 ms (32 deg) | false positives: static 30 +45
+  theta   -20: loom 0: 355 ms (44 deg); loom +45: 215 ms (28 deg); loom -45: 260 ms (33 deg) | false positives: none
+  theta     0: loom 0: 365 ms (45 deg); loom +45: 240 ms (31 deg); loom -45: 270 ms (34 deg) | false positives: none

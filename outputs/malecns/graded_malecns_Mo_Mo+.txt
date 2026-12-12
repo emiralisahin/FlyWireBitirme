@@ -1,0 +1,26 @@
+
+== Mo: our W restricted to their optic-graph units (no central-brain feedback; diagnostic) ==
+  neurons 65076, edges 792356 (added 0), fitted edges 740736 over 982 type pairs; 65076 neurons of 79 fitted types; homeostat bias on 0 pooling types
+  T4/T5 direction index: T4aL +0.02, T4aR +0.16, T5aL -0.08, T5aR -0.03, T4bL +0.13, T4bR +0.27, T5bL -0.02, T5bR -0.14, T4cL +0.15, T4cR +0.37, T5cL +0.15, T5cR +0.24, T4dL +0.09, T4dR +0.18, T5dL -0.01, T5dR +0.12; mean +0.10
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   0.214   0.148   0.257   0.195   0.219   0.198   0.280   0.198 | loom/recede 0.84, selectivity vs worst -0.13
+  LPLC2R top5:   0.205   0.317   0.536   0.068   0.706   0.681   0.321   0.706 | loom/recede 4.67, selectivity vs worst -0.38
+  LPLC2L mean:   0.012   0.008   0.014   0.010   0.012   0.011   0.015   0.011 | loom/recede 0.87, selectivity vs worst -0.11
+  LPLC2R mean:   0.013   0.024   0.034   0.004   0.045   0.048   0.019   0.045 | loom/recede 6.33, selectivity vs worst -0.33
+  LC4L top5:   0.002   0.002   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 2185.49, selectivity vs worst +0.00
+  LC4R top5:   0.011   0.183   0.000   0.031   0.000   0.091   0.034   0.000 | loom/recede 5.93, selectivity vs worst +0.33
+  LC4L mean:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 153.91, selectivity vs worst +0.00
+  LC4R mean:   0.004   0.020   0.000   0.003   0.000   0.008   0.003   0.000 | loom/recede 7.25, selectivity vs worst +0.41
+
+== Mo+: Mo plus their 2-4 synapse optic edges (diagnostic) ==
+  neurons 65076, edges 1886345 (added 1134498), fitted edges 1612364 over 1415 type pairs; 65076 neurons of 79 fitted types; homeostat bias on 0 pooling types
+  T4/T5 direction index: T4aL +0.46, T4aR +0.63, T5aL +0.25, T5aR +0.41, T4bL +0.42, T4bR +0.43, T5bL +0.23, T5bR +0.15, T4cL +0.66, T4cR +0.86, T5cL +0.58, T5cR +0.77, T4dL +0.41, T4dR +0.74, T5dL +0.30, T5dR +0.67; mean +0.50
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   1.650   0.000   0.079   0.000   0.094   0.000   0.000   0.000 | loom/recede 21.01, selectivity vs worst +0.89
+  LPLC2R top5:   0.001   4.373   0.000   0.069   0.000   0.640   0.002   0.000 | loom/recede 63.81, selectivity vs worst +0.74
+  LPLC2L mean:   0.134   0.000   0.004   0.000   0.005   0.000   0.000   0.000 | loom/recede 31.14, selectivity vs worst +0.92
+  LPLC2R mean:   0.000   0.395   0.000   0.004   0.000   0.035   0.000   0.000 | loom/recede 104.22, selectivity vs worst +0.83
+  LC4L top5:   2.539   0.009   0.049   0.000   0.103   0.000   0.000   0.000 | loom/recede 52.13, selectivity vs worst +0.92
+  LC4R top5:   0.022   4.359   0.000   0.137   0.000   0.167   0.000   0.000 | loom/recede 31.74, selectivity vs worst +0.93
+  LC4L mean:   0.321   0.002   0.004   0.000   0.007   0.000   0.000   0.000 | loom/recede 83.92, selectivity vs worst +0.95
+  LC4R mean:   0.011   0.790   0.000   0.013   0.000   0.015   0.000   0.000 | loom/recede 60.16, selectivity vs worst +0.96

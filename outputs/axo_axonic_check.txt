@@ -1,0 +1,5 @@
+FlyWire annotations mentioning AN08B098: 0; any type containing 'AN08': 0
+FlyWire W, DNp01 left: ascending inputs [('AN_multi_19', -21), ('AN_AVLP_GNG_21', 5), ('AN_AVLP_GNG_21', 14), ('AN_GNG_SAD_18', -10), ('AN_GNG_SAD_3', -116), ('AN_GNG_SAD_3', -19)]
+FlyWire W, DNp01 right: ascending inputs [('AN_AVLP_GNG_21', 15), ('AN_AVLP_GNG_21', 20), ('AN_GNG_AMMC_1', -11), ('AN_GNG_SAD_3', -79), ('AN_multi_19', -19), ('AN_AVLP_GNG_21', 19), ('AN_GNG_SAD_3', -146)]
+BANC AN08B098: 7 neurons, NT {'ACH': 7}, 7 with soma in VNC
+BANC AN08B098 -> DNp01: 143 synapses from 7 neurons, by neuropil {'IntTct': 127, 'LTct': 16}

@@ -1,0 +1,46 @@
+flyvis model flow/0000/000: 510 FlyWire type pairs mapped from 604 flyvis pairs; median strength 0.0181; 494503 W edges (7866458 synapses) re-weighted, 41325 of them change sign (flyvis literature sign vs FlyWire NT prediction); 26266 set to 0 by a zero trained strength
+  R1-6  -> L1  : FlyWire   +221007 synapses -> flyvis sign -1 x scale   0.38
+  R1-6  -> L2  : FlyWire   +267190 synapses -> flyvis sign -1 x scale   0.35
+  L1    -> Mi1 : FlyWire   -191056 synapses -> flyvis sign -1 x scale   0.04
+  Mi1   -> T4a : FlyWire    +81342 synapses -> flyvis sign +1 x scale   1.64
+  Tm3   -> T4a : FlyWire    +20248 synapses -> flyvis sign +1 x scale   0.00
+  Mi9   -> T4a : FlyWire    -12787 synapses -> flyvis sign -1 x scale   1.00
+  Mi4   -> T4a : FlyWire     -9000 synapses -> flyvis sign -1 x scale   1.79
+  CT1   -> T4a : FlyWire    -20286 synapses -> flyvis sign -1 x scale   1.19
+  Tm1   -> T5a : FlyWire    +27438 synapses -> flyvis sign +1 x scale   0.00
+  Tm9   -> T5a : FlyWire    +33024 synapses -> flyvis sign +1 x scale   1.38
+  CT1   -> T5a : FlyWire    -37115 synapses -> flyvis sign -1 x scale   1.95
+  Tm2   -> T5a : FlyWire    +39709 synapses -> flyvis sign +1 x scale   0.01
+  flyvis time constants (ms): R1-6 20, L1 53, L2 48, Mi1 20, Tm3 20, Mi4 20, Mi9 20, Tm1 20, Tm2 20, Tm4 129, Tm9 20, CT1 306, T4a 20, T5a 20
+
+== reference: raw W, slow synapses ==
+  bar +a, Hz per neuron: R1-6 702.7, L1 610.5, L2 556.7, Mi1 6.7, Tm3 1.4, Mi4 25.9, Mi9 243.6, Tm1 280.4, Tm2 240.9, Tm9 45.9, CT1 1000.0, T4a 0.1, T4b 0.3, T5a 9.5, T5b 6.7, LPC1 0.0, LPLC2 1.4, LC4 0.1, DNp01 1.2
+  direction index: T4a +0.00, T4b -0.00, T5a -0.00, T5b +0.01
+  LPC1  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2 Hz baseline 1.62, loom 1.51, recede 1.43, bar 1.27; loom/recede 1.06; every loom run above every other run: no
+  LC4   Hz baseline 0.14, loom 0.09, recede 0.15, bar 0.17; loom/recede 0.62; every loom run above every other run: no
+  DNp01 Hz baseline 2.40, loom 4.20, recede 4.20, bar 4.00; loom/recede 1.00; every loom run above every other run: no
+
+== A: flyvis weights, slow synapses ==
+  bar +a, Hz per neuron: R1-6 248.4, L1 0.8, L2 0.4, Mi1 396.0, Tm3 412.6, Mi4 614.1, Mi9 12.4, Tm1 0.0, Tm2 0.1, Tm9 0.2, CT1 1000.0, T4a 109.1, T4b 85.5, T5a 0.0, T5b 0.0, LPC1 0.0, LPLC2 0.0, LC4 0.0, DNp01 6.2
+  direction index: T4a +0.00, T4b -0.00, T5a +0.00, T5b -0.00
+  LPC1  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01 Hz baseline 3.40, loom 3.00, recede 2.80, bar 3.20; loom/recede 1.07; every loom run above every other run: no
+
+== B: flyvis weights + time constants, slow synapses ==
+  bar +a, Hz per neuron: R1-6 248.4, L1 0.8, L2 0.5, Mi1 396.4, Tm3 413.5, Mi4 614.2, Mi9 12.5, Tm1 0.0, Tm2 0.1, Tm9 0.2, CT1 1000.0, T4a 109.0, T4b 86.3, T5a 0.0, T5b 0.0, LPC1 0.0, LPLC2 0.0, LC4 0.0, DNp01 3.8
+  direction index: T4a +0.00, T4b -0.00, T5a +0.00, T5b -0.00
+  LPC1  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01 Hz baseline 4.80, loom 3.00, recede 3.60, bar 4.20; loom/recede 0.84; every loom run above every other run: no
+
+== B without slow synapses ==
+  bar +a, Hz per neuron: R1-6 248.3, L1 0.8, L2 0.5, Mi1 395.7, Tm3 412.9, Mi4 613.7, Mi9 12.4, Tm1 0.0, Tm2 0.1, Tm9 0.2, CT1 1000.0, T4a 108.8, T4b 86.2, T5a 0.0, T5b 0.0, LPC1 0.0, LPLC2 0.0, LC4 0.0, DNp01 3.3
+  direction index: T4a +0.00, T4b -0.00, T5a +0.00, T5b -0.00
+  LPC1  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LC4   Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  DNp01 Hz baseline 3.40, loom 2.60, recede 4.60, bar 4.40; loom/recede 0.58; every loom run above every other run: no

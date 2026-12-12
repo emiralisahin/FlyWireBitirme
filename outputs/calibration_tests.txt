@@ -1,0 +1,94 @@
+Three proposed DNp01 calibrations, run on the default model (research preset: full conductance,
+two-compartment DNp01/DNa, no warm-up). No injected current anywhere. W on disk is never changed:
+every W edit is applied in memory when LIFBrain loads data/W.npz.
+
+== Reference: default preset, unmodified W ==
+  -- default W
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      5.0 +-  1.8     0.1     1.6    19.6        0.0      -68.9 mV
+     loom          3.4 +-  1.2     0.1     1.5    16.6        0.0      -68.8 mV
+     recede        4.6 +-  2.9     0.1     1.4    15.8        0.0      -68.7 mV
+     bar           3.6 +-  2.1     0.1     1.3    15.0        0.0      -68.7 mV
+     loom/recede: DNp01 0.74, LPLC2 1.07; DNp01 loom - max(baseline, recede, bar) = -1.6 Hz
+
+== Step 1: weight scaling ==
+  Step 1 W: pruned 730388 edges (< 6 synapses) of 3732460; inter-areal x0.02: 166551 edges; inputs onto 1039 pooling cells x0.001: 79388 edges
+    LC4 -> DNp01: 3080 synapses -> 61.6 after scaling
+    LPLC2 -> DNp01: 1177 synapses -> 21.6 after scaling
+  -- Step 1 W
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      1.6 +-  1.0     0.0     0.0    87.8        0.0      -68.9 mV
+     loom          1.2 +-  0.7     0.0     0.0    87.2        0.0      -68.9 mV
+     recede        1.6 +-  1.6     0.0     0.0    92.2        0.0      -68.9 mV
+     bar           2.0 +-  0.9     0.0     0.0    92.8        0.0      -68.9 mV
+     loom/recede: DNp01 0.75, LPLC2 nan; DNp01 loom - max(baseline, recede, bar) = -0.8 Hz
+
+== Step 2: DNp01 leak factor (Rm) and resting potential, default W ==
+  -- DNp01 Rm x0.1, v_rest -55 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      0.8 +-  1.2     0.2     1.6    18.4        0.0      -63.4 mV
+     loom          0.2 +-  0.4     0.2     1.5    16.6        0.0      -63.6 mV
+     recede        0.6 +-  0.8     0.2     1.4    15.2        0.0      -63.4 mV
+     bar           0.0 +-  0.0     0.1     1.3    16.6        0.0      -63.6 mV
+     loom/recede: DNp01 0.33, LPLC2 1.06; DNp01 loom - max(baseline, recede, bar) = -0.6 Hz
+  -- DNp01 Rm x0.1, v_rest -60 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      0.2 +-  0.4     0.2     1.6    18.4        0.0      -65.6 mV
+     loom          0.0 +-  0.0     0.1     1.5    16.0        0.0      -65.7 mV
+     recede        0.0 +-  0.0     0.2     1.5    15.0        0.0      -65.5 mV
+     bar           0.0 +-  0.0     0.1     1.3    16.6        0.0      -65.6 mV
+     loom/recede: DNp01 nan, LPLC2 1.04; DNp01 loom - max(baseline, recede, bar) = -0.2 Hz
+  -- DNp01 Rm x0.5, v_rest -55 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      4.8 +-  1.0     0.2     1.5    18.6        0.0      -68.3 mV
+     loom          2.0 +-  1.1     0.1     1.5    16.0        0.0      -68.2 mV
+     recede        3.0 +-  1.4     0.1     1.4    14.8        0.0      -68.1 mV
+     bar           2.0 +-  1.5     0.1     1.3    15.4        0.0      -68.0 mV
+     loom/recede: DNp01 0.67, LPLC2 1.07; DNp01 loom - max(baseline, recede, bar) = -2.8 Hz
+  -- DNp01 Rm x0.5, v_rest -60 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      3.4 +-  1.4     0.2     1.5    18.8        0.0      -68.8 mV
+     loom          1.6 +-  1.4     0.1     1.5    16.6        0.0      -68.7 mV
+     recede        1.6 +-  0.8     0.1     1.4    16.4        0.0      -68.7 mV
+     bar           0.6 +-  0.5     0.1     1.3    15.0        0.0      -68.6 mV
+     loom/recede: DNp01 1.00, LPLC2 1.06; DNp01 loom - max(baseline, recede, bar) = -1.8 Hz
+  -- DNp01 Rm x2, v_rest -55 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      5.0 +-  1.8     0.1     1.6    19.6        0.0      -69.5 mV
+     loom          3.4 +-  1.2     0.1     1.5    16.6        0.0      -69.4 mV
+     recede        4.4 +-  2.7     0.1     1.4    15.8        0.0      -69.4 mV
+     bar           3.2 +-  2.3     0.1     1.3    15.0        0.0      -69.4 mV
+     loom/recede: DNp01 0.77, LPLC2 1.06; DNp01 loom - max(baseline, recede, bar) = -1.6 Hz
+  -- DNp01 Rm x2, v_rest -60 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      4.8 +-  2.0     0.1     1.6    19.6        0.0      -69.6 mV
+     loom          3.4 +-  1.2     0.1     1.5    16.6        0.0      -69.5 mV
+     recede        4.0 +-  2.2     0.1     1.4    15.8        0.0      -69.6 mV
+     bar           3.2 +-  2.3     0.1     1.3    15.0        0.0      -69.6 mV
+     loom/recede: DNp01 0.85, LPLC2 1.06; DNp01 loom - max(baseline, recede, bar) = -1.4 Hz
+  -- DNp01 Rm x5, v_rest -55 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      6.0 +-  1.8     0.1     1.5    17.0        0.0      -69.7 mV
+     loom          4.2 +-  2.2     0.1     1.5    17.4        0.0      -69.7 mV
+     recede        4.4 +-  2.7     0.1     1.4    15.8        0.0      -69.7 mV
+     bar           3.6 +-  2.1     0.1     1.3    15.0        0.0      -69.7 mV
+     loom/recede: DNp01 0.95, LPLC2 1.05; DNp01 loom - max(baseline, recede, bar) = -1.8 Hz
+  -- DNp01 Rm x5, v_rest -60 mV
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      5.0 +-  1.8     0.1     1.6    19.6        0.0      -69.8 mV
+     loom          3.4 +-  1.2     0.1     1.5    16.6        0.0      -69.7 mV
+     recede        4.4 +-  2.7     0.1     1.4    15.8        0.0      -69.8 mV
+     bar           3.2 +-  2.3     0.1     1.3    15.0        0.0      -69.7 mV
+     loom/recede: DNp01 0.77, LPLC2 1.06; DNp01 loom - max(baseline, recede, bar) = -1.6 Hz
+
+== Step 3: AN08B098 (AN_GNG_187) feedback ==
+  Step 3 W: +54 edges, +2596 synapses (DNp06 2, DNp11 2, AN_GNG_187 9, DNp01 2 neurons)
+  -- Step 3 W, default DNp01
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      8.4 +-  3.7     0.1     1.5    18.2       28.8      -68.6 mV
+     loom          6.8 +-  3.9     0.1     1.5    15.0       22.4      -68.7 mV
+     recede        6.2 +-  1.6     0.2     1.4    15.6       26.0      -68.8 mV
+     bar           7.6 +-  1.5     0.1     1.3    18.0       30.4      -68.7 mV
+     loom/recede: DNp01 1.10, LPLC2 1.05; DNp01 loom - max(baseline, recede, bar) = -1.6 Hz
+
+NOTE: the Step 3 block above used ~10x too strong DNp06 -> AN_GNG_187 weights (side-split bug: each AN got 221 synapses instead of the MaleCNS mean 22). Superseded by outputs/calibration_tests_step3.txt (corrected: AN_GNG_187 0 Hz, DNp01 identical to the reference).

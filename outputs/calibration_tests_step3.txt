@@ -1,0 +1,13 @@
+Three proposed DNp01 calibrations, run on the default model (research preset: full conductance,
+two-compartment DNp01/DNa, no warm-up). No injected current anywhere. W on disk is never changed:
+every W edit is applied in memory when LIFBrain loads data/W.npz.
+
+== Step 3: AN08B098 (AN_GNG_187) feedback ==
+  Step 3 W: +54 edges, +599 synapses (DNp06 2, DNp11 2, AN_GNG_187 9, DNp01 2 neurons)
+  -- Step 3 W, default DNp01
+     cond            DNp01 Hz     LC4   LPLC2   DNp06 AN_GNG_187  DNp01 min v
+     baseline      5.0 +-  1.8     0.1     1.6    19.6        0.0      -68.9 mV
+     loom          3.4 +-  1.2     0.1     1.5    16.6        0.0      -68.8 mV
+     recede        4.6 +-  2.9     0.1     1.4    15.8        0.0      -68.7 mV
+     bar           3.6 +-  2.1     0.1     1.3    15.0        0.0      -68.7 mV
+     loom/recede: DNp01 0.74, LPLC2 1.07; DNp01 loom - max(baseline, recede, bar) = -1.6 Hz

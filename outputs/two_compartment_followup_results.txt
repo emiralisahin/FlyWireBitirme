@@ -1,0 +1,22 @@
+== Step 1: DNa push-pull, DNp01 + DNa two-compartment (g_c 1.0, soma_frac 0.3) ==
+  stimulus     DNa01 L  DNa01 R  DNa02 L  DNa02 R   push-pull
+  +60 deg        20.0      5.0     15.0     20.0      +10.0
+  +20 deg        40.0     15.0     25.0     35.0      +15.0
+  -20 deg        10.0     10.0     35.0     15.0      +20.0
+  -60 deg        40.0     10.0     15.0      5.0      +40.0
+  no light       50.0      0.0     20.0     10.0      +60.0
+  push-pull follows the light's side at all 4 bearings (either polarity): False
+
+== Step 2: 5 independent runs, DNp01 two-compartment (mean ± sd; ratio per run, recede count floored at 1) ==
+  both inputs            baseline   3.3± 3.3  loom   6.0± 2.1  recede   2.6± 1.5 Hz  ratio 3.20±2.17  spikes loom [8, 8, 3, 5, 6] recede [4, 4, 3, 1, 1]
+  sd of the ratio 2.17 > 0.2: the single-pass 1.11 is not distinguishable from 1.0
+  STOP: sd > 0.3, the signal is below the noise floor with this stimulus.
+== Verdict (written by hand) ==
+  Step 1: DNa push-pull is +10, +15, +20, +40 Hz at +60/+20/-20/-60 deg and +60 with no
+  light: always positive, largest with no light, so it does not follow the light's side.
+  Step 2: stopped by the rule "sd of the ratio > 0.3" (sd 2.17). The ratio is unstable
+  because recede has only 1-4 spikes per run. Raw counts: loom 30 spikes over 5 runs
+  (3-8 per run) vs recede 13 (1-4); loom >= recede in 5/5 runs, strictly in 4/5
+  (one-sided sign test p = 0.0625, not significant). Baseline 3.3 ± 3.3 Hz: with random
+  starting voltages the plain background is not silent (the single pass gave 0).
+  Steps 3 (ablation) and 4 (stronger loom) not run.

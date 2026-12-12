@@ -37,6 +37,10 @@ class HybridParams:
     seed: int = 0
     theta_rate: float | None = None   # radial triggers: thresholds of the rate / cumulative channel; None -> channel_thresholds() (both must be given together)
     theta_cum: float | None = None
+    centre_deg: float = 15.0               # trigger "graded_hybrid": radial front-end within +-centre_deg of the heading, graded DNp01 outside (16.35)
+    graded_lc_scale: float = 1.0           # trigger "graded": scale of DNp01's excitatory LPLC2/LC4 inputs (PROJECT_STATE 16.32)
+    graded_inh_scale: float = 1.0          # trigger "graded": scale of DNp01's inhibitory inputs (PROJECT_STATE 16.31)
+    graded_theta_x: float | None = None   # trigger "graded": threshold on DNp01 membrane x instead of rate > 0.5 (PROJECT_STATE 16.30)
 
 
 @dataclass
@@ -55,7 +59,7 @@ class HybridResult:
         return bool(self.min_clearance < 0) if not np.isnan(self.min_clearance) else None
 
 
-TRIGGERS = ("hybrid_b", "cumulative", "rate", "freeze")
+TRIGGERS = ("hybrid_b", "cumulative", "rate", "freeze", "graded", "graded_hybrid")   # graded: DNp01 of the graded MaleCNS model (flysim.dual_brain, opt-in)
 # Two-stage escape (DEFAULT escape="jump"; escape=None or "freeze" gives the original freeze-only behaviour): on the first trigger, freeze ESC_FREEZE_S (startle), then act for ESC_ACT_S, then fall back to the normal arbitration.
 #   'backward': both sides at -0.5 (negative drive reverses the CPG -> backward walking)
 #   'swerve'  : pivot away from the threat (one side forward, one side reversed) until the heading has turned 180 deg, then forward at 1.0; the pivot may not finish within ESC_ACT_S
@@ -69,7 +73,9 @@ SWERVES = {"swerve": (np.pi, 1.0), "swerve90": (np.pi / 2, 1.0), "swerve90_fast"
 # Tumble safety cutoff: while the impulse is applied and for TUMBLE_SETTLE_S after it, whenever the thorax tilt exceeds the cutoff the impulse stops and the angular velocity is zeroed (defensive net against future speed/angle changes).
 TUMBLE_DEG = 30.0
 TUMBLE_SETTLE_S = 0.3        # the cutoff keeps watching the tilt for this long after the impulse (the tilt builds up on landing, after the 100 ms window)
-JUMPS = {"jump": (150.0, 15.0, True, TUMBLE_DEG), "jump_fast": (2000.0, 15.0, True, TUMBLE_DEG), "jump_legacy": (300.0, 45.0, False, None)}
+JUMPS = {"jump": (150.0, 15.0, True, TUMBLE_DEG), "jump_fast": (2000.0, 15.0, True, TUMBLE_DEG), "jump_legacy": (300.0, 45.0, False, None), "mecanum": (2000.0, 0.0, True, TUMBLE_DEG)}
+#   'mecanum'     opt-in Mecanum-car proxy: 50 ms freeze, then a flat (0 deg) 2.0 m/s dash away from the threat for 100 ms; the body is pushed, no wheel model
+ESC_FREEZE_OVERRIDE = {"mecanum": 0.05}
 JUMP_S = 0.1
 ESCAPES = (None, "freeze", "backward") + tuple(SWERVES) + tuple(JUMPS)
 ESC_FREEZE_S, ESC_ACT_S, ESC_BACK_AMP, ESC_RUN_AMP = 0.1, 0.5, -0.5, 1.0
@@ -139,7 +145,14 @@ def run_hybrid(mode: str, cfg: Config = Config(), threat: ThreatDisc | None = No
     dt = float(getattr(world.controller, "timestep", 1e-4))
     ue = cfg.control.update_every
     ms = ue * dt * 1000.0
-    if trigger == "freeze":                                         # original behaviour, unchanged
+    gl = None
+    fe = None
+    if trigger in ("graded", "graded_hybrid"):                     # PROJECT_STATE 16.28: the graded brain's DNp01 decides (graded_hybrid: only off-centre, 16.35)
+        from .dual_brain import GradedLoom
+        gl = GradedLoom(warm_steps=120, theta_x=hp.graded_theta_x, inh_scale=hp.graded_inh_scale, lc_scale=hp.graded_lc_scale)
+    if trigger == "graded":
+        pass
+    elif trigger == "freeze":                                       # original behaviour, unchanged
         fe = LoomingFrontEnd(dt_ms=ms); _tr = FreezeTrigger(hp.theta); fire = lambda t, f: _tr.update(t, f["avg"])
     else:
         th_r, th_c = channel_thresholds(hp, ms); fe = RadialLoomingFrontEnd(dt_ms=ms, tau_ms=120.0)
@@ -152,6 +165,7 @@ def run_hybrid(mode: str, cfg: Config = Config(), threat: ThreatDisc | None = No
     start_dist = dist
     esc_t0, esc_done, esc_h, esc_turned, esc_away = None, False, None, 0.0, 1.0
     fz_s, act_s = (ESC_FREEZE_S, JUMP_S) if escape in JUMPS else (ESC_FREEZE_S, ESC_ACT_S)
+    fz_s = ESC_FREEZE_OVERRIDE.get(escape, fz_s)
     if escape == "freeze": escape = None
     tumble_cut, esc_end = False, None
     jdof = next((int(world.mj_m.jnt_dofadr[j]) for j in range(world.mj_m.njnt) if world.mj_m.jnt_type[j] == 0), 0)   # first free joint = the fly body
@@ -160,9 +174,21 @@ def run_hybrid(mode: str, cfg: Config = Config(), threat: ThreatDisc | None = No
             t = step * dt
             pos = world.fly_pos()
             geo, clr = threat.geometry(t, pos, world.heading()) if threat else (None, None)
-            e = observe(None if geo is None else geo[0], 0.0 if geo is None else geo[1], t, rng, hp.sigma, hp.flicker)
-            f = fe.update(e)
-            frozen = fire(t, f)
+            if gl is not None:
+                lum = gl.luminance(np.degrees(world.bearing_to_light()),
+                                   None if geo is None else (-np.degrees(geo[1]), 0.0, np.degrees(geo[0])))
+                if step == 0:
+                    gl.reset(lum)                                   # adapted to the first frame (no onset response)
+                (dl, dr), frozen = gl.loom_step(lum)
+                f = {"mL": dl, "mR": dr, "avg": max(dl, dr), "cum": np.nan}
+            if fe is not None:                                      # radial front-end, updated every step (its trigger is stateful)
+                e = observe(None if geo is None else geo[0], 0.0 if geo is None else geo[1], t, rng, hp.sigma, hp.flicker)
+                fr = fe.update(e); r_frozen = fire(t, fr)
+                if gl is None:
+                    f, frozen = fr, r_frozen
+                elif geo is not None and abs(np.degrees(geo[1])) <= hp.centre_deg:
+                    # shortcut: threat azimuth taken from the simulation's geometry (oracle), on a robot it would come from the camera
+                    f, frozen = {**f, "cum": 1.0}, r_frozen         # M_cum = 1 marks steps decided by the front-end
             dist = world.dist_to_light()
             esc_amps = None
             if escape:

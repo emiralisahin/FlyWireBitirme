@@ -1,0 +1,22 @@
+
+== derived columns (earlier build): R7/R8 driven by the bump: left eye 721, right eye 1143 ==
+  bearing +60: input current R7/R8 mean L 3.8 / R 9.0; R7 L 219.3, R7 R 426.1, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 279.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing +20: input current R7/R8 mean L 4.8 / R 9.8; R7 L 242.0, R7 R 426.5, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 148.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -20: input current R7/R8 mean L 5.2 / R 9.1; R7 L 236.6, R7 R 379.0, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 134.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -60: input current R7/R8 mean L 4.2 / R 7.2; R7 L 219.0, R7 R 335.0, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 197.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing none: input current R7/R8 mean L 2.0 / R 2.0; R7 L 136.5, R7 R 116.6, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 190.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  AOTU019 left inputs at +20 (synapses x presyn. rate, per ms): total exc +473.0, inh -1112.0; input synapses exc +22048, inh -6756; top: LT52 -358.6 (-521 syn, 389.8 Hz); LT51 -155.3 (-772 syn, 197.1 Hz); LAL046 -121.3 (-130 syn, 878.0 Hz); AOTU009 -112.6 (-302 syn, 198.0 Hz); AVLP015 -64.5 (-66 syn, 873.0 Hz); CB3962 +46.2 (+198 syn, 271.2 Hz); OA-VUMa1 +45.0 (+45 syn, 1000.0 Hz); CB3961 +43.8 (+146 syn, 343.4 Hz)
+  AOTU019 right inputs at +20 (synapses x presyn. rate, per ms): total exc +511.9, inh -1001.1; input synapses exc +23615, inh -6614; top: LT52 -289.8 (-479 syn, 389.8 Hz); LT51 -118.2 (-763 syn, 197.1 Hz); LAL046 -99.2 (-120 syn, 878.0 Hz); CB3962 +79.2 (+280 syn, 271.2 Hz); AVLP590 -78.7 (-204 syn, 229.5 Hz); CRE074 -42.5 (-46 syn, 879.5 Hz); OA-VUMa1 +37.0 (+37 syn, 1000.0 Hz); SMP163 -35.5 (-50 syn, 473.5 Hz)
+
+== Janelia table columns: R7/R8 driven by the bump: left eye 1232, right eye 1395 ==
+  bearing +60: input current R7/R8 mean L 11.1 / R 11.6; R7 L 559.4, R7 R 555.1, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 376.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing +20: input current R7/R8 mean L 12.3 / R 12.4; R7 L 571.0, R7 R 563.2, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 252.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -20: input current R7/R8 mean L 12.5 / R 12.1; R7 L 523.5, R7 R 516.6, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 183.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing -60: input current R7/R8 mean L 10.3 / R 10.4; R7 L 506.7, R7 R 483.7, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 207.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  bearing none: input current R7/R8 mean L 2.0 / R 2.0; R7 L 136.5, R7 R 116.6, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 190.0, DNa02 R 0.0 Hz; AOTU019 L-R +0.0 +- 0.0
+  AOTU019 left inputs at +20 (synapses x presyn. rate, per ms): total exc +471.9, inh -1064.7; input synapses exc +22048, inh -6756; top: LT52 -350.4 (-521 syn, 376.1 Hz); LT51 -138.2 (-772 syn, 184.9 Hz); LAL046 -123.1 (-130 syn, 886.0 Hz); AOTU009 -109.0 (-302 syn, 182.0 Hz); AVLP015 -63.6 (-66 syn, 778.0 Hz); CB3962 +51.1 (+198 syn, 289.4 Hz); OA-VUMa1 +45.0 (+45 syn, 1000.0 Hz); CB3961 +44.3 (+146 syn, 348.4 Hz)
+  AOTU019 right inputs at +20 (synapses x presyn. rate, per ms): total exc +513.8, inh -918.3; input synapses exc +23615, inh -6614; top: LT52 -274.9 (-479 syn, 376.1 Hz); LT51 -119.4 (-763 syn, 184.9 Hz); LAL046 -99.5 (-120 syn, 886.0 Hz); CB3962 +83.4 (+280 syn, 289.4 Hz); AVLP590 -47.5 (-204 syn, 127.0 Hz); CRE074 -42.5 (-46 syn, 854.5 Hz); OA-VUMa1 +37.0 (+37 syn, 1000.0 Hz); CB4184 +35.0 (+386 syn, 92.2 Hz)
+
+== one eye fully lit (all its R7/R8 at base + gain 30), 5 runs ==
+  left eye lit: R7 L 1000.0, R7 R 117.8, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 315.0, DNa02 R 0.0 Hz
+  right eye lit: R7 L 137.2, R7 R 998.6, AOTU019 L 0.0, AOTU019 R 0.0, DNa01 L 0.0, DNa01 R 0.0, DNa02 L 217.0, DNa02 R 0.0 Hz

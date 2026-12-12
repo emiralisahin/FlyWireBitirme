@@ -1,0 +1,17 @@
+case,light_bearing,side,min_clearance,collided,triggered,first_ms,trigger_side,tumble_cut,wall_s
+graded_x250,0.0,L,-0.4149518077135439,True,True,290,L,False,89
+graded_x250,0.0,R,-0.1496914898577164,True,True,260,L,False,93
+graded_x250,45.0,L,0.37671398069466466,False,True,330,L,False,86
+graded_x250,45.0,R,0.6985554486953549,False,True,320,L,False,88
+graded_x250,90.0,L,-0.6285341848381263,True,True,265,L,False,92
+graded_x250,90.0,R,-0.7033778497874752,True,True,270,L,True,89
+graded_x250,135.0,L,-0.5894631872886986,True,True,420,L,False,89
+graded_x250,135.0,R,0.3102263249717936,False,True,385,L,True,95
+graded_x250,180.0,L,0.17309245649263394,False,True,545,L,True,97
+graded_x250,180.0,R,0.5540368807263634,False,True,445,L,False,93
+graded_x250,-135.0,L,0.6291971912450873,False,True,350,L,True,92
+graded_x250,-135.0,R,0.10198899999402222,False,True,365,L,False,94
+graded_x250,-90.0,L,-0.17465799538430016,True,True,240,L,False,90
+graded_x250,-90.0,R,-0.25330955583057113,True,True,260,L,False,92
+graded_x250,-45.0,L,0.26356767078438637,False,True,395,L,False,96
+graded_x250,-45.0,R,-0.3506956439120059,True,True,400,L,False,90

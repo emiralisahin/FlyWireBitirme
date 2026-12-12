@@ -1,0 +1,12 @@
+== Step A: 2 s loom, DNp01 two-compartment (g_c 1.0, soma_frac 0.3), 5 runs ==
+  (rates per DNp01 neuron; ratio per run with recede floored at 1; pooled = sum loom / sum recede)
+  both active             baseline   3.7± 1.1  loom   3.8± 1.3  recede   3.6± 1.4 Hz | ratio 1.52±1.53, pooled 1.04 | spikes baseline [13, 21, 17, 10, 13] (sum 74) loom [11, 9, 21, 15, 19] (sum 75) recede [18, 20, 5, 14, 15] (sum 72)
+  target (> 1.5, >= 20 spikes per condition, sd < 1.0) met: False
+  STOP: below 1.5 with enough spikes.
+== Verdict (written by hand): two-compartment chapter CLOSED ==
+  With the 2 s loom DNp01 fires about the same in all three conditions: loom 75 spikes,
+  recede 72, plain background 74 (5 runs each; 3.8 / 3.6 / 3.7 Hz per neuron). Pooled
+  loom/recede 1.04. The per-run mean 1.52 ± 1.53 comes from one run (21 vs 5); four of
+  five runs are near or below 1. The 500 ms hint (30 vs 13 spikes) does not survive a
+  longer stimulus. Stopped by the rule "below 1.5 with >= 20 spikes"; ablation (B) and
+  DNa with 2 s light (C) not run. Loom: 3 -> 60 deg over 2000 ms (4x slower approach).

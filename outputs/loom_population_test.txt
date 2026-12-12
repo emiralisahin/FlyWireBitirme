@@ -1,0 +1,28 @@
+== stock (photoreceptors only) ==
+  Mi4 #20468 (n=1): baseline 0.00+-0.00 Hz, loom 12.00+-5.66 Hz, recede 0.40+-0.80 Hz, bar 0.00+-0.00 Hz, dim 0.00+-0.00 Hz
+    loom/dim 31.0 (dim = full-field dimming matched to the loom's mean luminance)
+    loom/recede 15.5, loom/baseline 31.0, loom/bar 31.0; spikes per run loom [7, 5, 1, 9, 8], max other 1; threshold separates all 5 loom runs from all 20 others: no
+  l-LNv #6593 (n=1): baseline 0.00+-0.00 Hz, loom 17.60+-0.80 Hz, recede 0.00+-0.00 Hz, bar 4.40+-0.80 Hz, dim 0.00+-0.00 Hz
+    loom/dim 45.0 (dim = full-field dimming matched to the loom's mean luminance)
+    loom/recede 45.0, loom/baseline 45.0, loom/bar 3.8; spikes per run loom [8, 9, 9, 9, 9], max other 3; threshold separates all 5 loom runs from all 20 others: yes
+  C3 #33459 (n=1): baseline 0.00+-0.00 Hz, loom 12.40+-1.96 Hz, recede 0.00+-0.00 Hz, bar 6.00+-1.26 Hz, dim 0.00+-0.00 Hz
+    loom/dim 32.0 (dim = full-field dimming matched to the loom's mean luminance)
+    loom/recede 32.0, loom/baseline 32.0, loom/bar 2.0; spikes per run loom [6, 8, 6, 6, 5], max other 4; threshold separates all 5 loom runs from all 20 others: yes
+== Reichardt T4/T5 input (Python motion detector -> T4/T5) ==
+  LPC1 (n=164): baseline 0.00+-0.00 Hz, loom 1.45+-0.05 Hz, recede 0.08+-0.03 Hz, bar 0.00+-0.00 Hz
+    loom/recede 17.5, loom/baseline 596.0, loom/bar 596.0; spikes per run loom [117, 116, 115, 125, 122], max other 10; threshold separates all 5 loom runs from all 15 others: yes
+    input synapses: T5 28%, T4 24%, LPi14 14%, TmY3 3%
+  LPT27 (n=2): baseline 1.40+-0.80 Hz, loom 23.60+-3.20 Hz, recede 2.00+-1.26 Hz, bar 13.40+-3.88 Hz
+    loom/recede 10.8, loom/baseline 14.9, loom/bar 1.8; spikes per run loom [20, 28, 20, 24, 26], max other 20; threshold separates all 5 loom runs from all 15 others: no
+    input synapses: T5 38%, T4 33%, LPi09 19%, LPi13 4%
+  LPT23 (n=6): baseline 0.40+-0.49 Hz, loom 9.27+-1.02 Hz, recede 1.67+-0.92 Hz, bar 0.13+-0.27 Hz
+    loom/recede 5.4, loom/baseline 20.0, loom/bar 46.7; spikes per run loom [29, 22, 29, 31, 28], max other 9; threshold separates all 5 loom runs from all 15 others: yes
+    input synapses: T5 23%, T4 22%, LPi02 9%, LPC1 6%
+  Tlp1 (n=139): baseline 0.37+-0.07 Hz, loom 0.96+-0.13 Hz, recede 0.28+-0.09 Hz, bar 0.04+-0.01 Hz
+    loom/recede 3.4, loom/baseline 2.6, loom/bar 22.2; spikes per run loom [55, 63, 70, 62, 82], max other 31; threshold separates all 5 loom runs from all 15 others: yes
+    input synapses: T4 20%, T5 20%, cLP02 10%, LPi09 8%
+  LPi09 (n=114): baseline 36.16+-0.34 Hz, loom 45.32+-0.83 Hz, recede 45.94+-0.94 Hz, bar 113.06+-0.48 Hz
+    loom/recede 1.0, loom/baseline 1.3, loom/bar 0.4; spikes per run loom [2520, 2600, 2662, 2562, 2572], max other 6486; threshold separates all 5 loom runs from all 15 others: no
+    input synapses: T5 47%, T4 39%, LPi11 4%, Y11 3%
+
+NOTE (12 Dec): the stock l-LNv / C3 "recede 0" here is an artifact of the 100 ms warm-up on the recede's first (dark) frame. With a bright warm-up they fire as much on recede as on loom, and most on a sudden dark spot: see outputs/loom_candidates_stress.txt and PROJECT_STATE section 16 item 14.

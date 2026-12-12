@@ -1,0 +1,41 @@
+
+== reference: raw W ==
+  bar +a, Hz per neuron: R1-6 702.7, L1 610.7, L2 556.6, Mi1 6.7, Tm3 1.4, Mi4 25.8, Mi9 244.2, Tm1 279.4, Tm2 240.6, Tm9 46.1, CT1 1000.0, T4a 0.1, T4b 0.3, T5a 9.7, T5b 6.9, LPC1 0.0, LPLC2 1.3, LC4 0.1, DNp01 5.4
+  direction index: T4a -0.00, T4b -0.00, T5a -0.00, T5b +0.00
+  LPC1  Hz baseline 0.00, loom 0.00, recede 0.00, bar 0.00; loom/recede 1.00; every loom run above every other run: no
+  LPLC2 Hz baseline 1.55, loom 1.53, recede 1.38, bar 1.31; loom/recede 1.11; every loom run above every other run: no
+  LC4   Hz baseline 0.12, loom 0.12, recede 0.16, bar 0.16; loom/recede 0.74; every loom run above every other run: no
+  DNp01 Hz baseline 5.00, loom 4.60, recede 4.20, bar 5.00; loom/recede 1.09; every loom run above every other run: no
+fitted-params.json: 734 FlyWire type pairs mapped (median strength 0.0012); 522573 W edges (8114794 synapses) re-weighted, 41695 change sign; 63 types, 64874 FlyWire neurons get tau (and bias in C)
+
+== A: fitted weights ==
+  bar +a, Hz per neuron: R1-6 702.6, L1 4.3, L2 5.7, Mi1 535.9, Tm3 880.7, Mi4 747.1, Mi9 223.5, Tm1 10.8, Tm2 0.2, Tm9 2.4, CT1 1000.0, T4a 481.7, T4b 577.7, T5a 7.0, T5b 1.5, LPC1 8.7, LPLC2 1.4, LC4 1.7, DNp01 52.9
+  direction index: T4a +0.00, T4b -0.01, T5a -0.07, T5b +0.17
+  LPC1  Hz baseline 27.05, loom 22.04, recede 0.44, bar 9.52; loom/recede 49.94; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.02, recede 3.13, bar 1.40; loom/recede 0.01; every loom run above every other run: no
+  LC4   Hz baseline 2.17, loom 2.72, recede 0.88, bar 1.62; loom/recede 3.10; every loom run above every other run: no
+  DNp01 Hz baseline 38.80, loom 43.20, recede 51.20, bar 61.00; loom/recede 0.84; every loom run above every other run: no
+
+== B: fitted weights + tau ==
+  bar +a, Hz per neuron: R1-6 702.6, L1 4.7, L2 7.8, Mi1 535.8, Tm3 881.1, Mi4 749.5, Mi9 211.9, Tm1 12.4, Tm2 0.2, Tm9 1.2, CT1 1000.0, T4a 485.8, T4b 577.3, T5a 6.7, T5b 1.2, LPC1 8.2, LPLC2 1.1, LC4 0.8, DNp01 61.2
+  direction index: T4a +0.01, T4b -0.01, T5a -0.08, T5b +0.22
+  LPC1  Hz baseline 26.46, loom 22.30, recede 0.35, bar 9.12; loom/recede 62.62; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.02, recede 2.54, bar 1.12; loom/recede 0.01; every loom run above every other run: no
+  LC4   Hz baseline 1.48, loom 1.98, recede 0.65, bar 0.89; loom/recede 3.04; every loom run above every other run: no
+  DNp01 Hz baseline 39.60, loom 44.00, recede 48.00, bar 63.80; loom/recede 0.92; every loom run above every other run: no
+
+== C: weights + tau + bias, 7 mV per unit ==
+  bar +a, Hz per neuron: R1-6 734.5, L1 8.6, L2 9.3, Mi1 578.4, Tm3 909.3, Mi4 767.2, Mi9 274.6, Tm1 17.2, Tm2 0.8, Tm9 11.2, CT1 1000.0, T4a 527.3, T4b 612.8, T5a 7.9, T5b 3.2, LPC1 8.1, LPLC2 4.5, LC4 4.8, DNp01 65.4
+  direction index: T4a +0.01, T4b -0.01, T5a -0.08, T5b +0.09
+  LPC1  Hz baseline 8.36, loom 5.90, recede 2.53, bar 8.25; loom/recede 2.34; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.03, recede 5.28, bar 3.16; loom/recede 0.01; every loom run above every other run: no
+  LC4   Hz baseline 5.04, loom 5.23, recede 1.52, bar 4.50; loom/recede 3.45; every loom run above every other run: no
+  DNp01 Hz baseline 33.60, loom 37.00, recede 56.40, bar 61.40; loom/recede 0.66; every loom run above every other run: no
+
+== C': weights + tau + bias, 3.5 mV per unit ==
+  bar +a, Hz per neuron: R1-6 703.9, L1 7.7, L2 9.1, Mi1 561.1, Tm3 898.3, Mi4 756.3, Mi9 260.0, Tm1 17.0, Tm2 0.6, Tm9 8.7, CT1 1000.0, T4a 514.8, T4b 601.1, T5a 7.8, T5b 2.7, LPC1 8.8, LPLC2 4.0, LC4 3.5, DNp01 52.5
+  direction index: T4a +0.01, T4b -0.01, T5a -0.07, T5b +0.13
+  LPC1  Hz baseline 15.11, loom 12.74, recede 1.67, bar 7.69; loom/recede 7.63; every loom run above every other run: no
+  LPLC2 Hz baseline 0.00, loom 0.03, recede 4.96, bar 2.06; loom/recede 0.01; every loom run above every other run: no
+  LC4   Hz baseline 4.04, loom 4.25, recede 1.19, bar 3.65; loom/recede 3.56; every loom run above every other run: no
+  DNp01 Hz baseline 29.80, loom 33.40, recede 37.40, bar 58.60; loom/recede 0.89; every loom run above every other run: no

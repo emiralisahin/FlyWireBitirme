@@ -1,0 +1,31 @@
+Two literature methods to make DNp01 fire. W unchanged, opt-in script.
+
+== Test 1, model A (current-based point neuron): photoreceptor stimulus + 150 Hz LC4/LPLC2 drive during the loom ==
+  calibrated current: LC4 0.408, LPLC2 4.841 mV/step -> run-0 loom LC4 146 Hz, LPLC2 148 Hz
+  condition DNp01 Hz (mean +- sd over runs)  spikes total  detect>=1 spike  LC4 Hz  LPLC2 Hz
+  baseline       0.0 +-   0.0                             0           0/5   133.9       8.6
+  loom          33.8 +-  27.3                           169           5/5   148.4     151.1
+  recede         0.0 +-   0.0                             0           0/5   111.0       6.4
+  bar            0.0 +-   0.0                             0           0/5   102.4       6.7
+  loom / recede (spikes): 33799999488.00  (recede 0 spikes)
+
+== Test 2 (model A): LPLC2/LC4-driven looming with a 2 Hz threshold (Duckophila-style hybrid) ==
+  no visual stimulus; LC4/LPLC2 current only during the loom, 0 otherwise
+  calibrated current: LC4 3.044, LPLC2 7.117 mV/step -> run-0 loom LC4 155 Hz, LPLC2 151 Hz
+  condition DNp01 Hz (mean +- sd over runs)  spikes total  detect>=1 spike  LC4 Hz  LPLC2 Hz
+  baseline       0.0 +-   0.0                             0           0/5    13.9       0.0
+  loom           0.0 +-   0.0                             0           0/5   156.0     153.9
+  recede         0.0 +-   0.0                             0           0/5    13.9       0.0
+  bar            0.0 +-   0.0                             0           0/5    13.9       0.0
+  loom / recede (spikes): 0.00  (recede 0 spikes)
+  detection: loom 0/5, recede 0/5, bar 0/5, baseline false positives 0/5
+
+== Test 1, model B (full conductance point neuron): photoreceptor stimulus + 150 Hz LC4/LPLC2 drive during the loom ==
+  calibrated current: LC4 5.759, LPLC2 6.707 mV/step -> run-0 loom LC4 149 Hz, LPLC2 156 Hz
+  condition DNp01 Hz (mean +- sd over runs)  spikes total  detect>=1 spike  LC4 Hz  LPLC2 Hz
+  baseline      20.2 +-   6.0                           101           5/5     0.1       1.5
+  loom         246.2 +-   9.7                          1231           5/5   145.5     150.8
+  recede        18.8 +-   5.3                            94           5/5     0.2       1.4
+  bar           18.8 +-   5.5                            94           5/5     0.1       1.3
+  loom / recede (spikes): 13.10
+

@@ -1,0 +1,38 @@
+
+== stock (photoreceptors only) ==
+  stimulus                          l-LNv #6593: Hz, spikes/run, 1st spike ms      C3 #33459: Hz, spikes/run, 1st spike ms     LPC1 (164): Hz, spikes/run, 1st spike ms
+  baseline                                 0.0 Hz,    0-0   ,    - (0/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom centre 500 ms                      16.8 Hz,    8-9   ,  377 (5/5 fire)          13.2 Hz,    5-8   ,  403 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom fast 250 ms (+250 hold)            33.2 Hz,   15-18  ,  198 (5/5 fire)          14.8 Hz,    6-9   ,  207 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom slow 1000 ms                       17.2 Hz,   16-18  ,  730 (5/5 fire)          12.2 Hz,   12-13  ,  791 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom +30 deg x                           0.8 Hz,    0-1   ,  499 (2/5 fire)           5.2 Hz,    2-4   ,  467 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom -30 deg x                           5.6 Hz,    2-3   ,  463 (5/5 fire)           0.4 Hz,    0-1   ,  499 (1/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom +30 deg y (top)                     3.6 Hz,    1-2   ,  481 (5/5 fire)           4.0 Hz,    1-3   ,  469 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom -30 deg y (bottom)                  1.6 Hz,    0-1   ,  493 (4/5 fire)           0.8 Hz,    0-1   ,  493 (2/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom left eye only                      16.4 Hz,    8-9   ,  376 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom right eye only                      0.0 Hz,    0-0   ,    - (0/5 fire)          12.0 Hz,    6-6   ,  403 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  recede                                  18.0 Hz,    8-10  ,   20 (5/5 fire)          12.8 Hz,    5-10  ,   32 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  sudden spot 10 deg                      62.8 Hz,   30-34  ,   19 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  sudden spot 30 deg                      62.0 Hz,   30-32  ,   16 (5/5 fire)          55.6 Hz,   25-29  ,   20 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  sudden spot 60 deg                      36.0 Hz,   14-21  ,   20 (5/5 fire)           5.6 Hz,    1-4   ,  152 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  moving spot 15 deg                      15.6 Hz,    7-8   ,  172 (5/5 fire)          14.0 Hz,    6-8   ,  243 (5/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+  dim (luminance-matched)                  0.0 Hz,    0-0   ,    - (0/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)           0.0 Hz,    0-0   ,    - (0/5 fire)
+
+== Reichardt T4/T5 input (HYBRID: Python motion detector -> T4/T5) ==
+  stimulus                           LPC1 (164): Hz, spikes/run, 1st spike ms
+  baseline                                 0.0 Hz,    0-0   ,    - (0/5 fire)
+  loom centre 500 ms                       1.4 Hz,  105-127 ,  117 (5/5 fire)
+  loom fast 250 ms (+250 hold)             0.9 Hz,   58-88  ,   68 (5/5 fire)
+  loom slow 1000 ms                        1.0 Hz,  151-172 ,  771 (5/5 fire)
+  loom +30 deg x                           1.3 Hz,   96-111 ,  374 (5/5 fire)
+  loom -30 deg x                           0.7 Hz,   40-66  ,  393 (5/5 fire)
+  loom +30 deg y (top)                     0.6 Hz,   44-49  ,  344 (5/5 fire)
+  loom -30 deg y (bottom)                  0.9 Hz,   56-88  ,  415 (5/5 fire)
+  loom left eye only                       1.0 Hz,   70-90  ,  117 (5/5 fire)
+  loom right eye only                      0.6 Hz,   43-48  ,  296 (5/5 fire)
+  recede                                   0.1 Hz,    3-8   ,   70 (5/5 fire)
+  sudden spot 10 deg                       0.0 Hz,    0-0   ,    - (0/5 fire)
+  sudden spot 30 deg                       0.0 Hz,    0-0   ,    - (0/5 fire)
+  sudden spot 60 deg                       0.0 Hz,    0-0   ,    - (0/5 fire)
+  moving spot 15 deg                       0.2 Hz,   13-15  ,  262 (5/5 fire)
+  dim (luminance-matched)                  0.0 Hz,    0-0   ,    - (0/5 fire)

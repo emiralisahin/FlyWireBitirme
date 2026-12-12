@@ -20,14 +20,16 @@ Phototaxis also runs on a live camera (10 Dec): a brightest-region light detecto
 
 | part | status | evidence |
 |---|---|---|
-| Phototaxis (W matrix + LIF + ridge decoder, `flysim/sim.py`) | done | closed loop, eight start headings all reach the stop (section 6.1) |
-| Hybrid looming reflex (radial front-end + hybrid-B trigger) | done, chapter closed | sections 5.5 and 6.5 |
+| Phototaxis (W matrix + LIF + ridge decoder, `flysim/sim.py`) | done | closed loop, eight start headings all reach the stop (section 6.1); the turn comes from the ridge decoder, connectome-only steering via DNa was attempted and failed (`PROJECT_STATE.md` section 16) |
+| Hybrid looming reflex (radial front-end + hybrid-B trigger) | done, chapter closed | sections 5.5 and 6.5; the trigger is the radial front-end, a DNp01-driven trigger was attempted and failed (`PROJECT_STATE.md` section 16) |
 | Radial opponency | done | synthetic: expansion/translation 4.88 (legacy 1.66); real phone clips: supported, preliminary |
 | Live webcam looming reflex (`scripts/realtime_webcam.py`, synthetic disc overlay on the real iPhone feed, `--synthetic --cam 1`) | done (1 Dec), chapter closed | Stage 1 on iPhone: approach 5/5, lateral 0/5, static 0; demo: 1 fire (section 8 demo 4, section 9 item 9) |
 | Simulator collision test | done | hybrid B 0/10 collisions, control 9/10, first freeze 217 ms (section 6.5) |
 | Brain visualizer and advisor demos | done | sections 7 and 8 |
 | Phototaxis on a live camera (`scripts/webcam_phototaxis.py`, brightest-region detector + brain / bearing-rule arbitration) | done (10 Dec), chapter closed | detector 4/4 live tests; Demo 5: turn sign correct on all 302 frames, brain in control 62.6% (section 6.6) |
 | Real robot (mecanum car) | not started | next step |
+
+Connectome-driven decisions were attempted through six fixes; the point-neuron LIF model does not carry the stimulus to DNa or DNp01. The hybrid design is the honest architecture. See PROJECT_STATE.md section 16.
 
 ## 2. Architecture
 
@@ -118,7 +120,7 @@ Source: `scripts/dna_diagnostic.py`, `outputs/dna_diagnostic.txt`; full write-up
 - With a light at +-20 deg, the excitation that reaches DNa is +20 to +67 mV/step but inhibition is -33 to -92 (1.5-3x), net -10 to -36 mV/step against the +0.35 needed to fire; voltages sink to -240 to -760 mV and all four DNa stay at 0 Hz.
 - Main inhibitors: LT51, CB0283, PS059 (about 990 Hz) and AOTU019, which is tuned to the light's side (440 vs 295 Hz) but inhibits the contralateral DNa02. Upstream (AOTU019, TuBu, PFN, R7/R8) is active.
 - Widening the input bump (already sigma 45 deg) or driving DNp09 (at most 4.2 mV/step onto DNa02) cannot close the gap; current injection and W rescaling were tried on 29 Nov without a working turning-DN readout. Phase 2 and the T4/T5 phase were not attempted.
-- Most likely cause: current-based synapses give inhibition no reversal potential. As in 4.4, real connectivity favouring inhibition is not ruled out. Future work: conductance-based synapses.
+- Most likely cause: current-based synapses give inhibition no reversal potential. As in 4.4, real connectivity favouring inhibition is not ruled out. Conductance-based synapses were tried afterwards and did not make DNa selective (`PROJECT_STATE.md` section 16).
 
 ## 5. The looming front-end
 
@@ -348,7 +350,7 @@ Caveats of this test:
 - Arbitration shown in Demo 5: the mean of the last 5 brain runs from the light's current side is used when it is at least 2 standard errors from 0 and the light is at least 5 deg off-centre; otherwise the turn is -sin(bearing) from the detector (a rule, not the connectome). Arrow colour and the CSV `source` column say which.
 - Demo 5 (`outputs/demo_for_advisor/05_webcam_phototaxis/`, 15 s, 302 frames with a light): turn sign correct on 100% of frames, 5 sign flips at 5 centre crossings, brain in control on 62.6% of frames (0% within 5 deg by design, 32% at 5-10, 68% at 10-15, 81% at 15-20, 83% beyond 20 deg).
 
-Phototaxis on the live camera works via a hybrid: the ridge decoder (62.6% of Demo 5 frames) and a bearing rule (37%). The connectome's DNa neurons do not fire in this LIF model because inhibition overwhelms excitation (diagnostic, 10 Dec, section 4.5). The steering signal is spread across other descending neurons, which is why the ridge decoder still works (removing the 10 turning DNs leaves its R2 at 0.853). Future work: conductance-based synapses to give inhibition a physiological floor.
+Phototaxis on the live camera works via a hybrid: the ridge decoder (62.6% of Demo 5 frames) and a bearing rule (37%). The connectome's DNa neurons do not fire in this LIF model because inhibition overwhelms excitation (diagnostic, 10 Dec, section 4.5). The steering signal is spread across other descending neurons, which is why the ridge decoder still works (removing the 10 turning DNs leaves its R2 at 0.853). Conductance-based synapses were tried afterwards (`PROJECT_STATE.md` section 16): they give inhibition a floor but DNa still do not follow the light. Demo 5's turn is ridge-decoder-driven when the brain is in control.
 
 ## 7. Brain visualizer (`scripts/brain_viz.py`, no physics)
 `python scripts/brain_viz.py` opens a live four-panel window (keys L light, B looming disc, S static, Space pause, Q quit); `--record` saves a GIF and an MP4 per mode plus a still. Recordings of all three modes (with title cards) are in `outputs/demo_for_advisor/01_synthetic/` (section 8).
@@ -387,7 +389,7 @@ Scripts: `scripts/brain_viz.py`, `scripts/make_demo_video.py`, `scripts/make_fly
 2. **Thin real-world evidence.** One phone, one session, three approach takes of slow-to-medium speed, no moving-light clip on the phone, no slow or fast approaches, a baseline from a different session; the webcam evidence is indirect. Thresholds are per camera and lighting; the FOV is an estimate; ratios resting on a margin below about 2x are not decisive.
 3. **The old phototaxis light detector fails on real footage (replaced 10 Dec, see item 10 and section 6.6).** It accepted a column at least 0.05 brighter than the held background and fired on the wall's own brightness gradient: on the five light-free phone clips it is above the gate on 39-100% of frames (100% on C and B_med_2, 96% on H_clean_v2, contrast 0.07-0.08; `outputs/camera_real/exp_light_gate.txt`). The frozen demos 1 and 2 still use it; demo 2 shows the turn as 0.
 4. **1-D representation.** Elevation is collapsed before the detector, and the camera covers only 12 to 24 of the 72 azimuth columns; an object partly outside the field of view loses one flank.
-5. **LIF model.** A point-neuron model with uniform weights: looming is not computed by the connectome (4.1), the loom -> MDN path is silent (4.4), and Strategy B was not attempted (4.3).
+5. **LIF model.** A point-neuron model with uniform weights: looming is not computed by the connectome (4.1), the loom -> MDN path is silent (4.4), and Strategy B was not attempted (4.3). Connectome-driven DNa / DNp01 decisions were attempted on 10 Dec through six fixes and did not emerge (`PROJECT_STATE.md` section 16).
 6. **Collision test.** Clean scene, one scenario, clearance measured from the thorax centre, a weak R-side control (section 6.5); the looming disc is virtual.
 7. **Real time.** A brain snapshot takes about 64 ms; the live visualizer ran at 12-18 fps; the webcam delivers frames in bursts (read gaps up to 90 ms), so recorder "dropped frame" counts measure read jitter, not frame loss.
 8. **No real robot yet.**

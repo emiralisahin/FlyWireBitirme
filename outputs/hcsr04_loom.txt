@@ -1,0 +1,34 @@
+== Steps 1-2: simulated HC-SR04 sequences (20 Hz) and loom_score (EMA alpha 0.2), no noise ==
+  loom     distance 200 -> 20 cm; raw score max 0.321; smoothed score at 0.75 / 1.0 / 1.25 / 1.5 s: 0.036 / 0.062 / 0.100 / 0.186
+  recede   distance 20 -> 200 cm; raw score max 0.000; smoothed score at 0.75 / 1.0 / 1.25 / 1.5 s: 0.000 / 0.000 / 0.000 / 0.000
+  constant distance 110 -> 110 cm; raw score max 0.000; smoothed score at 0.75 / 1.0 / 1.25 / 1.5 s: 0.000 / 0.000 / 0.000 / 0.000
+  empty    distance 400 -> 400 cm; raw score max 0.000; smoothed score at 0.75 / 1.0 / 1.25 / 1.5 s: 0.000 / 0.000 / 0.000 / 0.000
+
+== Steps 3-4: DNp01 through LPLC2 / LC4 current (HYBRID), 5 runs ==
+-- k 20 mV per unit drive (max drive on loom 0.19 -> 3.8 mV/step); trigger theta 98 Hz (largest 20 ms DNp01 rate without approach 75 Hz)
+  loom     noise 0 cm: DNp01    9.6 +-   2.8 Hz during motion; triggered 4/5, first at 1.46 s, distance 20 cm
+  loom     noise 1 cm: DNp01    8.7 +-   2.2 Hz during motion; triggered 3/5, first at 1.45 s, distance 30 cm
+  recede   noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  recede   noise 1 cm: DNp01    4.3 +-   0.9 Hz during motion; triggered 1/5, first at 1.10 s, distance 124 cm
+  constant noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  constant noise 1 cm: DNp01    3.7 +-   0.9 Hz during motion; triggered 0/5
+  empty    noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  empty    noise 1 cm: DNp01    2.4 +-   0.9 Hz during motion; triggered 0/5
+-- k 60 mV per unit drive (max drive on loom 0.19 -> 11.4 mV/step); trigger theta 98 Hz (largest 20 ms DNp01 rate without approach 75 Hz)
+  loom     noise 0 cm: DNp01  168.6 +-   6.5 Hz during motion; triggered 5/5, first at 1.01 s, distance 105 cm
+  loom     noise 1 cm: DNp01  168.7 +-   4.3 Hz during motion; triggered 5/5, first at 1.04 s, distance 104 cm
+  recede   noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  recede   noise 1 cm: DNp01    4.4 +-   1.7 Hz during motion; triggered 0/5
+  constant noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  constant noise 1 cm: DNp01    3.6 +-   1.0 Hz during motion; triggered 0/5
+  empty    noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  empty    noise 1 cm: DNp01    2.9 +-   1.0 Hz during motion; triggered 0/5
+-- k 120 mV per unit drive (max drive on loom 0.19 -> 22.8 mV/step); trigger theta 98 Hz (largest 20 ms DNp01 rate without approach 75 Hz)
+  loom     noise 0 cm: DNp01  475.4 +-   6.3 Hz during motion; triggered 5/5, first at 0.71 s, distance 162 cm
+  loom     noise 1 cm: DNp01  477.0 +-   5.8 Hz during motion; triggered 5/5, first at 0.74 s, distance 162 cm
+  recede   noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  recede   noise 1 cm: DNp01    5.7 +-   4.5 Hz during motion; triggered 3/5, first at 0.37 s, distance 19 cm
+  constant noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  constant noise 1 cm: DNp01    3.6 +-   1.0 Hz during motion; triggered 0/5
+  empty    noise 0 cm: DNp01    2.9 +-   1.4 Hz during motion; triggered 0/5
+  empty    noise 1 cm: DNp01    3.4 +-   1.1 Hz during motion; triggered 0/5

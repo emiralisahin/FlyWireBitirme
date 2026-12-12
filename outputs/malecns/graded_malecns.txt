@@ -1,0 +1,102 @@
+== V: their optic graph, their parameters (validation of this implementation) ==
+  optic units 63963, edges 1590060, fitted edges 1365306
+  T4/T5 direction index: T4aL +0.63, T4aR +0.74, T5aL +0.57, T5aR +0.68, T4bL +0.56, T4bR +0.66, T5bL +0.45, T5bR +0.54, T4cL +0.72, T4cR +0.89, T5cL +0.63, T5cR +0.79, T4dL +0.66, T4dR +0.84, T5dL +0.61, T5dR +0.79; mean +0.67
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   1.639   0.000   0.078   0.000   0.094   0.000   0.000   0.000 | loom/recede 21.01, selectivity vs worst +0.89
+  LPLC2R top5:   0.001   4.358   0.000   0.063   0.000   0.628   0.002   0.000 | loom/recede 69.41, selectivity vs worst +0.75
+  LPLC2L mean:   0.134   0.000   0.004   0.000   0.005   0.000   0.000   0.000 | loom/recede 31.20, selectivity vs worst +0.92
+  LPLC2R mean:   0.000   0.391   0.000   0.003   0.000   0.035   0.000   0.000 | loom/recede 112.47, selectivity vs worst +0.84
+  LC4L top5:   2.524   0.009   0.049   0.000   0.103   0.000   0.000   0.000 | loom/recede 51.36, selectivity vs worst +0.92
+  LC4R top5:   0.022   4.350   0.000   0.127   0.000   0.164   0.000   0.000 | loom/recede 34.23, selectivity vs worst +0.93
+  LC4L mean:   0.319   0.002   0.004   0.000   0.007   0.000   0.000   0.000 | loom/recede 82.48, selectivity vs worst +0.95
+  LC4R mean:   0.011   0.782   0.000   0.012   0.000   0.015   0.000   0.000 | loom/recede 64.80, selectivity vs worst +0.96
+  whole graph (65799 units incl. DNp01):
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   1.666   0.000   0.080   0.000   0.095   0.000   0.000   0.000 | loom/recede 20.87, selectivity vs worst +0.89
+  LPLC2R top5:   0.001   4.265   0.000   0.058   0.000   0.641   0.001   0.000 | loom/recede 73.03, selectivity vs worst +0.74
+  LPLC2L mean:   0.135   0.000   0.004   0.000   0.005   0.000   0.000   0.000 | loom/recede 30.64, selectivity vs worst +0.92
+  LPLC2R mean:   0.000   0.377   0.000   0.003   0.000   0.035   0.000   0.000 | loom/recede 117.09, selectivity vs worst +0.83
+  LC4L top5:   2.567   0.009   0.053   0.000   0.136   0.000   0.000   0.000 | loom/recede 48.15, selectivity vs worst +0.90
+  LC4R top5:   0.023   4.285   0.000   0.128   0.000   0.175   0.000   0.000 | loom/recede 33.41, selectivity vs worst +0.92
+  LC4L mean:   0.334   0.002   0.004   0.000   0.010   0.000   0.000   0.000 | loom/recede 77.98, selectivity vs worst +0.94
+  LC4R mean:   0.011   0.757   0.000   0.012   0.000   0.016   0.000   0.000 | loom/recede 62.61, selectivity vs worst +0.96
+  DNp01L mean:   9.821   9.821  10.000  10.000  10.000  10.000  10.000  10.000 | loom/recede 0.98, selectivity vs worst -0.01
+  DNp01R mean:   9.838   9.838  10.000  10.000  10.000  10.000  10.000  10.000 | loom/recede 0.98, selectivity vs worst -0.01
+
+== M: our MaleCNS W unchanged ==
+  neurons 164789, edges 6235682 (added 0), fitted edges 778251 over 1020 type pairs; 67709 neurons of 83 fitted types; homeostat bias on 0 pooling types
+  T4/T5 direction index: T4aL +0.04, T4aR -0.21, T5aL +0.00, T5aR +0.97, T4bL +0.08, T4bR +0.41, T5bL -0.16, T5bR +0.00, T4cL -0.03, T4cR +0.16, T5cL -0.23, T5cR +0.00, T4dL +0.02, T4dR +0.00, T5dL +0.04, T5dR +0.27; mean +0.09
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   0.022   0.022   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 22341.43, selectivity vs worst +0.00
+  LPLC2R top5:   0.013   0.013   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 12751.43, selectivity vs worst +0.00
+  LPLC2L mean:   0.001   0.001   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 1322.55, selectivity vs worst +0.00
+  LPLC2R mean:   0.001   0.001   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 903.33, selectivity vs worst +0.00
+  LC4L top5:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 0.00, selectivity vs worst +0.00
+  LC4R top5:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 297.83, selectivity vs worst +0.00
+  LC4L mean:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 0.00, selectivity vs worst +0.00
+  LC4R mean:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 27.08, selectivity vs worst +0.00
+  DNp01L mean:   0.019   0.019   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 19294.67, selectivity vs worst +0.00
+  DNp01R mean:   0.005   0.005   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 4944.89, selectivity vs worst +0.00
+  bearing +60: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.529, DNa02R 1.424, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing +20: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.697, DNa02R 0.716, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing -20: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.845, DNa02R 2.109, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing -60: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.290, DNa02R 1.404, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing none: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.377, DNa02R 0.847, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+
+== M+: our W + their 2-4 synapse optic edges (diagnostic) ==
+  neurons 164789, edges 7370180 (added 1134498), fitted edges 1649879 over 1453 type pairs; 67709 neurons of 83 fitted types; homeostat bias on 0 pooling types
+  T4/T5 direction index: T4aL +0.02, T4aR +0.03, T5aL -0.27, T5aR +0.00, T4bL +0.20, T4bR +0.92, T5bL +0.43, T5bR +0.00, T4cL +0.09, T4cR +0.31, T5cL +0.06, T5cR +0.00, T4dL +0.17, T4dR +0.20, T5dL +0.43, T5dR +0.52; mean +0.19
+  stimuli: loomL, loomR, recedeL, recedeR, transL, transR, grating, grey
+  LPLC2L top5:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 0.00, selectivity vs worst +0.00
+  LPLC2R top5:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 59.10, selectivity vs worst +0.00
+  LPLC2L mean:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 0.00, selectivity vs worst +0.00
+  LPLC2R mean:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 3.25, selectivity vs worst +0.00
+  LC4L top5:   0.001   0.001   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 1149.26, selectivity vs worst +0.00
+  LC4R top5:   0.008   0.008   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 7825.16, selectivity vs worst +0.00
+  LC4L mean:   0.000   0.000   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 80.93, selectivity vs worst +0.00
+  LC4R mean:   0.003   0.003   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 2617.59, selectivity vs worst +0.00
+  DNp01L mean:   0.026   0.026   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 26278.57, selectivity vs worst +0.00
+  DNp01R mean:   0.025   0.025   0.000   0.000   0.000   0.000   0.000   0.000 | loom/recede 25235.83, selectivity vs worst +0.00
+  bearing +60: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.431, DNa02R 1.459, L1L 0.001, L1R 0.001, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing +20: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 3.493, DNa02R 2.440, L1L 0.001, L1R 0.001, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing -20: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.911, DNa02R 1.435, L1L 0.001, L1R 0.001, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing -60: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 2.259, DNa02R 1.425, L1L 0.001, L1R 0.001, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+  bearing none: AOTU019L 0.000, AOTU019R 0.000, DNa01L 0.000, DNa01R 0.000, DNa02L 4.171, DNa02R 2.135, L1L 0.001, L1R 0.000, Tm5aL 0.000, Tm5aR 0.000; AOTU019 L-R +0.000
+
+== layered graded MaleCNS (F): membrane x and rate, mean of steps 100-200 ==
+  conditions: grey, light +20 (left), light -20 (right), loom left, loom right, recede left
+  AOTU019L (1): x -159.450 -160.043 -161.310 -125.368 -167.845 -114.826 | r 0.000 0.000 0.000 0.000 0.000 0.000
+  AOTU019R (1): x -119.274 -152.638 -120.990 -100.010 -197.635 -109.087 | r 0.000 0.000 0.000 0.000 0.000 0.000
+  DNa01L (1): x -151.764 -153.886 -145.887 -132.187 -149.554 -195.441 | r 0.000 0.000 0.000 0.000 0.000 0.000
+  DNa01R (1): x -150.543 -152.488 -139.989 -129.638 -177.535 -187.591 | r 0.000 0.000 0.000 0.000 0.000 0.000
+  DNa02L (1): x -107.554 -101.795 -90.776 -95.512 -18.136 -44.406 | r 0.000 0.000 0.000 0.000 2.368 0.941
+  DNa02R (1): x -107.743 -118.492 -104.387 -122.087 -188.654 -178.836 | r 0.000 0.000 0.000 0.000 0.000 0.000
+  DNp01L (1): x -365.148 -391.719 -356.621 -144.056 -425.230 -416.669 | r 0.000 0.000 0.000 2.578 0.000 0.000
+  DNp01R (1): x -311.230 -332.631 -304.588 -295.823 -123.710 -338.471 | r 0.000 0.000 0.000 0.000 3.277 0.000
+  LC4L (71): x -2.906 -2.903 -2.903 +2.695 -3.042 -4.629 | r 0.000 0.000 0.000 2.606 0.000 0.000
+  LC4R (55): x -3.863 -3.889 -3.875 -3.780 +4.836 -3.908 | r 0.000 0.000 0.000 0.000 3.225 0.000
+  LPLC2L (94): x -3.935 -3.885 -3.932 -0.117 -3.414 -7.515 | r 0.000 0.000 0.000 1.535 0.002 0.000
+  LPLC2R (91): x -4.181 -4.244 -4.170 -4.033 +2.605 -4.337 | r 0.000 0.000 0.000 0.000 2.619 0.000
+
+
+== layered graded MaleCNS (F): DNp01 per stimulus (rate units, max 10; mean over last 40%; peak and first rate > 0.1 after the first 200 ms) ==
+  loom az -45 el +0 l/v 0.25   DNp01L 3.22 (peak after transient 10.00, onset 150 ms before contact at half-angle 59 deg); DNp01R 0.00 (peak after transient 0.00)
+  recede az -45 el +0 l/v 0.25 DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  loom az +45 el +0 l/v 0.25   DNp01L 0.00 (peak after transient 0.00); DNp01R 4.10 (peak after transient 10.00, onset 185 ms before contact at half-angle 53 deg)
+  recede az +45 el +0 l/v 0.25 DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  loom az -20 el +0 l/v 0.25   DNp01L 1.34 (peak after transient 10.00, onset 75 ms before contact at half-angle 70 deg); DNp01R 0.00 (peak after transient 0.00)
+  loom az +20 el +0 l/v 0.25   DNp01L 0.00 (peak after transient 0.00); DNp01R 0.88 (peak after transient 10.00, onset 60 ms before contact at half-angle 70 deg)
+  loom az -70 el +0 l/v 0.25   DNp01L 3.76 (peak after transient 10.00, onset 175 ms before contact at half-angle 55 deg); DNp01R 0.00 (peak after transient 0.00)
+  loom az +70 el +0 l/v 0.25   DNp01L 0.00 (peak after transient 0.00); DNp01R 5.20 (peak after transient 10.00, onset 230 ms before contact at half-angle 47 deg)
+  loom az -45 el +20 l/v 0.25  DNp01L 2.26 (peak after transient 10.00, onset 115 ms before contact at half-angle 65 deg); DNp01R 0.00 (peak after transient 0.00)
+  loom az +45 el -20 l/v 0.25  DNp01L 0.00 (peak after transient 0.00); DNp01R 2.89 (peak after transient 10.00, onset 140 ms before contact at half-angle 61 deg)
+  loom az -45 el +0 l/v 0.1    DNp01L 0.12 (peak after transient 9.84, onset 25 ms before contact at half-angle 70 deg); DNp01R 0.00 (peak after transient 0.00)
+  loom az +45 el +0 l/v 0.1    DNp01L 0.00 (peak after transient 0.00); DNp01R 0.10 (peak after transient 7.86, onset 25 ms before contact at half-angle 70 deg)
+  loom az -45 el +0 l/v 0.4    DNp01L 2.56 (peak after transient 10.00, onset 155 ms before contact at half-angle 69 deg); DNp01R 0.00 (peak after transient 0.00)
+  loom az +45 el +0 l/v 0.4    DNp01L 0.00 (peak after transient 0.00); DNp01R 6.96 (peak after transient 10.00, onset 300 ms before contact at half-angle 53 deg)
+  trans az -45                 DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  trans az +45                 DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  grating                      DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  grey                         DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  light az -20                 DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)
+  light az +20                 DNp01L 0.00 (peak after transient 0.00); DNp01R 0.00 (peak after transient 0.00)

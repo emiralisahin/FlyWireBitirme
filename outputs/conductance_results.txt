@@ -1,0 +1,79 @@
+Converted neurons: 23770 of 139255 (T4/T5, LC4, LPLC2, DNp01, DNa01/02 and all direct inputs of LC4, LPLC2, DNp01, DNa)
+E_exc 0.0 mV, E_inh -70.0 mV. Conductance per synapse (per ms, units of 1): exc w_syn/(E_exc-v_rest) = 0.00192, inh w_syn/(v_rest-E_inh) = 0.00556.
+At v_rest one spike gives exactly the old kick (0.1 mV per synapse); W itself is unchanged.
+Integration: exact exponential step for converted neurons, so v stays in [E_inh, E_exc] (+ external input).
+
+== Test 1: phototaxis (+20 = light on the left) ==
+  model        stimulus   DNa01 L  DNa01 R  DNa02 L  DNa02 R  AOTU019 L  AOTU019 R   DNa mean v / min v
+  current      +60 deg        0.0      0.0      0.0      0.0    400.0    395.0     -495.1 /   -934.3
+  current      +20 deg        0.0      0.0      0.0      0.0    415.0    465.0     -504.8 /   -898.1
+  current      -20 deg        0.0      0.0      0.0      0.0    310.0    280.0     -497.0 /  -1000.2
+  current      -60 deg        0.0      0.0      0.0      0.0    365.0    425.0     -492.0 /   -876.5
+  current      no light       0.0      0.0     20.0      0.0    520.0    530.0     -485.7 /  -1090.8
+  conductance  +60 deg       65.0     30.0     20.0     10.0    345.0    325.0      -58.3 /    -69.2
+  conductance  +20 deg       80.0     15.0     15.0      0.0    370.0    275.0      -57.6 /    -68.5
+  conductance  -20 deg       75.0     20.0     25.0      0.0    310.0    270.0      -58.0 /    -68.8
+  conductance  -60 deg       60.0     10.0     25.0      5.0    315.0    250.0      -57.6 /    -68.9
+  conductance  no light      75.0     25.0     20.0      5.0    390.0    240.0      -57.9 /    -68.6
+
+== Test 2: looming (Reichardt T4/T5, ds_gain 2000), rates in Hz ==
+-- current --
+  group     baseline      loom    recede    bar +a    bar -a
+  T4a            0.1       0.1      40.4      45.2       0.9
+  T4b            0.3       0.3      30.7       1.6      41.0
+  T4c            0.7       0.7      35.9      16.5      18.0
+  T4d            0.5       0.4      27.7       8.5      27.9
+  T5a          113.2     116.3      99.2     156.2     113.5
+  T5b           82.8      88.4      71.3      85.6     121.3
+  T5c          163.6     162.4     145.7     174.4     177.7
+  T5d          149.0     150.1     133.3     149.1     181.1
+  LC4          137.7     123.0     113.5     105.6     102.4
+  LPLC2          8.7       8.6       7.5      10.5       8.9
+  DNp01          0.0       0.0       0.0       0.0       0.0
+  DNp01 first spike (ms after stimulus start): baseline None, loom None, recede None, bar +a None, bar -a None
+  DNp01 Hz per 100 ms, loom:   0.0   0.0   0.0   0.0   0.0
+  DNp01 Hz per 100 ms, recede:   0.0   0.0   0.0   0.0   0.0
+  direction index along T4a axis (+1 = prefers its own PD): T4a +0.96, T4b +0.92, T5a +0.16, T5b +0.17
+  loom / recede ratio: LC4 1.08, LPLC2 1.14, DNp01 0.00
+  DNp01 min v during loom: -1570.4 mV; LPLC2 min v: -363.8 mV
+-- conductance --
+  group     baseline      loom    recede    bar +a    bar -a
+  T4a            0.1       0.1      40.6      45.4       0.9
+  T4b            0.3       0.2      31.4       1.6      41.2
+  T4c            0.4       0.4      35.5      16.2      17.7
+  T4d            0.2       0.2      27.5       8.2      27.8
+  T5a           42.0      50.0      35.7      89.7      40.8
+  T5b           27.0      37.3      23.4      29.8      73.3
+  T5c           79.3      83.9      70.4      98.9     100.9
+  T5d           66.0      73.7      60.1      75.9     106.7
+  LC4            0.2       0.3       0.2       0.1       0.1
+  LPLC2          1.9       3.0       1.9       1.4       1.5
+  DNp01          1.7       3.0       5.0       5.0       9.2
+  DNp01 first spike (ms after stimulus start): baseline 61, loom 347, recede 67, bar +a 67, bar -a 68
+  DNp01 Hz per 100 ms, loom:   0.0   0.0   0.0  10.0   5.0
+  DNp01 Hz per 100 ms, recede:   5.0   5.0   0.0   5.0  10.0
+  direction index along T4a axis (+1 = prefers its own PD): T4a +0.96, T4b +0.93, T5a +0.38, T5b +0.42
+  loom / recede ratio: LC4 1.42, LPLC2 1.52, DNp01 0.60
+  DNp01 min v during loom: -69.8 mV; LPLC2 min v: -69.1 mV
+
+== Test 3: stability and cost ==
+  current      500 steps: finite True, v range [-4268.6, -45.0] mV, 0.870 ms/step (incl. per-step .item() syncs), mean spikes/step 11773
+  conductance  500 steps: finite True, v range [-4222.0, -45.0] mV, 0.799 ms/step (incl. per-step .item() syncs), mean spikes/step 11633
+  extra GPU memory for the conductance matrices: 55 MiB (whole current-based brain: 46 MiB)
+== Verdict (written by hand) ==
+  Conductance synapses remove the voltage collapse in the converted neurons (DNa min v
+  -68.5 to -69.2 mV, DNp01 -69.8, LPLC2 -69.1, was -900 to -1570) and nothing explodes.
+  Both circuits now fire, but neither fires because of the stimulus:
+  - DNa: DNa01-L 60-80 Hz at every bearing AND with no light (75 Hz); no left/right tuning.
+    AOTU019 L/R difference shrinks (370/275 at +20, 310/270 at -20).
+  - DNp01: loom 3.0 Hz, recede 5.0, bar 5.0-9.2, baseline 1.7 (loom/recede 0.60).
+    These are single spikes (5 Hz = one spike in one of the two neurons per 100 ms).
+    LPLC2 loom/recede 1.52 but at 1.9-3.0 Hz; LC4 falls to about 0.2 Hz.
+  Success criteria (stimulus-driven DNa, DNp01 > 5 Hz on loom and < 1 Hz on recede) not met.
+  Ridge decoder and radial front-end stay. No demo changed.
+  Unconverted neurons still reach -4222 mV, and the network still runs at ~11.7k spikes/step
+  (upstream inhibitors at hundreds of Hz), so the converted circuits sit on a tonic,
+  stimulus-independent background. Next step would be the whole network, not more targets.
+  Protocol note: runs now warm up on the stimulus's first frame (fixes a sudden 60 deg OFF
+  flash at the start of "recede"); outputs/looming_brain_diagnostic.txt predates this,
+  its current-based DNp01 result (0 Hz everywhere) is unchanged by it.

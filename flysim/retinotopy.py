@@ -16,9 +16,13 @@ class Retinotopy:
         self.brain, self.p = brain, params
 
         vis = pd.read_csv(DATA_DIR / "visual_neuron_types.csv.gz")
-        coords = pd.read_csv(DATA_DIR / "coordinates.csv.gz")
-        xyz = np.array([_parse_pos(s) for s in coords["position"]])
-        coords["x"], coords["y"] = xyz[:, 0], xyz[:, 1]
+        if params.use_columns:   # hex column (p, q) -> grid position, centred on each eye's grid
+            coords = pd.read_csv(DATA_DIR / params.column_file)
+            coords["x"], coords["y"] = coords["p"] + coords["q"], (coords["q"] - coords["p"]) * np.sqrt(3)
+        else:
+            coords = pd.read_csv(DATA_DIR / "coordinates.csv.gz")
+            xyz = np.array([_parse_pos(s) for s in coords["position"]])
+            coords["x"], coords["y"] = xyz[:, 0], xyz[:, 1]
 
         r78 = vis[vis["type"].isin(["R7", "R8"])].merge(
             coords[["root_id", "x", "y"]], on="root_id").copy()
@@ -26,6 +30,8 @@ class Retinotopy:
         for side, center in (("left", params.left_eye_center),
                              ("right", params.right_eye_center)):
             m = r78["side"] == side
+            if params.use_columns:
+                center = r78.loc[m, ["x", "y"]].mean().values
             dx, dy = r78.loc[m, "x"] - center[0], r78.loc[m, "y"] - center[1]
             r78.loc[m, "theta"] = np.arctan2(dy, -dx) if side == "left" else np.arctan2(dy, dx)
         theta_of = dict(zip(r78["root_id"], r78["theta"]))

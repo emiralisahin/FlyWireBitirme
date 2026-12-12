@@ -1,0 +1,90 @@
+Neuron counts: T4a 1457, T4b 1507, T4c 1710, T4d 1569, T5a 1483, T5b 1514, T5c 1536, T5d 1469, LC4 104, LPLC2 210, DNp01 2
+Columnar T4/T5 with a connectome-derived preferred direction: 8594
+Photoreceptor inputs placed in column space: 8177
+
+== Connectivity (W, signed synapse counts) ==
+  T4 -> LC4: +89 / -0 synapses
+  T4 -> LPLC2: +14377 / -152 synapses
+  T5 -> LC4: +114 / -0 synapses
+  T5 -> LPLC2: +22625 / -865 synapses
+  LC4 -> DNp01: +3080 / -0
+  LPLC2 -> DNp01: +1177 / -0
+  DNp01 left: all inputs +5734 / -4265 synapses from 368 neurons
+  DNp01 right: all inputs +6408 / -4342 synapses from 364 neurons
+  TTMn: not in FlyWire (brain only); see BANC check in PROJECT_STATE section 11. FlyGym has no muscle model, so DNp01 itself is the readout.
+
+== Phase 1: stock LIF (photoreceptor drive only), rates in Hz ==
+  group     baseline      loom    recede    bar +a    bar -a
+  T4a            0.1       0.1       0.1       0.1       0.1
+  T4b            0.3       0.3       0.3       0.3       0.3
+  T4c            0.3       0.3       0.3       0.3       0.3
+  T4d            0.1       0.1       0.0       0.1       0.1
+  T5a           10.4       9.7       9.8       9.9       9.9
+  T5b            7.4       7.0       6.8       6.9       6.8
+  T5c           27.3      25.6      25.1      25.0      25.0
+  T5d           23.3      22.3      21.9      21.5      21.5
+  LC4            0.3       0.2       0.2       0.3       0.3
+  LPLC2          1.7       1.4       1.7       1.3       1.5
+  DNp01          1.7       5.0       8.0       5.8       5.8
+  DNp01 first spike (ms after stimulus start): baseline 124, loom 233, recede 157, bar +a 273, bar -a 116
+  DNp01 Hz per 100 ms, loom:   0.0   0.0   5.0  15.0   5.0
+  DNp01 Hz per 100 ms, recede:   0.0  10.0   5.0   5.0  20.0
+  direction index along T4a axis (+1 = prefers its own PD): T4a -0.02, T4b +0.00, T5a +0.00, T5b -0.00
+  loom / recede ratio: LC4 1.09, LPLC2 0.84, DNp01 0.62
+
+== Phase 2: Reichardt T4/T5 input, ds_gain 30.0 (tau_delay 30 ms) ==
+  group     baseline      loom    recede    bar +a    bar -a
+  T4a            0.1       0.1       1.2       2.1       0.1
+  T4b            0.3       0.3       1.6       0.4       2.2
+  T4c            0.3       0.3       1.7       0.9       1.1
+  T4d            0.1       0.1       1.1       0.5       1.3
+  T5a           10.4      11.0       9.6      23.8      11.2
+  T5b            7.4       8.4       6.8       7.6      20.1
+  T5c           27.3      27.1      25.0      32.3      32.7
+  T5d           23.3      23.8      21.8      25.7      33.4
+  LC4            0.3       0.2       0.2       0.2       0.5
+  LPLC2          1.7       1.4       1.7       1.4       0.9
+  DNp01          1.7      11.0       8.0       6.7       5.4
+  DNp01 first spike (ms after stimulus start): baseline 124, loom 149, recede 160, bar +a 98, bar -a 46
+  DNp01 Hz per 100 ms, loom:   0.0  15.0   0.0  10.0  30.0
+  DNp01 Hz per 100 ms, recede:   0.0   5.0  10.0  10.0  15.0
+  direction index along T4a axis (+1 = prefers its own PD): T4a +0.87, T4b +0.69, T5a +0.36, T5b +0.45
+  loom / recede ratio: LC4 1.62, LPLC2 0.86, DNp01 1.38
+
+== Phase 2: Reichardt T4/T5 input, ds_gain 60.0 (tau_delay 30 ms) ==
+  group     baseline      loom    recede    bar +a    bar -a
+  T4a            0.1       0.1       4.0       7.8       0.2
+  T4b            0.3       0.3       4.1       0.6       7.2
+  T4c            0.3       0.3       4.6       2.5       3.2
+  T4d            0.1       0.1       3.3       1.4       4.3
+  T5a           10.4      13.4       9.6      40.5      10.8
+  T5b            7.4      10.8       6.5       8.3      35.8
+  T5c           27.3      29.2      24.9      39.5      40.8
+  T5d           23.3      26.3      21.9      29.8      46.0
+  LC4            0.3       0.2       0.2       0.0       0.4
+  LPLC2          1.7       1.5       1.5       1.5       0.8
+  DNp01          1.7       3.0       5.0       3.8       7.9
+  DNp01 first spike (ms after stimulus start): baseline 124, loom 149, recede 107, bar +a 30, bar -a 61
+  DNp01 Hz per 100 ms, loom:   0.0   5.0   5.0   0.0   5.0
+  DNp01 Hz per 100 ms, recede:   0.0  15.0   5.0   5.0   0.0
+  direction index along T4a axis (+1 = prefers its own PD): T4a +0.94, T4b +0.86, T5a +0.58, T5b +0.62
+  loom / recede ratio: LC4 1.00, LPLC2 0.99, DNp01 0.60
+
+== Phase 2: Reichardt T4/T5 input, ds_gain 120.0 (tau_delay 30 ms) ==
+  group     baseline      loom    recede    bar +a    bar -a
+  T4a            0.1       0.1       9.5      15.6       0.4
+  T4b            0.3       0.3       8.1       0.7      14.3
+  T4c            0.3       0.3       9.3       5.1       6.1
+  T4d            0.1       0.1       7.0       2.7       8.9
+  T5a           10.4      16.6       9.4      56.8      10.8
+  T5b            7.4      14.3       6.3       9.2      51.0
+  T5c           27.3      32.0      24.8      46.4      47.9
+  T5d           23.3      29.5      21.9      33.5      57.3
+  LC4            0.3       0.3       0.2       0.2       0.5
+  LPLC2          1.7       1.7       1.3       1.3       0.8
+  DNp01          1.7       2.0       9.0       4.2       6.2
+  DNp01 first spike (ms after stimulus start): baseline 124, loom 149, recede 17, bar +a 28, bar -a 71
+  DNp01 Hz per 100 ms, loom:   0.0   5.0   0.0   5.0   0.0
+  DNp01 Hz per 100 ms, recede:   5.0   0.0  25.0   0.0  15.0
+  direction index along T4a axis (+1 = prefers its own PD): T4a +0.95, T4b +0.90, T5a +0.68, T5b +0.70
+  loom / recede ratio: LC4 1.36, LPLC2 1.25, DNp01 0.22

@@ -1,0 +1,7 @@
+N=164789  (VNC columns dropped: the probe assumes FlyWire indexing)
+bearing 20.0 DNa01_L=   0.00 DNa01_R=   0.00 DNa02_L= 430.00 DNa02_R=   0.00 DNp01_L=   0.00 DNp01_R=   0.00
+bearing -20.0 DNa01_L=   0.00 DNa01_R=   0.00 DNa02_L= 480.00 DNa02_R=   0.00 DNp01_L=   0.00 DNp01_R=   0.00
+bearing None DNa01_L=   0.00 DNa01_R=   0.00 DNa02_L= 265.00 DNa02_R=   0.00 DNp01_L=   0.00 DNp01_R=   0.00
+baseline     DNa01_L=   0.00 DNa01_R=   0.00 DNa02_L= 334.00 DNa02_R=   0.00 DNp01_L=   0.00 DNp01_R=   0.00
+loom         DNa01_L=   0.00 DNa01_R=   0.00 DNa02_L= 214.00 DNa02_R=   0.00 DNp01_L=   0.00 DNp01_R=   0.00
+recede       DNa01_L=   0.00 DNa01_R=   0.00 DNa02_L= 232.00 DNa02_R=   0.00 DNp01_L=   0.00 DNp01_R=   0.00

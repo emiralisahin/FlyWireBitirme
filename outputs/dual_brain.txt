@@ -1,0 +1,69 @@
+== 1. no conflict: turn (default policy arithmetic) vs dual brain, before / after 1,000 graded steps ==
+  bearing +60: default -0.8942, dual -0.8942, identical True; AOTU019 L 270 / R 170 Hz
+  bearing +20: default -0.2911, dual -0.2911, identical True; AOTU019 L 215 / R 180 Hz
+  bearing  +0: default -0.0685, dual -0.0685, identical True; AOTU019 L 225 / R 155 Hz
+  bearing -20: default +0.3090, dual +0.3090, identical True; AOTU019 L 265 / R 185 Hz
+  bearing -60: default +0.8260, dual +0.8260, identical True; AOTU019 L 170 / R 150 Hz
+
+== 2. scenarios (1 s; phototaxis turn every 200 ms, < 0 = left; escape when DNp01 > 0.5) ==
+  light +20 alone                   : no escape; DNp01 peak L 0.00 R 0.00; turns -0.29 -0.29 -0.29 -0.29 -0.29 (sign correct: True)
+  light -20 alone                   : no escape; DNp01 peak L 0.00 R 0.00; turns +0.31 +0.31 +0.31 +0.31 +0.31 (sign correct: True)
+  light +20, loom left (az -45)     : no escape; DNp01 peak L 0.00 R 0.00; turns -0.29 -0.29 -0.29 -0.29 -0.29 (sign correct: True)
+  light -20, loom right (az +45)    : ESCAPE at 915 ms by DNp01R, 105 ms before contact, disc 67 deg; DNp01 peak L 0.00 R 10.00; turns +0.31 +0.31 +0.31 +0.31 +0.31 (sign correct: True)
+  light +20, loom right (az +45)    : ESCAPE at 915 ms by DNp01R, 105 ms before contact, disc 67 deg; DNp01 peak L 0.00 R 10.00; turns -0.29 -0.29 -0.29 -0.29 -0.29 (sign correct: True)
+  light +20, recede left (az -45)   : ESCAPE at 105 ms by DNp01L; DNp01 peak L 10.00 R 0.00; turns -0.29 -0.29 -0.29 -0.29 -0.29 (sign correct: True)
+  light +20, translating disc left  : no escape; DNp01 peak L 0.00 R 0.00; turns -0.29 -0.29 -0.29 -0.29 -0.29 (sign correct: True)
+
+  time per graded step 1.2 ms (5 ms simulated); per phototaxis decision 311 ms (200 LIF steps); GPU memory peak 183 MiB
+
+== follow-up: escape per scenario; warm-up grey (40 steps) | pre-adapted on the first frame (40 steps) ==
+  loom left, light None       : grey warm-up: 970 ms DNp01L (50 ms before contact) [peak L 10.0 R 0.0] | pre-adapted: 940 ms DNp01L (80 ms before contact) [peak L 10.0 R 0.0]
+  loom left, light 20         : grey warm-up: none [peak L 0.0 R 0.0]                      | pre-adapted: 935 ms DNp01L (85 ms before contact) [peak L 10.0 R 0.0]
+  loom left, light -20        : grey warm-up: 955 ms DNp01L (65 ms before contact) [peak L 10.0 R 0.0] | pre-adapted: 940 ms DNp01L (80 ms before contact) [peak L 10.0 R 0.0]
+  loom left, light 60         : grey warm-up: 985 ms DNp01L (35 ms before contact) [peak L 10.0 R 0.0] | pre-adapted: 945 ms DNp01L (75 ms before contact) [peak L 10.0 R 0.0]
+  loom left, light -60        : grey warm-up: none [peak L 0.0 R 0.0]                      | pre-adapted: 945 ms DNp01L (75 ms before contact) [peak L 10.0 R 0.0]
+  recede left, light None     : grey warm-up: 105 ms DNp01L [peak L 10.0 R 0.0]            | pre-adapted: 0 ms DNp01L [peak L 10.0 R 0.0]
+  recede left, light 20       : grey warm-up: 105 ms DNp01L [peak L 10.0 R 0.0]            | pre-adapted: 0 ms DNp01L [peak L 10.0 R 0.0]
+  loom right, light None      : grey warm-up: 910 ms DNp01R (110 ms before contact) [peak L 0.0 R 10.0] | pre-adapted: 890 ms DNp01R (130 ms before contact) [peak L 0.0 R 10.0]
+  loom right, light 20        : grey warm-up: 915 ms DNp01R (105 ms before contact) [peak L 0.0 R 10.0] | pre-adapted: 890 ms DNp01R (130 ms before contact) [peak L 0.0 R 10.0]
+  loom right, light -20       : grey warm-up: 915 ms DNp01R (105 ms before contact) [peak L 0.0 R 10.0] | pre-adapted: 895 ms DNp01R (125 ms before contact) [peak L 0.0 R 10.0]
+  loom right, light 60        : grey warm-up: 925 ms DNp01R (95 ms before contact) [peak L 0.0 R 10.0] | pre-adapted: 885 ms DNp01R (135 ms before contact) [peak L 0.0 R 10.0]
+  loom right, light -60       : grey warm-up: 920 ms DNp01R (100 ms before contact) [peak L 0.0 R 10.0] | pre-adapted: 910 ms DNp01R (110 ms before contact) [peak L 0.0 R 10.0]
+  recede right, light None    : grey warm-up: 100 ms DNp01R [peak L 0.0 R 10.0]            | pre-adapted: 0 ms DNp01R [peak L 0.0 R 10.0]
+  recede right, light 20      : grey warm-up: 100 ms DNp01R [peak L 0.0 R 10.0]            | pre-adapted: 0 ms DNp01R [peak L 0.0 R 10.0]
+
+== static dark disc held 1 s (after 200 ms grey): DNp01 L / R mean over last 500 ms (peak) ==
+  az -45, half-angle  5 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 10 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 20 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 30 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 40 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 50 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 60 deg: DNp01L 0.00 (10.00), DNp01R 0.00 (0.00)
+  az -45, half-angle 70 deg: DNp01L 0.00 (10.00), DNp01R 0.00 (0.00)
+  az +45, half-angle  5 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az +45, half-angle 10 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az +45, half-angle 20 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az +45, half-angle 30 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az +45, half-angle 40 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az +45, half-angle 50 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (0.00)
+  az +45, half-angle 60 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (10.00)
+  az +45, half-angle 70 deg: DNp01L 0.00 (0.00), DNp01R 0.00 (10.00)
+
+== pre-adapted 600 ms on the first frame (longer than the >= 60 deg onset response), then 1 s ==
+  recede left, light None   : no escape
+  recede left, light 20     : no escape
+  recede right, light None  : no escape
+  recede right, light -20   : no escape
+  loom left, light 20       : no escape
+  loom left, light -60      : escape at 945 ms by DNp01L (75 ms before contact)
+  loom right, light 20      : escape at 920 ms by DNp01R (100 ms before contact)
+
+== loom left (az -45) with the light: left-eye lamina / T4 / T5 / LC4 / LPLC2 over the last 300 ms ==
+  light None  lum 1.00: L1 0.001, L2 0.001, L3 0.056, T4 0.181, T5 0.160, LC4 8.215, LPLC2 7.422 | lamina x L1 -1.31 L2 -1.02 L3 +0.03 | DNp01L peak 0.00, no escape
+  light 20    lum 1.00: L1 0.001, L2 0.001, L3 0.056, T4 0.183, T5 0.165, LC4 8.239, LPLC2 7.397 | lamina x L1 -1.31 L2 -1.02 L3 +0.03 | DNp01L peak 0.00, no escape
+  light 20    lum 0.75: L1 0.001, L2 0.001, L3 0.056, T4 0.183, T5 0.165, LC4 8.245, LPLC2 7.419 | lamina x L1 -1.31 L2 -1.02 L3 +0.03 | DNp01L peak 0.00, no escape
+  light 20    lum 0.60: L1 0.001, L2 0.001, L3 0.056, T4 0.182, T5 0.165, LC4 8.229, LPLC2 7.432 | lamina x L1 -1.31 L2 -1.02 L3 +0.03 | DNp01L peak 0.00, no escape
+  light -20   lum 1.00: L1 0.001, L2 0.001, L3 0.058, T4 0.130, T5 0.134, LC4 8.434, LPLC2 7.837 | lamina x L1 -1.31 L2 -1.01 L3 +0.03 | DNp01L peak 10.00, escape 70 ms before contact
+  light -20   lum 0.75: L1 0.001, L2 0.001, L3 0.058, T4 0.137, T5 0.139, LC4 8.380, LPLC2 7.786 | lamina x L1 -1.31 L2 -1.01 L3 +0.03 | DNp01L peak 10.00, escape 65 ms before contact
+  light -20   lum 0.60: L1 0.001, L2 0.001, L3 0.057, T4 0.164, T5 0.152, LC4 8.260, LPLC2 7.549 | lamina x L1 -1.31 L2 -1.02 L3 +0.03 | DNp01L peak 0.00, no escape
