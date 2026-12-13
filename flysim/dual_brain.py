@@ -11,6 +11,7 @@ The scene is given as a light bearing (for the LIF, as the default policy) plus 
 brain); turning camera frames into column luminance is not implemented here.
 """
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -30,19 +31,21 @@ FFB = ROOT / "data" / "fruit_fly_brain"
 class GradedLoom:
     """Graded MaleCNS looming detector (layered network of PROJECT_STATE 16.25): column luminance -> DNp01 L / R."""
 
-    def __init__(self, theta=0.5, warm_steps=40, theta_x=None, inh_scale=1.0, lc_scale=1.0):
+    def __init__(self, theta=0.5, warm_steps=40, theta_x=None, inh_scale=1.0, lc_scale=1.0, pvlp010_scale=1.0):
         self.g = malecns_brain(ROOT / "data_malecns", FFB / "optic", FFB / "fitted-params.json",
-                               add_optic_edges=True, feedforward=True)
+                               add_optic_edges=True, feedforward=True,
+                               drop_vnc=os.environ.get("FLYSIM_NO_VNC") == "1")   # opt-in diagnostic (16.43)
         gs = np.array([s[:1].upper() for s in self.g.side])
         self.dnp01 = {s: torch.as_tensor(np.where((self.g.types == "DNp01") & (gs == s))[0], device=self.g.dev) for s in "LR"}
         self.az = torch.as_tensor(self.g.col_az, device=self.g.dev)
         self.el = torch.as_tensor(self.g.col_el, device=self.g.dev)
-        if inh_scale != 1.0 or lc_scale != 1.0:      # opt-in (16.31-32): scale DNp01's inhibitory / LPLC2+LC4 input edges, in memory
+        if inh_scale != 1.0 or lc_scale != 1.0 or pvlp010_scale != 1.0:      # opt-in (16.31-32): scale DNp01's inhibitory / LPLC2+LC4 input edges, in memory
             W = self.g.WT; crow, v = W.crow_indices(), W.values().clone()
             lc = torch.as_tensor(np.isin(self.g.types, ["LPLC2", "LC4"]), device=v.device)[W.col_indices()]
+            pv = torch.as_tensor(self.g.types == "PVLP010", device=v.device)[W.col_indices()]   # 16.39: PVLP010 -> DNp01, on top of inh_scale
             for i in torch.cat(list(self.dnp01.values())).tolist():
                 a, b = int(crow[i]), int(crow[i + 1]); seg = v[a:b]
-                seg[seg < 0] *= inh_scale; seg[(seg > 0) & lc[a:b]] *= lc_scale
+                seg[seg < 0] *= inh_scale; seg[(seg > 0) & lc[a:b]] *= lc_scale; seg[(seg < 0) & pv[a:b]] *= pvlp010_scale
             self.g.WT = torch.sparse_csr_tensor(crow, W.col_indices(), v, size=W.shape)
         self.theta, self.warm_steps, self.theta_x = theta, warm_steps, theta_x   # theta_x: opt-in threshold on DNp01 membrane x (16.30)
         self.reset()

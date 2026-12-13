@@ -9,6 +9,7 @@ For best results approach the camera with a COMPACT DARK object (book, phone, bl
 Locked live config: --center centroid (default), --sector-hold 5 (default); no --lateral / --both; --margin 1.3 (default).
 Keys: q quit | r reset trigger | s snapshot | v toggle slow-mo recording (captured frames written at 10 fps -> 3x slower playback).
 """
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse, csv, sys, time, winsound
 from datetime import datetime
 from pathlib import Path

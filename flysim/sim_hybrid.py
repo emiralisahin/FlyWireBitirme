@@ -38,8 +38,9 @@ class HybridParams:
     theta_rate: float | None = None   # radial triggers: thresholds of the rate / cumulative channel; None -> channel_thresholds() (both must be given together)
     theta_cum: float | None = None
     centre_deg: float = 15.0               # trigger "graded_hybrid": radial front-end within +-centre_deg of the heading, graded DNp01 outside (16.35)
-    graded_lc_scale: float = 1.0           # trigger "graded": scale of DNp01's excitatory LPLC2/LC4 inputs (PROJECT_STATE 16.32)
-    graded_inh_scale: float = 1.0          # trigger "graded": scale of DNp01's inhibitory inputs (PROJECT_STATE 16.31)
+    graded_lc_scale: float = 8.0           # trigger "graded": scale of DNp01's excitatory LPLC2/LC4 inputs (PROJECT_STATE 16.32; x8 since 16.39, was x2)
+    graded_inh_scale: float = 0.15         # trigger "graded": scale of DNp01's inhibitory inputs (PROJECT_STATE 16.31)
+    graded_pvlp010_scale: float = 1.0      # trigger "graded": extra scale of PVLP010 -> DNp01 inhibition, on top of graded_inh_scale (16.39, opt-in)
     graded_theta_x: float | None = None   # trigger "graded": threshold on DNp01 membrane x instead of rate > 0.5 (PROJECT_STATE 16.30)
 
 
@@ -59,7 +60,7 @@ class HybridResult:
         return bool(self.min_clearance < 0) if not np.isnan(self.min_clearance) else None
 
 
-TRIGGERS = ("hybrid_b", "cumulative", "rate", "freeze", "graded", "graded_hybrid")   # graded: DNp01 of the graded MaleCNS model (flysim.dual_brain, opt-in)
+TRIGGERS = ("hybrid_b", "cumulative", "rate", "freeze", "graded", "graded_hybrid", "graded_compete")   # graded: DNp01 of the graded MaleCNS model (flysim.dual_brain, opt-in)
 # Two-stage escape (DEFAULT escape="jump"; escape=None or "freeze" gives the original freeze-only behaviour): on the first trigger, freeze ESC_FREEZE_S (startle), then act for ESC_ACT_S, then fall back to the normal arbitration.
 #   'backward': both sides at -0.5 (negative drive reverses the CPG -> backward walking)
 #   'swerve'  : pivot away from the threat (one side forward, one side reversed) until the heading has turned 180 deg, then forward at 1.0; the pivot may not finish within ESC_ACT_S
@@ -120,7 +121,7 @@ def _tilt(world):
 
 
 def run_hybrid(mode: str, cfg: Config = Config(), threat: ThreatDisc | None = None, hp: HybridParams = HybridParams(),
-               verbose: bool = False, n_steps: int | None = None, trigger: str = "hybrid_b", escape: str | None = "jump") -> HybridResult:
+               verbose: bool = False, n_steps: int | None = None, trigger: str = "graded_hybrid", escape: str | None = "jump") -> HybridResult:
     if escape not in ESCAPES:
         raise ValueError(f"unknown escape {escape!r}, expected one of {ESCAPES}")
     if mode not in ("geometric", "vision"):
@@ -147,9 +148,10 @@ def run_hybrid(mode: str, cfg: Config = Config(), threat: ThreatDisc | None = No
     ms = ue * dt * 1000.0
     gl = None
     fe = None
-    if trigger in ("graded", "graded_hybrid"):                     # PROJECT_STATE 16.28: the graded brain's DNp01 decides (graded_hybrid: only off-centre, 16.35)
+    if trigger in ("graded", "graded_hybrid", "graded_compete"):                     # PROJECT_STATE 16.28: the graded brain's DNp01 decides (graded_hybrid: only off-centre, 16.35)
         from .dual_brain import GradedLoom
-        gl = GradedLoom(warm_steps=120, theta_x=hp.graded_theta_x, inh_scale=hp.graded_inh_scale, lc_scale=hp.graded_lc_scale)
+        gl = GradedLoom(warm_steps=120, theta_x=hp.graded_theta_x, inh_scale=hp.graded_inh_scale, lc_scale=hp.graded_lc_scale,
+                        pvlp010_scale=hp.graded_pvlp010_scale)
     if trigger == "graded":
         pass
     elif trigger == "freeze":                                       # original behaviour, unchanged
@@ -186,6 +188,10 @@ def run_hybrid(mode: str, cfg: Config = Config(), threat: ThreatDisc | None = No
                 fr = fe.update(e); r_frozen = fire(t, fr)
                 if gl is None:
                     f, frozen = fr, r_frozen
+                elif trigger == "graded_compete":                   # both detectors every step, first to fire wins (16.38)
+                    if r_frozen:
+                        f = {**f, "cum": 0.5 if frozen else 1.0}    # M_cum 1 = front-end, 0.5 = both in the same step
+                    frozen = frozen or r_frozen
                 elif geo is not None and abs(np.degrees(geo[1])) <= hp.centre_deg:
                     # shortcut: threat azimuth taken from the simulation's geometry (oracle), on a robot it would come from the camera
                     f, frozen = {**f, "cum": 1.0}, r_frozen         # M_cum = 1 marks steps decided by the front-end

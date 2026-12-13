@@ -1,4 +1,28 @@
-# flysim: a FlyWire connectome brain for a FlyGym fly
+# flysim: a fly connectome brain (MaleCNS default, FlyWire opt-in) for a FlyGym fly
+
+**Status as of 13 Dec 2026**
+- Default connectome: MaleCNS.
+- Phototaxis: MaleCNS spiking LIF + ridge decoder, R² 0.751, 8/8.
+- Looming: graded_hybrid default (lc ×8, band 15), radial front-end for centre looms.
+- VNC: present in W, keeps DNp01 quiet at rest, does not carry looming (§41-§44).
+- FlyWire: opt-in (`FLYSIM_DATA=flywire`).
+
+## Project overview (current, 13 Dec)
+
+flysim connects a model of a real fly wiring diagram to a FlyGym/MuJoCo walking fly that steers toward a light (**phototaxis**) and escapes looming objects.
+- **Connectome:** MaleCNS (male brain, optic lobes and VNC) is the default since 13 Dec; FlyWire is opt-in with `FLYSIM_DATA=flywire` (`PROJECT_STATE.md` §16.37).
+- **Phototaxis:** a spiking LIF model of MaleCNS, read out by a ridge decoder trained on the descending-neuron rates (gain 30). R² 0.751, sign correct 0.90, 8/8 start headings reach the light (§16.37). The decoder, not a known steering circuit, makes the turn.
+- **Looming:** `graded_hybrid` (`flysim/sim_hybrid.py`). A graded rate model of MaleCNS with fitted optic-lobe parameters drives the giant fibre DNp01, whose LPLC2/LC4 inputs are scaled ×8 and inhibitory inputs ×0.15 in memory. Outside ±15° of the heading DNp01 decides; inside ±15° the hand-crafted radial front-end decides, because DNp01 misses centred looms (§16.39).
+- **Escape:** Freeze (100 ms) + Jump (100 ms dash), a physics shortcut.
+- **What is biological and what is hand-crafted:** `PROJECT_STATE_BIOLOGY.md` (one page). The full record is `PROJECT_STATE.md` §16, items 1-44.
+- Demos 1-5 stay on FlyWire, as recorded; sections 2-8 below describe that FlyWire-era system.
+
+- Status summary and session-resume notes: `PROJECT_STATE.md` (English) and `PROJECT_STATE_tr.md` (Turkish).
+- Advisor demo package (five demos and a short guide): `outputs/demo_for_advisor/`.
+- Every number below is in `outputs/` (the file is named under each table) or in `PROJECT_STATE.md`; numbers that were first only console output were saved as `.txt` files next to their scripts.
+- `docs/README_latest_experiments_before_restore.md` is an older, longer experiment log (631 lines, with a duplicated body); it is kept for the detail it holds.
+
+### Earlier overview (historical, up to 11 Dec; FlyWire default)
 
 flysim connects a leaky-integrate-and-fire (LIF) model of the FlyWire connectome (139,255 neurons) to a FlyGym/MuJoCo walking fly.
 The brain steers the fly toward a light (**phototaxis**).
@@ -11,25 +35,25 @@ Phototaxis also runs on a live camera (10 Dec): a brightest-region light detecto
 
 **Default looming response: Freeze (100 ms startle) followed by Jump (100 ms dash away), then normal arbitration.** `run_hybrid` uses `escape="jump"` unless told otherwise (`flysim/sim_hybrid.py`); the freeze-only behaviour is available via `escape="freeze"` (or `None`) for comparison, but is not the default. The freeze-only numbers quoted below (hybrid B 0/10, +0.61, 217 ms) are the comparison group; the default Freeze + Jump gives 0/10 with mean clearance +1.63 (the jump is a physics shortcut in FlyGym, see the escape-reflex section).
 
-- Status summary and session-resume notes: `PROJECT_STATE.md` (English) and `PROJECT_STATE_tr.md` (Turkish).
-- Advisor demo package (five demos and a short guide): `outputs/demo_for_advisor/`.
-- Every number below is in `outputs/` (the file is named under each table) or in `PROJECT_STATE.md`; numbers that were first only console output were saved as `.txt` files next to their scripts.
-- `docs/README_latest_experiments_before_restore.md` is an older, longer experiment log (631 lines, with a duplicated body); it is kept for the detail it holds.
-
 ## 1. Status
 
 | part | status | evidence |
 |---|---|---|
-| Phototaxis (W matrix + LIF + ridge decoder, `flysim/sim.py`) | done | closed loop, eight start headings all reach the stop (section 6.1); the turn comes from the ridge decoder, connectome-only steering via DNa was attempted and failed (`PROJECT_STATE.md` section 16) |
-| Hybrid looming reflex (radial front-end + hybrid-B trigger) | done, chapter closed | sections 5.5 and 6.5; the trigger is the radial front-end, a DNp01-driven trigger was attempted and failed (`PROJECT_STATE.md` section 16) |
+| Phototaxis (MaleCNS LIF + ridge decoder) | done, MaleCNS default | R² 0.751, sign correct 0.90, 8/8 headings (`PROJECT_STATE.md` §16.37); FlyWire R² 0.741, 8/8, opt-in |
+| Looming (`graded_hybrid`) | graded_hybrid default, lc ×8 band 15, §39 | 3 runs: 0/72 collisions, min side clearance 0.50 / 0.33 / 0.20, DNp01 decides 9-11 of 16 side looms (§16.39) |
+| VNC | in W, no decision role, §41-§44 | no loom information beyond DNp01; removing it makes DNp01 fire at rest (§16.41-16.44) |
+| Jump tilt | open, §40 | 41-46° in 2-3 of 24 trials, one flip to 178° (§16.40) |
+| Real camera into the graded looming model | not started | the graded model sees simulated luminance only |
 | Radial opponency | done | synthetic: expansion/translation 4.88 (legacy 1.66); real phone clips: supported, preliminary |
 | Live webcam looming reflex (`scripts/realtime_webcam.py`, synthetic disc overlay on the real iPhone feed, `--synthetic --cam 1`) | done (1 Dec), chapter closed | Stage 1 on iPhone: approach 5/5, lateral 0/5, static 0; demo: 1 fire (section 8 demo 4, section 9 item 9) |
-| Simulator collision test | done | hybrid B 0/10 collisions, control 9/10, first freeze 217 ms (section 6.5) |
-| Brain visualizer and advisor demos | done | sections 7 and 8 |
+| Simulator collision test (FlyWire era, radial hybrid B) | done | hybrid B 0/10 collisions, control 9/10, first freeze 217 ms (section 6.5) |
+| Brain visualizer and advisor demos (FlyWire, pinned) | done | sections 7 and 8 |
 | Phototaxis on a live camera (`scripts/webcam_phototaxis.py`, brightest-region detector + brain / bearing-rule arbitration) | done (10 Dec), chapter closed | detector 4/4 live tests; Demo 5: turn sign correct on all 302 frames, brain in control 62.6% (section 6.6) |
 | Real robot (mecanum car) | not started | next step |
 
 Connectome-driven decisions were attempted through six fixes; the point-neuron LIF model does not carry the stimulus to DNa or DNp01. The hybrid design is the honest architecture. See PROJECT_STATE.md section 16.
+
+The rows from "Radial opponency" down are the FlyWire-era results (up to 11 Dec); they still hold for Demos 1-5.
 
 ## 2. Architecture
 
@@ -172,7 +196,7 @@ Sources: `outputs/camera_real/final_phone_ratios.csv`, `outputs/related_work/com
 - Oracle channels from the segmented paper (true angular size and edge velocity) do worse than the front-end: size 2.19x, velocity 2.4x (`outputs/related_work/exp_related_front.txt`).
 - The mV gains of the other project were used only as the relative weights 0.2 : 0.35 of channels normalised to their own thresholds.
 
-### 5.4 What was tried and dropped
+### 5.4 What was tried and dropped (historical)
 
 | idea | what happened (numbers) | decision |
 |---|---|---|
@@ -395,8 +419,18 @@ Scripts: `scripts/brain_viz.py`, `scripts/make_demo_video.py`, `scripts/make_fly
 8. **No real robot yet.**
 9. **Live webcam looming (1 Dec).** Validated with a synthetic disc overlaid on the real iPhone feed (`--synthetic --cam 1`, `--refractory 1.5`, textured disc): Stage 1 approach 5/5, lateral 0/5, static 0 (fire about 550 ms after motion onset, disc radius about 120 of 200 px, sector +0.97; `outputs/realtime_webcam_20261201_190441.csv`); demo run: 1 fire. This is a controlled stimulus, not evidence for real objects. (a) With REAL objects an extended arm, a thin horizontal rectangle and an approach from the frame edge did not trigger in hand-held tests (a vertical compact object approaching the centre did); the causes (motion-centroid drift, too few moving pixels above `--flow-cutoff 1.0` / `--moving-min-px 50`, sector averaging) are hypotheses, not verified. A focus-of-expansion variant (`--center foe`) solved an elongated synthetic capsule but was unstable live and is not the default. (b) The thresholds need floors: the iPhone still scene calibrates to exactly 0, so `--min-cum 3e-5 --min-rate 1.2e-4` (webcam-derived) are applied; without them the hybrid latch stays held and nothing re-triggers. At the floors the demo fired at only 1.01x the cum threshold. (c) The flat black disc (`--disc-texture 0`) gave 5/5 false fires on lateral motion: one transient frame at disc onset opens the 5-frame `--sector-hold` gate; the textured disc did not. (d) The laptop webcam (`--cam 0`) was inconsistent in the same test (approach signal barely above threshold, 3 of 5 fires after the disc had vanished, 1 lateral false fire); the demo uses `--cam 1` and the webcam case was not investigated further. (e) The escape sequence on screen is simulated (border colours only), nothing moves. (f) **Stage 1 requires a static scene; moving scenes can trigger false positives** (in runs where the real scene moved, 12-28% of the frames WITHOUT a disc had sector > 0.35, against 0-3% in a still scene; the script prints a scene check). (h) The DNp01 bar of the webcam brain map stays low at the jump: the webcam signal only reaches 1.2-1.9x its threshold at the approach fire (the synthetic clips of demos 1-3 reach about 20,000x and saturate DNp01 at the 1000 Hz simulation cap), so the LIF readout is small on a 0-1000 Hz scale; known limitation, not rescaled. (g) Defaults of `scripts/realtime_webcam.py` after a lateral-false-fire regression: `--fps 30` (the start-up frame-rate estimate swung 15-64 fps on a 30 fps camera and cum scales with dt while the floors do not), `--sector-confirm 2` (the sector score must exceed 0.35 on 2 consecutive frames; the old 5-frame hold turned one onset frame into a gate leak), `--disc-fade 0.15` (the synthetic disc fades in and out, a pop is not an expansion).
 10. **Phototaxis on a live camera (10 Dec, section 6.6).** Open loop (the arrow is a command; nothing turns). The connectome alone is unreliable within about 20 deg of the light (a noisy draw per run, sd about 0.18; a weak spot 17-23 deg to the right), so Demo 5 uses averaged, gated brain runs and falls back to a bearing rule (-sin(bearing), not the connectome) on 37% of its frames; the averaging adds about 0.5 s of lag. The 0.18 noise level was measured on this GPU; the 0.9 floor comes from one kind of light (a flashlight that saturates the camera), so a dim, distant or coloured light may fall below it; hfov 67 is assumed. Demo 1 (frozen) has the same near-centre noise (no averaging); demo 2 (frozen) still uses the old gate. The 8/8 FlyGym phototaxis result (section 6.1) uses the rendered fly eyes, not this detector, and was not re-run.
+11. **Graded looming default (§16.39).** `graded_hybrid` with lc ×8, band 15: min side clearance 0.50 / 0.33 / 0.20 over 3 runs, below the 0.35 bar set beforehand. It was kept because lc ×2 was worse (3/72 collisions, negative clearance). The pure radial front-end alone passes side looms with more clearance (0.94). The threat's azimuth comes from the simulation's geometry.
+12. **VNC gate (§16.43-16.44).** In the graded model the VNC keeps DNp01 quiet at rest through indirect paths: without it, DNp01 L fires on a plain grey screen (8.85 at 600 ms). The gate does not open during a loom and costs DNp01 10-15 ms; no VNC population carries loom information beyond DNp01 (§16.41).
 
 ## 10. Reproducing
+
+Environment switches (all opt-in; `flysim/config.py`, `flysim/dual_brain.py`):
+- `FLYSIM_DATA` defaults to `malecns` (MaleCNS, `data_malecns/`, `models/decoder_malecns.pkl`). `FLYSIM_DATA=flywire` selects the older FlyWire paths (`data/`, research preset); Demos 1-5 use FlyWire.
+- `FLYSIM_RESEARCH=1` / `0`: research preset on or off (defaults: on for FlyWire, off for MaleCNS).
+- `FLYSIM_NO_VNC=1`: removes the VNC from the graded looming model in memory (diagnostic, §16.43; makes DNp01 fire at rest).
+- Graded looming tests: `python scripts/clearance_sweep.py --configs inh015_lc8 --no-nothreat` (24 threat trials, §16.39); `python scripts/test_graded_fp.py --inh 0.15 --lc 8` (false-trigger set).
+
+The commands below are from the FlyWire era (up to 11 Dec):
 
 ```
 python -m flysim.looming_radial                        # self-checks (radial front-end, hybrid trigger)

@@ -18,10 +18,10 @@ from flysim.config import Config
 from flysim.looming import ThreatDisc
 from flysim.sim_hybrid import HybridParams, run_hybrid
 
-CASES = {"control": ("freeze", HybridParams(theta=1e9), None), "graded": ("graded", HybridParams(), "jump"),
+CASES = {"control": ("freeze", HybridParams(theta=1e9), None), "graded": ("graded", HybridParams(graded_inh_scale=1.0, graded_lc_scale=1.0), "jump"),
          "radial": ("hybrid_b", HybridParams(), "jump"),
-         "graded_x250": ("graded", HybridParams(graded_theta_x=-250.0), "jump"),
-         "graded_inh015": ("graded", HybridParams(graded_inh_scale=0.15), "jump"), "graded_inh015_nothreat": ("graded", HybridParams(graded_inh_scale=0.15), "jump"),
+         "graded_x250": ("graded", HybridParams(graded_theta_x=-250.0, graded_inh_scale=1.0, graded_lc_scale=1.0), "jump"),
+         "graded_inh015": ("graded", HybridParams(graded_inh_scale=0.15, graded_lc_scale=1.0), "jump"), "graded_inh015_nothreat": ("graded", HybridParams(graded_inh_scale=0.15, graded_lc_scale=1.0), "jump"),
          "graded_best": ("graded", HybridParams(graded_inh_scale=0.15, graded_lc_scale=2.0), "jump"),
          "graded_best_nothreat": ("graded", HybridParams(graded_inh_scale=0.15, graded_lc_scale=2.0), "jump"),
          "graded_hyb": ("graded_hybrid", HybridParams(graded_inh_scale=0.15, graded_lc_scale=2.0), "jump"),

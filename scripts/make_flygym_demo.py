@@ -8,6 +8,7 @@
 The loop replicates flysim.sim_hybrid.run_hybrid (geometric mode, same front-end, thresholds, trigger and Steering); the first 1.5 s are shown in slow motion (x0.33) because the action is over in about a second.
 Overlays: simulated time, FREEZE while the trigger is active, COLLISION once the clearance is negative. Rendering: mujoco.Renderer, offscreen, about 2 ms per frame.
 """
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse, subprocess, sys, time
 import torch
 from pathlib import Path

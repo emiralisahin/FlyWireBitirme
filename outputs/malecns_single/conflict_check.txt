@@ -1,0 +1,7 @@
+data data_malecns | LIF neurons 164789 | graded units 164789
+LIF weights unchanged: True
+bearing +60: turn -0.8019 -> -0.8019  AOTU019 L/R 0/0 Hz  identical=True
+bearing +20: turn -0.1958 -> -0.1958  AOTU019 L/R 0/0 Hz  identical=True
+bearing  +0: turn -0.0353 -> -0.0353  AOTU019 L/R 0/0 Hz  identical=True
+bearing -20: turn +0.3019 -> +0.3019  AOTU019 L/R 0/0 Hz  identical=True
+bearing -60: turn +0.7369 -> +0.7369  AOTU019 L/R 0/0 Hz  identical=True

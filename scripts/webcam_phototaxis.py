@@ -10,6 +10,7 @@ other side (live 20261210_111833: 2 wrong frames at -7.4/-9.2 deg; re-scored wit
 CSV `runs_used` lists the runs behind each frame as input_bearing:turn. The arrow colour and the CSV `source` column say which one is shown; --no-fallback shows the brain alone.
 Open loop: the camera is not on a fly, so the turn is shown as a command (arrow), not executed. q quits.
 Run: PYTHONPATH=. python scripts/webcam_phototaxis.py --cam 1 [--record outputs/demo_for_advisor/05_webcam_phototaxis/demo.mp4]"""
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse
 import csv
 import sys

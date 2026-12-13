@@ -1,0 +1,3 @@
+  [vision] bearing table: 53 points, left eye sees -15..141 deg, monotonic=False
+  [vision] distance table: d=1.0..12, area at 0deg: 57505 -> 609
+RESULT {"mode": "vision", "light": [0.5, -5.0], "kd": 8.0, "floor": 0.3, "start": 5.0, "end": 1.19, "stop_true": 1.22, "stop_step": 23600, "near_err_deg": 1.9, "dist_rel_err": 0.086}

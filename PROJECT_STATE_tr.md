@@ -376,6 +376,206 @@ DNp01'in sinaptik girdisi FlyWire'dakinden daha uyarıcı (+9,942 / -5,601 ve +1
 
 **36. Hibrit tetikleyici: nihai sonuç (12 Ara; standart FlyGym Donma + Sıçrama kaçışı; veriler madde 35 ile aynı).** Hibrit tetikleyici (başın +-15 derece dışında kademeli DNp01, içinde radyal ön uç): 0/24 çarpışma, tehditsiz 0/8 yanlış tetikleme. DNp01 yan yaklaşmaların %62,5'ine (10/16) ve merkezdeki yaklaşmaların %50'sine (4/8) karar verdi. 16 yan denemede saf radyal ön uç hâlâ daha hızlı (ortalama ilk tetikleme 183 ms'ye karşı 220 ms) ve tehditten daha geniş geçiyor (en yakın geçiş 0,85'e karşı 0,16). Sonuç: mühendislik için varsayılan radyal ön uç olarak kalıyor; hibrit tetikleyici (`trigger="graded_hybrid"`) bilimsel gösterim için isteğe bağlı. Tehdit azimutu simülasyon geometrisinden geliyor ve kademeli model kamera kareleri değil, simüle edilmiş parlaklık alıyor.
 
+**37. Varsayılan konektom artık MaleCNS (13 Ara; mimari karar; `flysim/config.py`).** Önce: FlyWire, araştırma ön ayarı (`FLYSIM_RESEARCH` FlyWire için varsayılan 1), `models/decoder_research.pkl`, kazanç 20: R2 0,741, işaret doğruluğu 0,95 (`outputs/research_decoder_onset.txt`), 8/8 yön, ışığa yakın yön hatası 1,1-27,5 derece (`outputs/research_eval_v_head_*.txt`). (Sık anılan R2 0,852 eski akım tabanlı FlyWire modelidir, `FLYSIM_RESEARCH=0`.) Sonra: MaleCNS, akım tabanlı LIF (`FLYSIM_RESEARCH` MaleCNS için varsayılan 0), `models/decoder_malecns.pkl`, kazanç 30, 30 adımlık ısınma: R2 0,751, işaret doğruluğu 0,90 (`outputs/malecns/decoder.txt`; `outputs/malecns/decoder_sweep_retrain.csv` içinde çekiliş 0 olarak yeniden üretildi); hiçbir ortam değişkeni olmadan yeniden koşuldu: 8/8 yön, yön hatası 1,1-24,9 derece (`outputs/malecns_default/v_head_*.txt`). Fark: R2 +0,010, işaret doğruluğu -0,05, 8/8 aynı, en büyük yön hatası -2,6 derece; ne açık bir iyileşme ne açık bir gerileme. 24 denemelik hibrit çarpışma testinde MaleCNS fototaksisi üç koşuda 1, 0 ve 2 çarpışma verdi (`outputs/collision_malecns*/`), tek FlyWire koşusunda 0/24 (`outputs/collision_dual_hyb/`); istatistiksel olarak kanıtlanmış değil ve ikisi farklı nöron modelleri kullanıyor. Dekoder seçimi: kazanç 80 değil, kazanç 30. Kazanç 80'in 3 açı çekilişinde ortalama R2'si daha yüksek (0,805, `outputs/malecns/decoder_sweep_retrain.csv`), ama kullanılacak dekoderi 0,791 alıyor (`outputs/malecns/decoder_g80.txt`), işaret doğruluğu kazanç 30 gibi 0,90, yön hatası daha büyük (1,9-27,8 derece, `outputs/malecns_g80/`); eğitim açıları 1 dereceden az kaydırılınca R2 0,19'a kadar oynuyor, yani R2 farkı bu yayılımın içinde. Değişiklikler: `MALECNS` artık varsayılan olarak doğru (`FLYSIM_DATA=flywire` FlyWire'ı seçiyor, değişmedi; W ve açıklamalar korunuyor); Demo 1-5'in betikleri (`brain_viz.py`, `make_demo_video.py`, `make_flygym_demo.py`, `collision_test.py`, `realtime_webcam.py`, `webcam_phototaxis.py`, `live_light.py`) önceden ayarlanmamışsa `FLYSIM_DATA=flywire` ayarlıyor, böylece önceki gibi çalışıyorlar (FlyWire araştırma ön ayarı; `outputs/demo_for_advisor/` içindeki sunum videoları daha önce `FLYSIM_RESEARCH=0` ile üretildi ve değişmedi); isteğe bağlı geçersiz kılmalar `FLYSIM_MALECNS_GAIN` ve `FLYSIM_DECODER` (yalnızca MaleCNS). Yaklaşma değişmedi: `run_hybrid` tüm yaklaşmalar için varsayılan olarak radyal ön ucu kullanıyor (`trigger="hybrid_b"`); hibrit tetikleyici (yan yaklaşmalar için kademeli MaleCNS DNp01, +-15 derece içinde radyal ön uç) isteğe bağlı kalıyor (madde 35-36). Kademeli model zaten MaleCNS kullanıyordu. Bağımlılıklar: `data_malecns/` ve `models/*.pkl` git tarafından yok sayılıyor; temiz bir kopyada varsayılanın çalışması için önce `scripts/malecns_build_data.py` (2,7 GB sürüm) ve `scripts/malecns_train_decoder.py` gerekiyor.
+
+**38. graded_hybrid varsayılanı için açıklık (clearance) taraması: DEVAM EDİYOR, 13 Ara 03:13'te yarıda kesildi (`scripts/clearance_sweep.py`, `outputs/clearance/`).**
+
+*Denenen.* `graded_hybrid` (±15° dışında graded MaleCNS DNp01, içinde radyal ön uç) varsayılan looming tetikleyicisi yapıldı (mimari karar; madde 36-37'deki "varsayılan radyal ön uçtur" ifadesinin yerini alır). Amaç: DNp01 yan loomları karar vermeye devam ederken minimum açıklığı yükseltmek (madde 36'da 0.16, saf radyal ön uçta 0.85). Plan: Adım 1 taban çizgisi, Adım 2 teşhis, Adım 3 DNp01 ölçek ızgarası (inhibisyon × {0.15, 0.13, 0.12, 0.11}, LPLC2/LC4 × {2, 3, 4}), Adım 4 bant taraması, Adım 5 yarışmalı (compete) hakemlik, Adım 6 kaçış fiziği yedeği (biyoloji değil, fizik kısayolu), Adım 7 seçim ve belgeleme. Tüm koşular MaleCNS fototaksi, standart Freeze + Jump kaçışı ve deneme başına tek koşu kullanır (24 tehdit denemesi = 8 ışık yönü × tehdit sol/orta/sağ; 8 tehditsiz deneme).
+
+*Tamamlanan.* İşaretlenmedikçe tam 24 + 8 deneme. Sayılar `outputs/clearance/summary.txt` dosyasından (`scripts/clearance_summary.py` ile her `outputs/clearance/<config>/trials.csv` dosyasından üretildi); taban çizgisi satırları `outputs/collision_malecns*/` içindeki deneme CSV'lerinden; kısmi satırlar `outputs/clearance/w3.log`, `w4.log`, `w5.log` içindeki deneme satırlarından.
+
+| yapılandırma | çarpışma | min açıklık (yan) | ortalama ilk tetik (yan) | DNp01 karar verir yan / orta | yanlış tetik |
+|---|---|---|---|---|---|
+| taban inh 0.15, LPLC2/LC4 ×2, koşu 1 (`collision_malecns/`) | 1/24 | -0.04 | 231 ms | 11/16, 4/8 | 0/8 (`collision_malecns_nothreat/`) |
+| taban koşu 2 (`collision_malecns_rep2/`) | 0/24 | 0.09 | 239 ms | 10/16, 4/8 | - |
+| taban koşu 3 (`collision_malecns_rep3/`) | 2/24 | -0.48 | 221 ms | 11/16, 5/8 | - |
+| inh 0.15, ×3 | 0/24 | 0.20 | 230 ms | 11/16, 3/8 | 0/8 |
+| inh 0.15, ×4 | 0/24 | 0.02 | 216 ms | 10/16, 3/8 | 0/8 |
+| inh 0.13, ×2 | 0/24 | 0.13 | 221 ms | 9/16, 3/8 | 0/8 |
+| inh 0.13, ×3 | 1/24 | -0.24 | 224 ms | 10/16, 4/8 | 0/8 |
+| inh 0.13, ×4 | 0/24 | 0.20 | 219 ms | 9/16, 3/8 | 0/8 |
+| inh 0.12, ×2 | 1/24 | -0.07 | 227 ms | 9/16, 4/8 | 0/8 |
+| inh 0.12, ×3 | 0/24 | 0.12 | 211 ms | 9/16, 3/8 | 0/8 |
+| inh 0.12, ×4 (25/32. denemede öldürüldü: tehdit seti 24/24 tamam, tehditsiz 1/8; günlük `w3.log`) | 0/24 | 0.09 | 214 ms | 11/16, 4/8 | 0/1 (`inh012_lc4/0_-.csv`); kalan 7'si tamamlanmadan öldürüldü |
+| inh 0.11, ×3 (25/32. denemede öldürüldü: tehdit seti 24/24 tamam, tehditsiz 1/8; günlük `w4.log`) | 0/24 | 0.36 | 209 ms | 10/16, 5/8 | 0/1 (`inh011_lc3/0_-.csv`); kalan 7'si tamamlanmadan öldürüldü |
+| compete, inh 0.15, ×2 = varsayılan ölçekler (24/32. denemede öldürüldü: tehdit seti 24/24 tamam, tehditsiz 0/8; günlük `w5.log`) | 0/24 | 0.88 | 189 ms | 2/16, 0/8 | tamamlanmadan öldürüldü |
+| saf radyal, koşu 1 (`radial/`) | 0/24 | 0.94 | 176 ms | 0/16, 0/8 | 0/8 |
+| saf radyal, koşu 2 (`radial_rep2/`) | 0/24 | 0.89 | 187 ms | 0/16, 0/8 | - |
+| saf radyal, koşu 3 (`radial_rep3/`) | 0/24 | 0.37 | 189 ms | 0/16, 0/8 | - |
+
+Bir denemede sinek ters döndü (maks. eğim 160°; inh 0.15 ×4, ışık -135, tehdit solda; yine de 1.65 açıklıkla geçti). Hiçbir yapılandırma hata satırı üretmedi.
+
+*Şimdiye kadarki teşhis (Adım 2, yukarıdaki `trials.csv` dosyalarından).* Fark çoğunlukla zamanlama artı koşudan koşuya gürültüden geliyor, farklı bir kaçıştan değil. Kaçış, tetikten sonra her iki tetikleyicide de neredeyse sabit 0.6 açıklık harcıyor (tetik anındaki açıklık eksi son açıklık: graded 0.61 ± 0.10, radyal 0.60 ± 0.13) ve son açıklık tetik anındaki açıklığı izliyor (korelasyon graded 0.99, radyal 0.98). Aynı denemede son açıklık, tetik gecikmesinin her saniyesi için medyan 9.9 birim düşüyor (16 deneme); yani 37 ms ek gecikme yaklaşık 0.37'yi açıklıyor. 24 deneme üzerindeki minimum gürültülü: saf radyal ön uç bile üç özdeş koşuda 0.94, 0.89 ve 0.37 verdi (aynı denemenin tetik zamanları 140 ms'ye kadar farklı). En kötü graded denemeler, ışık ±90° veya 0°'de ve tehdit yandayken. Hiçbir ızgara yapılandırması tabanı açıkça geçmiyor: yan minimum açıklıkları -0.24 ile 0.36 arasında; tabanın üç koşusu -0.48 ile 0.09, saf radyal ön ucunki 0.37 ile 0.94 arasında. Her biri tek koşu olduğundan hiçbiri bu gürültüden ayrılmıyor ve hiçbiri 0.5'e ulaşmıyor. Compete radyal düzeyinde açıklığa ulaşıyor (0.88) ama DNp01 16 yan loomdan yalnızca 2'sine karar veriyor; bu koşuda hibrit neredeyse süs.
+
+*Terminalin kapanmasıyla öldürülenler.* Terminal 13 Ara yaklaşık 03:13'te kapatıldı (Ctrl+X). Bu, çalışmakta olan iki görevi öldürdü; ikisi de tamamlanmadı. (a) "Kalan ızgara yapılandırmalarının bitmesini bekle": `w3` (`inh012_lc4`) ve `w4` (`inh011_lc3`) işçileri, her biri 32 denemenin 25.'sinden sonra öldürüldü (son günlük satırı `0 -`, ilk tehditsiz deneme). (b) "Varsayılan DNp01 ölçeklerinde compete hakemliğini koş" (`compete` = `graded_compete`, inh 0.15, LPLC2/LC4 ×2): `w5` işçisi, 32 denemenin 24.'sünden sonra öldürüldü (son günlük satırı `-45 R`, son tehdit denemesi). Her yapılandırma 32 denemelik tek bir koşudur (önce 24 tehdit, sonra 8 tehditsiz) ve `trials.csv` yalnızca sonda yazılır; bu yüzden üçünün de `trials.csv`'si yok. Diskteki her deneme CSV'si tamdır (tehdit CSV'leri 121 satır = 0.6 s; iki `0_-.csv` 241 satır = 1.2 s, tetik yok), dolayısıyla yukarıdaki tablodaki tehdit sütunları kullanılabilir sonuçlardır (`w3`/`w4`/`w5` günlük satırlarından; deneme başına günlükler her klasörde). Yanlış tetik sayıları tamamlanmadan öldürüldü (`inh012_lc4` ve `inh011_lc3` için 0/1, `compete` için 8'in 0'ı koşuldu). `outputs/clearance/` altında 03:14'ten yeni dosya yok. `inh011_lc2` ve `inh011_lc4` hiç başlamadı (bunlar için daha önceki bir işçi boş günlükle sessizce öldü).
+
+*Kalanlar, öncelik sırasıyla.* (1) compete, inh 0.12 ×4 ve inh 0.11 ×3 için 8 tehditsiz deneme. (2) inh 0.11 ×2 ve inh 0.11 ×4 (Adım 3). (3) Seçilen ölçeklerle ±10/20/30/45° bant taraması (Adım 4). (4) Seçilen ölçekler 0.15/×2'den farklıysa o ölçeklerle compete (Adım 5). (5) Adım 6 kaçış fiziği (sıçrama 0.20/0.25 m/s, açı 20/25°, donma 50/0 ms) yalnızca Adım 3-5 0.5'e ulaşamazsa; fizik kısayolu olarak işaretlenmeli. (6) Tek koşu minimumları bu kadar gürültülü olduğundan, seçmeden önce en iyi 2-3 adayı tekrarlayın. (7) Adım 7: yapılandırmayı seç, varsayılanları ayarla, bu maddeyi tamamla (EN + TR).
+
+*Kod durumu (commit edilmedi, dal `graded-hybrid-trigger`).* `flysim/sim_hybrid.py`: `run_hybrid` varsayılanı `trigger="graded_hybrid"` (önceden `"hybrid_b"`); `HybridParams` varsayılanları `graded_inh_scale=0.15`, `graded_lc_scale=2.0` (önceden 1.0); yeni isteğe bağlı tetikleyici `"graded_compete"` (her adımda iki dedektör, ilk ateşleyen kazanır). `scripts/collision_dual.py`: eski durumlar orijinal ölçeklerini (1.0) açıkça veriyor, anlamları değişmedi. Yeni: `scripts/clearance_sweep.py`, `scripts/clearance_summary.py`. W topolojisi, Demo 1-5 (betikleri `FLYSIM_DATA=flywire` sabitliyor ve `trigger=` değerini açıkça veriyor) ve MaleCNS fototaksi varsayılanı dokunulmadı.
+
+*Nasıl devam edilir.* `trials.csv` dosyası olan yapılandırmaları atlayın (inh015_lc3/lc4, inh013_lc2/lc3/lc4, inh012_lc2/lc3, radial, radial_rep2, radial_rep3). `clearance_sweep.py` bir yapılandırmayı baştan koşar, bu yüzden kısmi klasörler yeniden yapılır. Aynı anda en fazla iki-üç süreç (16 GB RAM):
+`python scripts/clearance_sweep.py --configs compete,inh012_lc4` ;
+`python scripts/clearance_sweep.py --configs inh011_lc3,inh011_lc2,inh011_lc4` ;
+ardından `python scripts/clearance_summary.py > outputs/clearance/summary.txt`, sonra Adım 4: `python scripts/clearance_sweep.py --configs band10,band20,band30,band45 --inh <i> --lc <l>`.
+
+**39. Yan loomlarda karar verici olarak DNp01: uyarım ve bant genişliği taraması (13 Ara; kapandı, varsayılan lc ×8 bant 15 olarak değiştirildi; `scripts/clearance_sweep.py`, `scripts/clearance_summary.py`, `scripts/test_graded_fp.py`).** Amaç: graded DNp01'in, varsayılan graded_hybrid'in 10-11/16'sından daha fazla yan loom'a (tehdit L / R) karar vermesi; radyal ön uç yalnızca bant içinde yedek, ilk-ateşleyen-kazanır hakemliği yok. Senaryo madde 38 ile aynı (8'i ortada olmak üzere 24 tehdit denemesi, artı 8 tehditsiz deneme; yapılandırma başına tek koşu; tüm satırlarda inhibisyon ×0.15). Sayılar `outputs/clearance/summary.txt`'den (her yapılandırmanın `trials.csv`'si); sıkı yanlış pozitifler `outputs/clearance/strict_fp.txt`'den.
+
+*Tavan.* graded_hybrid'de bant dışında DNp01 ile hiçbir şey yarışmaz; bir yan loom'a ön uç ancak tetik anında tehdit yönü bant içindeyse karar verir. Kazanılabilir = tehdidin, 180 ms (herhangi bir yapılandırmadaki en hızlı DNp01 yan tetiği) ile o denemenin kendi tetiği arasındaki kayıtlı bir adımda bant dışında olduğu yan loomlar; açık = kazanılabilir - DNp01'in karar verdiği. Diskteki tüm graded yapılandırmalarda açık 0-1'dir; yani DNp01 ulaşabildiği her yan loom'u zaten kazanıyor: daha hızlı DNp01 payı artırmaz, yalnızca bant genişliği artırır.
+
+| yapılandırma | DNp01 yan / kazanılabilir / açık | DNp01 orta | min açıklık yan / orta | ort. tetik yan / orta | çarpışma | yanlış tetik yürüyüş / sıkı | maks eğim (medyan) |
+|---|---|---|---|---|---|---|---|
+| lc ×2, bant 15 = mevcut varsayılan (`collision_malecns*/`, 3 koşu) | 11, 10, 11 /16 | 4-5/8 | -0.48 ile 0.09 | yan 221-239 ms | 1, 0, 2 /24 | 0/8 / yok | - |
+| lc ×4, bant 15 (`inh015_lc4/`, madde 38) | 10/16 / 10 / 0 | 3/8 | 0.02 / 1.14 | 216 / 175 ms | 0/24 | 0/8 / koşulmadı | 160 (bir devrilme) |
+| lc ×6, bant 15 (`inh015_lc6/`) | 9/16 / 9 / 0 | 3/8 | 0.22 / 0.61 | 201 / 176 ms | 0/24 | 0/8 / yok | 45 (14) |
+| **lc ×8, bant 15 (`inh015_lc8/`)** | **11/16 / 11 / 0** | 3/8 | **0.50** / 0.72 | 203 / 173 ms | 0/24 | 0/8 / yok | 44 (15) |
+| lc ×8, bant 10 (`inh015_lc8_band10/`) | 11/16 / 11 / 0 | 4/8 | 0.31 / 1.05 | 213 / 176 ms | 0/24 | 0/8 / yok | 43 (15) |
+| lc ×8, bant 5 (`inh015_lc8_band05/`) | 13/16 / 13 / 0 | 4/8 | 0.04 / 1.21 | 225 / 177 ms | 0/24 | 0/8 / yok | 46 (15) |
+| lc ×6, bant 10 (`inh015_lc6_band10/`) | 12/16 / 12 / 0 | 4/8 | 0.28 / 0.49 | 222 / 177 ms | 0/24 | 0/8 / yok | 44 (15) |
+| compete, lc ×2 (`compete/`, madde 38, öldürüldü) | 2/16 | 0/8 | 0.88 | yan 189 ms | 0/24 | tamamlanmadan öldürüldü / koşulmadı | - |
+| saf radyal (`radial/`) | 0/16 / 4 / 4 | 0/8 | 0.94 / 1.03 | 176 / 166 ms | 0/24 | 0/8 / - | 45 (14) |
+
+*Sıkı yanlış pozitif testi* (`scripts/test_graded_fp.py`, madde 31 uyaranları; bant DNp01'i etkilemez, bu yüzden lc başına bir koşu): lc ×2, ×6 ve ×8 uzaklaşan, durağan veya yana kayan diskte ve gride hiç ateşlemez; ±45° loom tetikleri 190 / 250, 165 / 205 ve 160 / 200 ms.
+
+*Bulgular.* (1) Bandı daraltmak tavanı yükseltir (lc ×8: 15 / 10 / 5°'de 11 -> 11 -> 13 /16; lc ×6 bant 10: 12/16) ve DNp01 hepsini alır (açık 0). (2) DNp01'in devraldığı her yan loom açıklıktan götürür: yan loomlarda DNp01 212-229 ms'de, ön uç 174-217 ms'de tetikler; bu yüzden lc ×8 için min yan açıklık 0.50 -> 0.31 -> 0.04'e düşer. (3) Orta loomlar bant 5'te de güvenli kalır (0 çarpışma, min 1.21); 8 tam karşıdan deneme 24'ün içindedir, ayrı bir set eklenmedi. (4) Eğim: bkz. madde 40 (tetik değil sıçrama kaçışı); lc ×8 bant 10 sistematik olarak 40°'nin üstünde değil, bu yüzden eğim yedeği olarak lc ×6'ya gerek olmadı. (5) Her satır tek koşudur; madde 38'de bir yapılandırmanın min açıklığı koşudan koşuya 0.37-0.94 (radyal) ve -0.48-0.09 (varsayılan) arasında değişti, yani 0.50'ye karşı 0.31 bu gürültünün içinde.
+
+*Bırakılan.* Hedefli PVLP010 -> DNp01 inhibisyonu (isteğe bağlı `graded_pvlp010_scale`, `inh_scale` üzerine çarpılır): PVLP010 her DNp01'e tek bir kenardır, inhibitör girdi ağırlığının yaklaşık %6'sı (-21.1'in -1.24'ü); üç koşu (lc ×8'de ×0.1, ×0.05, ×0.02) düşük bellek nedeniyle Claude Code tarafından 32 denemenin 12.'sinde öldürüldü (`p2_pv*.log`, kısmi klasörler `inh015_lc8_pv0*/`, `trials.csv` yok) ve bu 12 denemede kazanç göstermedi (yan 4-6/8, lc ×8'de 6/8); aşama atlandı.
+
+*lc ×8, bant 15 tekrar koşuları* (her biri 24 tehdit denemesi; tehditsiz ve sıkı testler tekrarlanmadı: yukarıda 0/8 ve yok; `inh015_lc8/`, `inh015_lc8_rep2/`, `inh015_lc8_rep3/`):
+
+| koşu | min açıklık yan / orta | ort. tetik yan / orta | DNp01 yan / kazanılabilir / açık | DNp01 orta | çarpışma | maks eğim |
+|---|---|---|---|---|---|---|
+| 1 (`inh015_lc8/`) | 0.50 / 0.72 | 203 / 173 ms | 11 / 11 / 0 | 3/8 | 0/24 | 44 |
+| 2 (`inh015_lc8_rep2/`) | 0.33 / 0.47 | 216 / 193 ms | 11 / 11 / 0 | 4/8 | 0/24 | 43 |
+| 3 (`inh015_lc8_rep3/`) | 0.20 / 1.32 | 200 / 168 ms | 9 / 9 / 0 | 3/8 | 0/24 | 178 (bir devrilme, ışık -135 tehdit sol; bkz. madde 40) |
+| 3 koşu min / ort / maks | 0.20 / 0.34 / 0.50 (yan) | - | 9 / 10.3 / 11 | - | 0/72 | - |
+
+En kötü yan deneme her zaman ışık ±90'da DNp01'in karar verdiği bir loom'dur (açıklık 0.50 / 0.33 / 0.20); koşular arası yayılım 0.30, "> 0.3: bir tekrar daha" kuralının sınırında.
+
+*Karar (13 Ara): varsayılan lc ×8, bant 15 olarak değiştirildi* (`flysim/sim_hybrid.py`'de `HybridParams.graded_lc_scale` 2.0 -> 8.0; inhibisyon ×0.15 ve bant 15 değişmedi; bellek içi ölçekleme, W değişmedi). Önceden konan eşik (3 koşuluk min yan açıklık >= 0.35) SAĞLANMADI: 0.20 / 0.33 / 0.50, DNp01 9-11/16. Bu bir sezgisel eşikti ve alternatif her ölçüde daha kötü: lc ×2 (madde 38, `collision_malecns*/`) min açıklık -0.04 / 0.09 / -0.48 ve 3/72 çarpışma (1 + 0 + 2) verdi, lc ×8 0.20 / 0.33 / 0.50 ve 0/72; lc ×8 yan loomlarda da daha erken tetikliyor (221-239 ms'ye karşı 200-216 ms) ve yanlış tetik sonucu aynı (yürüyüşte 0/8, sıkı sette hiçbiri). lc ×2'de kalmak çarpışan ayarı korumak olurdu. Bant genişliği 15 kalır: daha dar bantlar DNp01'in payını ancak açıklıktan vererek artırır (yukarıdaki tablo). Hiçbir yapılandırma min açıklık >= 0.5 ile DNp01 >= 12/16'ya ulaşmıyor. Kendi ölçeklerini veren çağıranlar (`scripts/collision_dual.py`, `scripts/clearance_sweep.py`, `scripts/test_graded_*.py`) anlamlarını korur; Demo 1-5 kendi `trigger=` değerini verir ve değişmedi.
+
+*Kod durumu (commit edilmedi).* `flysim/dual_brain.py` / `flysim/sim_hybrid.py`: isteğe bağlı `pvlp010_scale` / `HybridParams.graded_pvlp010_scale` (varsayılan 1.0, etkisiz). `scripts/clearance_sweep.py`: `inh<i>_lc{6,8}`, `_pv{010,005,002}`, `_band{10,05}`, `band5` yapılandırmaları. `scripts/clearance_summary.py`: kazanılabilir / açık, orta metrikleri, eğim > 45 ve NaN sayıları. Yeni `scripts/test_graded_fp.py`. Varsayılanlar (graded_hybrid, lc ×2, bant 15, MaleCNS fototaksi), W ve Demo 1-5 değişmedi.
+
+*Sonraki adım.* Her koşuda yan loom açıklığı >= 0.35 için başka bir kaldıraç gerekiyor: DNp01 devraldığı loomlarda ön uçtan 10-50 ms yavaş, bu yüzden tetikten sonraki kaçış (madde 40) ya da tetik zamanının kendisi değişmeli.
+
+**40. Sıçrama kaçışında eğim (13 Ara; TASLAK not, deney yok).** Standart Freeze + Jump kaçışı, koşu başına 24 tehdit denemesinin 2-3'ünde sineği 41-46°'ye yatırıyor (medyan 14-15°); bu saf radyal ön uç koşularında da (`radial*/`: her birinde 24'te 2, maks 44.6-45.5) her graded yapılandırmada da var (`outputs/clearance/summary.txt`), yani tetiğe ya da lc ×8'e bağlı değil. Aynı denemeler tekrar ediyor (ışık 180 orta, -135 sol, 135 sağ). Bir koşuda sinek devrildi (`inh015_lc8_rep3/`, ışık -135 tehdit sol, 178°; `inh015_lc4/` aynı denemede 160°), oysa devrilme kesicisi (`TUMBLE_DEG` 30°, `flysim/sim_hybrid.py`) eğim 30°'yi geçince itkiyi durduruyor. Neden: sıçrama kaçışının geometrisi (`JUMP_S` 100 ms boyunca 15° yükselişte 150 mm/s kalkış), DNp01 değil. Test edilmemiş düzeltmeler: daha düşük kalkış hızı (0.15 -> 0.12 m/s), farklı kalkış açısı (15 -> 20°), daha kısa atılım (100 -> 60 ms). Ayrı bir oturumda ölçülecek. lc ×8'e geçişi (madde 39) engellemiyor: aynı deneme lc ×4'te de devriliyor (160°) ve 41-46°'lik denemeler saf radyal ön uçta da görülüyor; yani devrilme o denemedeki kaçışın bir özelliği, lc ×8 tetiğinin değil. Ayrıca bir fizik kısayolu (atılım = kısayol, bölüm 11).
+
+**41. VNC okuması: VNC etkinliği DN'lerin ötesinde bilgi taşıyor mu? (13 Ara; kapandı, negatif; yalnızca tanı amaçlı, hatta değişiklik yok).**
+- **Kurulum:** `scripts/vnc_readout.py`, kademeli MaleCNS modelini mevcut varsayılanla çalıştırır (inh ×0.15, LPLC2/LC4 ×8). 164.789 nöronluk tam matris VNC'yi de içerir: vnc_motor 708, vnc_intrinsic 13.151, ascending 1.846, DN 1.314. CPG tipleri işaretlenmemiş, bu yüzden test edilmedi.
+- **Uyaranlar:** 11 koşul × 3 koşu, her koşuda luminans gürültüsü sd 0.02, her biri 500 ms.
+  - Fototaksi: +60, +20, −20 ve −60°'de ışık.
+  - Loom: +45, −45 ve 0°.
+  - Hiçbiri: gri, +45'te sabit 30°'lik disk, +45'te uzaklaşan disk ve yana kayan disk.
+- **Adaptasyon:** her koşul kendi ilk karesine önceden adapte edilir (madde 31). Işıklar griye adapte olur ve t = 0'da yanar. Başlangıçtan önceki 200 ms atılır.
+- **Reddedilen ilk koşu:** diskleri griye adapte etmişti. Sabit ve uzaklaşan diskler birden belirip DNp01'i ateşledi, bu yüzden o koşu atıldı.
+- **Veri:** koşul başına hızlar `outputs/vnc_readout/rates_*.npz` içinde; boyut koşu × 5 ms'lik 140 adım × nöron. Rapor `outputs/vnc_readout/report.txt` içinde. Raporun 6. bölümü eksik: süreç yavaş L1 uydurmaları sırasında hatasız sona erdi.
+
+*Popülasyonlar* (`report.txt` §1):
+
+| popülasyon | aktif / n | doygun |
+|---|---|---|
+| vnc_motor | 484 / 708 | 15 |
+| vnc_intrinsic | 7.873 / 13.151 | 69 |
+| ascending | 883 / 1.846 | 38 |
+| DN | 748 / 1.314 | 35 |
+
+- Hiçbir popülasyon bütünüyle sessiz ya da doygun değil.
+- Her popülasyonda varyansın %80'ini 11–13 PCA bileşeni açıklıyor.
+- Aile ayrımı (aile merkezleri arası uzaklık ÷ koşudan koşuya yayılım) her 50 ms'lik dilimde ve her popülasyonda 0,7–1,2 arasında kalıyor. 2'ye hiç ulaşmıyor; yani hiçbir popülasyon üç aileyi tek başına ayıramıyor.
+
+*Dekoderler.* Test birini-dışarıda-bırak düzeninde: her koşulun 3 koşusu bir kez dışarıda tutulur ve dekoder onu eğitimde hiç görmez. Her hücre L1 / L2 doğruluğunu verir. Veri: `outputs/vnc_readout/report_binary.txt` (`scripts/vnc_readout_binary.py`).
+- `report.txt` §5'teki üçlü görev temiz okunamıyor. DNp01 orada tek başına 0,00 alıyor, çünkü ışığı "hiçbiri"nden ayıramıyor ve bir koşulu dışarıda tutmak onu yanlış cevaba itiyor.
+- Bu yüzden sonuç aşağıdaki ikili görevlerdir.
+
+| loom / diğerleri (şans 0,73) | 0-50 | 0-100 | 0-150 | 0-200 | 150-350 | 300-500 |
+|---|---|---|---|---|---|---|
+| yalnızca DNp01 (2 nöron) | 0.73/0.73 | 0.73/0.73 | 0.73/0.73 | 0.73/0.73 | 0.91/0.91 | **1.00/1.00** |
+| DNp01'siz DN | 0.82/0.61 | 0.82/0.61 | 0.64/0.76 | 0.55/0.61 | 0.64/0.88 | 0.82/0.79 |
+| VNC (motor + intrinsic + ascending) | 0.61/0.55 | 0.61/0.61 | 0.45/0.45 | 0.67/0.58 | 0.55/0.64 | 0.82/0.67 |
+| VNC + DN | 0.48/0.58 | 0.61/0.55 | 0.42/0.42 | 0.67/0.58 | 0.64/0.64 | 0.91/0.67 |
+| vnc_motor | 0.73/0.55 | 0.82/0.64 | 0.91/0.73 | 0.79/0.55 | 0.70/0.42 | 0.58/0.64 |
+
+| fototaksi / loom (şans 0,57) | 0-50 | 0-100 | 0-150 | 0-200 | 150-350 | 300-500 |
+|---|---|---|---|---|---|---|
+| yalnızca DNp01 | 0.57/0.57 | 0.57/0.57 | 0.57/0.57 | 0.57/0.57 | 0.86/0.86 | **1.00/1.00** |
+| DN | 0.71/0.67 | 0.48/0.43 | 0.57/0.48 | 0.57/0.43 | 0.81/0.67 | 0.86/0.71 |
+| VNC | 0.67/0.48 | 0.81/0.57 | 0.67/0.62 | 0.67/0.57 | 0.67/0.52 | 0.86/0.67 |
+| VNC + DN | 0.67/0.48 | 0.67/0.48 | 0.48/0.48 | 0.67/0.62 | 0.86/0.57 | 0.86/0.67 |
+
+*Bulgular:*
+1. **En iyi okuma tek başına DNp01.** 300–500 ms'de kusursuz, 150–350 ms'de 0,86–0,91. Yaklaşık 150 ms'den önce şans düzeyinde; bu, 160–200 ms'lik tetik sürelerine (madde 39) uyuyor.
+2. **Hiçbir VNC kümesi** herhangi bir pencerede tutarlı olarak 0,8'e ulaşmıyor. VNC'yi DN girdilerine eklemek doğruluğu artırmıyor, çoğu zaman düşürüyor; çünkü yaklaşık 16.000 girdiye karşı 33 örnek var.
+3. **Olası bir erken sinyal, doğrulanmadı.** vnc_motor L1, DNp01 ateşlemeden önce, 0–150 ms'de loom/diğerleri görevinde 0,91 alıyor. Bu 96 hücreden yalnızca biri: komşu pencereleri 0,79–0,82, L2 skoru 0,73. Aşağıda yeniden test edildi: tekrarlanmıyor.
+
+*Öneri:* **VNC okuması yok.** DN okuması yeterli; looming için tek başına DNp01 yeterli. Bu, VNC hedeflerinin DN seçiciliğini düzeltmediğini bulan aşağıdaki 11 Ara testiyle uyumlu.
+- **Sınırlar:** tek bir uyaran kümesi; 33 örnek, yani testlerin gücü düşük; açık döngü ve yalnızca kademeli model, LIF ve beden geri bildirimi yok.
+- **3. bulgunun yeniden testi (13 Ara):** `scripts/vnc_readout_rep.py`; veri ve sayılar `outputs/vnc_readout_rep/` içinde (`rates_*.npz`, `report.txt`).
+  - Kurulum: 3 loom ve 4 "hiçbiri" koşulu (ışıklar çıkarıldı), her biri 5 koşu; model, adaptasyon ve gürültü aynı. Loom / diğerleri, 5 dışarıda tutulan (loom, diğer) koşul çifti, şans 0,50; 5 bölmede ortalama ± sd.
+  - **0–150 ms'de vnc_motor: 0,40 ± 0,20 (L1), 0,32 ± 0,22 (L2), şansın altında.** "Gerçek" ölçütü ≥ 0,85 ve sd ≤ 0,05 idi; yani ipucu şanstı. En iyi penceresi 0–200 ms L1: 0,70 ± 0,24.
+  - 0–150 ms'de DNp01: 0,50 ± 0,00, beklendiği gibi sessiz. 150–350 ms'de 0,90 ± 0,20; 300–500 ms'de 1,00 ± 0,00. Tüm DN'ler: 0,48 ± 0,16, 0,70 ± 0,24 ve 0,98 ± 0,04 (L1).
+  - Koşul başına (tek tek dışarıda tutularak) 0–150 ms'deki vnc_motor sinyali loom'a özgü değil. ±45 loom'u loom diyor ama loom 0'ı kaçırıyor, uzaklaşan diski doğru sınıflıyor; gri, sabit disk ve kayan diske ise loom diyor.
+  - **VNC bölümü negatif olarak kapandı:** bu modelde hiçbir VNC popülasyonu DNp01'in ötesinde erken ya da ek loom bilgisi taşımıyor.
+- **Dosyalar:** yeni `scripts/vnc_readout.py` ve `scripts/vnc_readout_binary.py`. Üretim kodu, W topolojisi ve Demo 1–5 değişmedi.
+
+*§42 kullanılmıyor: §41'den sonraki madde yazılırken §43 olarak numaralandı ve numaralama §43'ten devam ediyor.*
+
+**43. VNC'siz kademeli model (13 Ara; kapandı, negatif; yalnızca tanı amaçlı, varsayılan değişmedi).** Soru: VNC kademeli modelden bellekte çıkarılınca DNp01 daha erken tetikleniyor, daha çok yan loom'a karar veriyor ve daha çok mesafe sağlıyor mu? (Madde 12'deki varsayım: VNC, DNp01'e net inhibisyon ekliyor.) Dosyalar: `outputs/clearance/vnc_off/`.
+- **Anahtar:** `FLYSIM_NO_VNC=1` (isteğe bağlı, `GradedLoom` okur; `malecns_brain(drop_vnc=True)`). super_class'ı `vnc_*` olan nöronları ve kenarlarını bellekte çıkarır; diskteki W değişmez. Yükselen ve inen nöronlar korunur.
+- **Boyut:** nöron 164.789 → 144.453 (−20.336, −%12,3); kenar 6.956.772 → 5.906.866 (−1.049.906, −%15,1) (`bench.txt`).
+- **Hız ve bellek:** kademeli adım 0,623 → 0,548 ms (batch 1, 1.000 adım ortalaması, −%12). Kurulum sonrası GPU belleği 84 → 72 MiB; tepe 128 → 109 MiB (`bench.txt`).
+- **Varsayım kademeli modelde geçerli değil.** DNp01, 508 / 441 girdi kenarından yalnızca 39'unu (L) / 42'sini (R) doğrudan VNC nöronlarından alıyor; toplamı +0,33 / −0,52. Toplam inhibitör girdisi −21,1 / −16,9 (`bench.txt`). Madde 12'deki −914, FlyWire sivri (spiking) modelinden.
+- **Çarpışma testi** (24 tehdit denemesi, lc ×8, bant 15, Freeze + Jump, tek koşu; `trials.csv`, `run.log`): fizik hatası yok, NaN yok, 0/24 çarpışma. Ama **16 yan denemenin hepsi 0 ms'de tetikleniyor**, kararı DNp01 veriyor. Sinek loom büyümeden sıçradığı için yan mesafe her denemede 4,18–4,22.
+  - Merkez denemeleri: ilk tetik 100–175 ms (ortalama 132), en küçük mesafe 1,43, DNp01 5/8'e karar veriyor.
+  - En büyük eğim 43° (ışık 180, merkez); `inh015_lc8_rep3`'teki 178°'lik takla görülmüyor.
+- **Neden: VNC olmadan DNp01 L uyaran yokken ateşliyor.** Disk olmayan düz gri alanda DNp01 L 205 ms'de 0,00, 600 ms'de (ısınmanın sonu) 8,85, 1.100 ms'de 3,13; tetik eşiği 0,5. DNp01 R 0,00'da kalıyor. VNC varken ikisi de 0,00'da kalıyor (`dnp01_grey.txt`).
+  - Yani VNC, dolaylı yollardan, DNp01 L'yi dinlenme hâlinde eşiğin altında tutuyor. Yan "tetikler" yanlış tetik; daha hızlı loom algısı değil.
+  - 8 tehditsiz deneme koşulmadı, ama gri kontrol onların da tetikleneceğini gösteriyor.
+
+| | VNC açık (`inh015_lc8`, `_rep2`, `_rep3`) | VNC kapalı (`vnc_off`) |
+|---|---|---|
+| en küçük mesafe, yan | 0,50 / 0,33 / 0,20 | 4,18 (t = 0'da kaçış) |
+| ortalama ilk tetik, yan | 203 / 216 / 200 ms | 0 ms (yanlış tetik) |
+| DNp01 karar verir, yan | 16'da 11 / 11 / 9 | 16/16 (tonik ateşleme) |
+| çarpışma | 0/72 | 0/24 |
+| en büyük eğim | 44 / 43 / 178 | 43 |
+| gride DNp01 L (600 ms) | 0,00 | 8,85 |
+
+*Karar:* **VNC'yi çıkarmak işe yaramıyor. VNC aktif kümede kalıyor** ve tekrar gerekmiyor. Adım süresinden %12, kenarlardan %15 tasarruf sağlıyor ama DNp01'in dinlenme durumunu bozuyor. Kod: `flysim/graded_brain.py` / `flysim/dual_brain.py` içindeki isteğe bağlı anahtar, `scripts/clearance_sweep.py` içindeki `vnc_off` yapılandırması, yeni `scripts/bench_vnc_off.py` ve `scripts/check_vnc_off_dnp01.py`. Varsayılan kapalı.
+
+**44. DNp01 üzerindeki VNC kapısı: loom sırasında değişiyor mu? (13 Ara; kapandı, negatif; yalnızca tanı amaçlı, varsayılan değişmedi).** Madde 43'ün devamı. `scripts/vnc_gate.py`; tüm sayılar `outputs/vnc_gate/report.txt` içinde (ham veri `on.npz` / `off.npz`).
+- **Kurulum:** loom +45, loom −45, loom 0 ve gri, her biri 5 koşu; VNC açık ve kapalı (`FLYSIM_NO_VNC=1`, bellekte). Model ve adaptasyon madde 41'deki gibi, gürültü sd 0,02.
+  - İki ayar da koşu başına aynı gürültüyü kullanıyor; yani VNC'li ve VNC'siz i. koşu yalnızca VNC ile farklılaşıyor.
+- **Her 5 ms'lik adımda kaydedilenler:** DNp01 L/R membran x'i, sinaptik girdisi (W·r; uyarıcı, inhibitör ve doğrudan VNC'den diye ayrılmış) ve vnc_motor ortalama hızı.
+- **Kapı** = DNp01'in VNC'li girdisi − VNC'siz girdisi. x ile aynı birimde ölçülür ve W'yi değiştirmez.
+- Bu modelin çerçevesinde +45'teki loom önce DNp01 R'yi, −45'teki loom önce L'yi sürüyor. NaN görülmedi. Yalnızca açık döngü; beden yok, çarpışma testi yok.
+
+*Dinlenmede kapı* (başlangıç öncesi, 5 koşuda ortalama ± sd):
+- DNp01 L: **−60 ± 0,02**. VNC olmadan L'nin girdisi +22, yani x'i +19'da (0'ın üstünde) duruyor; L'nin madde 43'te gride ateşlemesinin nedeni bu.
+- DNp01 R: −14 ± 0,02. R'nin VNC'siz girdisi hâlâ negatif (−11), bu yüzden R sessiz kalıyor.
+- Doğrudan VNC→DNp01 girdisi baştan sona yalnızca −3 ile −5 arası; yani kapı neredeyse tamamen dolaylı.
+- vnc_motor ortalama hızı neredeyse hiç oynamıyor: loom ya da gri, her dilimde 1,9–2,4.
+
+*Tetik süreleri* (DNp01 hızının ilk kez > 0,5 olduğu an, koşu başına; x > 0 aynı sonucu 5 ms içinde veriyor):
+
+| loom, önce ateşleyen taraf | VNC açık | VNC kapalı | VNC gecikmesi |
+|---|---|---|---|
+| +45, DNp01 R | 165 ms (5/5 koşu) | 150 ms (5/5) | **15 ms** |
+| −45, DNp01 L | 195–200 ms | başlangıçtan önce zaten ateşliyor | karşılaştırılamaz |
+| 0, DNp01 R | 325 ms | 315 ms | 10 ms |
+| −45, DNp01 R (ikinci taraf) | 380–390 ms | 375–380 ms | 5–10 ms |
+
+*Kapı loom sırasında açılıyor mu?* Hayır.
+- DNp01 ateşlemeden önce, önce ateşleyen taraftaki kapı dinlenme düzeyinde kalıyor ya da biraz daha negatifleşiyor. Loom +45, DNp01 R: başlangıç öncesi −14 → 0–150 ms dilimlerinde −24 / −30 / −27. Gride aynı dilimlerde −21 / −20 / −16.
+- Bu 5–15 birimlik ek kapanma, tablodaki 10–15 ms'lik gecikme.
+- DNp01 ateşledikten sonra açık/kapalı farkı büyük salınıyor (loom +45'te R için −175, loom −45'te L için −693; ikisi de 300–500 ms'de). Bu salınımlar tetiğin ardından geliyor ve DNp01'in girdisi yüzlerden binlere çıkınca iki ağın ayrışmasını yansıtıyor. Erken sinyal değiller.
+- Ölçek: loom, DNp01'in girdisini +100…+3.000'e çıkarıyor; kapı ise −14 ile −60 arası. lc ×8 kapıyı telafi etmek için orada değil.
+
+*Kısmi iz* (10 dakikalık sınır içinde). Gride 495 ms'de, DNp01 L girdilerinde açık/kapalı arasındaki en büyük farklar:
+- Uyarıcı central CB1498 (0 → +12 ve 0 → +10) ve ascending AN_AVLP_GNG_21 (0 → +6,7 ve 0 → +4,7): ikisi de VNC varken sessiz, yokken aktif.
+- İnhibitör central CB0010 (−7,7 → 0): VNC varken aktif, yokken sessiz.
+- Yani VNC, DNp01'i doğrudan kenarlarıyla değil, birkaç ara nöron üzerinden (central CB1498 ve CB0010, ascending AN_AVLP_GNG_21) sessiz tutuyor. Tam devreyi daha fazla izlemedim.
+
+*Karar:* **VNC kapısı DNp01 L'yi dinlenmede eşiğin altında tutuyor ve loom bilgisi taşımıyor.** Tetikten önce açılmıyor; hafif kapanması 10–15 ms'ye mal oluyor. Kaldırmak da mümkün değil, çünkü o zaman L uyaran yokken ateşliyor (madde 43). **Burada bir kaldıraç yok.** Kod: madde 43'teki isteğe bağlı `FLYSIM_NO_VNC` anahtarı ve yeni `scripts/vnc_gate.py`; varsayılan değişmedi.
+
 **Bölüm kapandı (11 Ara).** VNC hipotezi test edildi (Seçenek A, dar) ve başarısız oldu. VNC hedefleri tek başına DNp01'i veya DNa'yı seçici yapmıyor. §16'da onları engelleyen beyin tarafındaki inhibisyon, VNC bağlıyken de orada. Tam bir MaleCNS geçişi (Seçenek B) aynı varsayıma dayanıyor; yine de yapıldı (madde 13) ve aynı cevabı verdi: dekoder 8/8 yönlendiriyor, ama DNp01 ve DNa seçici değil. FlyWire varsayılan olarak kalıyor.
 
 **MaleCNS (11 Ara).** MaleCNS test edildi (Seçenek B, tam geçiş). FlyWire ile aynı cevabı veriyor: DNp01 sessiz kalıyor, DNa ışığı takip etmiyor. DNa02 artık ateşliyor (430-480 Hz) ama yön bilgisi yok, çünkü AOTU019 sessiz (FlyWire'daki 440/295'e karşı 0 Hz). MaleCNS'te görsel girdi daha zayıf (FlyWire'daki 8,177'ye karşı 3,246 fotoreseptör yerleştirildi), bu yüzden LC4 103-138 yerine 10-13 Hz'de ateşliyor. MaleCNS hipotezi kapandı. Sorun konnektom değil; nokta-nöron LIF modelinin kendisi.

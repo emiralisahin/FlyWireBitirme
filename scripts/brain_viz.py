@@ -11,6 +11,7 @@ Pipeline per frame (30 fps of simulated time, independent of how fast the window
   looming signal -> current into the LC4 + LPLC2 neurons in a second connectome run -> DNp01 firing rate   (readout only; the freeze comes from the front-end)
   arbitration as in sim_hybrid: freeze -> turn 0 and speed 0, otherwise flysim.control.Steering turns the decoder output into leg amplitudes.
 """
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse, sys, time
 from collections import deque
 from pathlib import Path

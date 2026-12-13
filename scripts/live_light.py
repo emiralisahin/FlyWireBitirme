@@ -1,6 +1,7 @@
 """Live test of the real-video light detector (flysim/light_detector.py). No brain, detection only.
 Red tint = selected region; small dot = raw centroid; large circle = smoothed position (green TRACK, yellow HOLD = light lost, last position kept). q quits.
 Run: PYTHONPATH=. python scripts/live_light.py --cam 1        (or --cam <video file> to replay a clip; add --no-show for a headless CSV run)"""
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse
 import csv
 import sys

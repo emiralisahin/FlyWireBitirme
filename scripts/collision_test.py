@@ -8,6 +8,7 @@ cases: control (no freeze), freeze (legacy: 50 ms front-end + FreezeTrigger), ra
 the DEFAULT looming response of run_hybrid is escape='jump' (FREEZE 100 ms -> JUMP 100 ms -> normal) and is measured by the case `jump`  (--cases jump). The escape of every case is printed.
 Writes one CSV per trial and summary.csv; prints the table.
 """
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse, sys, time
 from pathlib import Path
 

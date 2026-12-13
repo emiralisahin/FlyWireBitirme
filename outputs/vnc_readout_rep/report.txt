@@ -1,0 +1,21 @@
+VNC-motor lead re-test (scripts/vnc_readout_rep.py). 7 conditions x 5 runs = 35 samples; inh 0.15 / LPLC2+LC4 x8; noise sd 0.02. Held-out pairs (loom, rest): (loom +45, grey), (loom -45, static 30 +45), (loom 0, recede +45), (loom +45, translating), (loom -45, grey).
+
+1. Loom vs rest, 5 held-out (loom, rest) condition pairs, accuracy mean +- sd (chance 0.50). L1 | L2
+  set                           0-50                    0-100                    0-150                    0-200                  150-350                  300-500
+  vnc_motor  0.40+-0.20 | 0.20+-0.40  0.50+-0.00 | 0.40+-0.37  0.40+-0.20 | 0.32+-0.22  0.70+-0.24 | 0.40+-0.20  0.42+-0.21 | 0.30+-0.40  0.40+-0.20 | 0.40+-0.37
+  DNp01      0.50+-0.00 | 0.50+-0.00  0.50+-0.00 | 0.50+-0.00  0.50+-0.00 | 0.50+-0.00  0.50+-0.00 | 0.50+-0.00  0.90+-0.20 | 0.90+-0.20  1.00+-0.00 | 1.00+-0.00
+  DN         0.30+-0.24 | 0.40+-0.20  0.30+-0.24 | 0.42+-0.35  0.48+-0.16 | 0.60+-0.20  0.40+-0.20 | 0.52+-0.29  0.70+-0.24 | 0.48+-0.29  0.98+-0.04 | 0.22+-0.27
+
+2. Per condition, leave-one-condition-out: fraction of held-out runs classified correctly (loom conditions: called loom; others: called rest). L1 | L2
+  window 0-150 ms
+    vnc_motor  loom +45: 1.0|1.0  loom -45: 1.0|1.0  loom 0: 0.0|0.0  grey: 0.0|0.0  static 30 +45: 0.0|0.0  recede +45: 1.0|1.0  translating: 0.0|0.0
+    DNp01      loom +45: 0.0|0.0  loom -45: 0.0|0.0  loom 0: 0.0|0.0  grey: 1.0|1.0  static 30 +45: 1.0|1.0  recede +45: 1.0|1.0  translating: 1.0|1.0
+    DN         loom +45: 1.0|1.0  loom -45: 0.0|0.6  loom 0: 0.0|0.0  grey: 0.0|0.0  static 30 +45: 0.0|0.0  recede +45: 1.0|0.0  translating: 0.0|1.0
+  window 150-350 ms
+    vnc_motor  loom +45: 0.0|0.0  loom -45: 1.0|1.0  loom 0: 0.0|0.0  grey: 0.0|0.0  static 30 +45: 1.0|1.0  recede +45: 1.0|0.0  translating: 0.4|0.2
+    DNp01      loom +45: 1.0|1.0  loom -45: 1.0|1.0  loom 0: 0.0|0.0  grey: 1.0|1.0  static 30 +45: 1.0|1.0  recede +45: 1.0|1.0  translating: 1.0|1.0
+    DN         loom +45: 1.0|1.0  loom -45: 1.0|1.0  loom 0: 0.0|0.0  grey: 0.0|0.0  static 30 +45: 0.0|0.0  recede +45: 0.0|0.0  translating: 0.0|0.0
+  window 300-500 ms
+    vnc_motor  loom +45: 1.0|1.0  loom -45: 0.0|0.0  loom 0: 0.0|0.0  grey: 0.0|0.0  static 30 +45: 1.0|1.0  recede +45: 0.2|0.0  translating: 1.0|0.6
+    DNp01      loom +45: 1.0|1.0  loom -45: 1.0|1.0  loom 0: 1.0|1.0  grey: 1.0|1.0  static 30 +45: 1.0|1.0  recede +45: 1.0|1.0  translating: 1.0|1.0
+    DN         loom +45: 1.0|1.0  loom -45: 1.0|0.0  loom 0: 1.0|0.0  grey: 0.4|0.0  static 30 +45: 1.0|0.0  recede +45: 1.0|0.0  translating: 1.0|0.2

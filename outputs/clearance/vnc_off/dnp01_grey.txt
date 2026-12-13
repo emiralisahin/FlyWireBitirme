@@ -1,0 +1,2 @@
+VNC on: DNp01 rate on grey (t ms, L, R; theta 0.5): 5 ms 0.00 / 0.00; 205 ms 0.00 / 0.00; 600 ms 0.00 / 0.00; 1100 ms 0.00 / 0.00
+VNC off: DNp01 rate on grey (t ms, L, R; theta 0.5): 5 ms 0.00 / 0.00; 205 ms 0.00 / 0.00; 600 ms 8.85 / 0.00; 1100 ms 3.13 / 0.00

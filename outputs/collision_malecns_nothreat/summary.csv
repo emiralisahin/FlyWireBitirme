@@ -1,0 +1,9 @@
+case,light_bearing,side,min_clearance,collided,triggered,first_ms,trigger_side,tumble_cut,wall_s
+graded_hyb_nothreat,0.0,-,,False,False,,,False,53
+graded_hyb_nothreat,45.0,-,,False,False,,,False,49
+graded_hyb_nothreat,90.0,-,,False,False,,,False,51
+graded_hyb_nothreat,135.0,-,,False,False,,,False,50
+graded_hyb_nothreat,180.0,-,,False,False,,,False,51
+graded_hyb_nothreat,-135.0,-,,False,False,,,False,49
+graded_hyb_nothreat,-90.0,-,,False,False,,,False,49
+graded_hyb_nothreat,-45.0,-,,False,False,,,False,50

@@ -1,16 +1,10 @@
 # Project State: Biology of the Simulation
 
-*As of 12 Dec 2026. Covers only the simulation (FlyGym / MuJoCo). Numbers, scripts and output files are in `PROJECT_STATE.md` §16 (items 1–36).*
+*As of 13 Dec 2026. A one-page summary of the simulation (FlyGym / MuJoCo). Every number here is in `PROJECT_STATE.md` §16 (items 1–44), with its script and output file.*
 
 ## 1. Executive Summary
 
-The connectome is real. The weight matrix W comes from FlyWire (adult female brain: 139,255 neurons, 3.73 million edges, at least 5 synapses each) or, opt-in, from MaleCNS (male brain + optic lobes + VNC). Each edge holds a signed synapse count; the sign comes from the predicted neurotransmitter.
-
-**The point-neuron LIF model cannot carry the decision.** With every neuron as a leaky integrate-and-fire point neuron, visual signals reach the early visual neurons but never reach the descending neurons (DNs) as a usable decision signal. This held for both connectomes, for current-based and conductance-based synapses, for two-compartment decision neurons, and for more than twenty targeted fixes (section 5).
-
-**Biological looming was achieved only with a graded rate model** that uses fruit-fly-brain's fitted parameters on MaleCNS. There, DNp01 (the giant fibre) becomes selective for looms on its own side without any injected current. That result has three conditions: it needs extra optic edges and removed feedback (a changed topology, in memory), it fails for looms straight ahead, and it is only fast enough after two hand-tuned scale factors on DNp01's inputs.
-
-Biological phototaxis was not achieved in any model. The working simulation is a hybrid.
+The fly runs on two brains built from the same real wiring diagram, MaleCNS (male brain, optic lobes and VNC: 164,789 neurons). Phototaxis uses a spiking LIF model of that wiring, but the turn is read out by a trained ridge decoder, not by a known steering circuit (item 37). Looming uses a graded rate model with fitted optic-lobe parameters, where the giant fibre DNp01 becomes selective for side looms on its own (item 25), with hand-tuned scales on its inputs (item 39). Looms straight ahead are left to a hand-crafted radial front-end, so the working simulation is a hybrid.
 
 ## 2. Biological vs. Hand-crafted Components
 
@@ -18,100 +12,60 @@ Biological phototaxis was not achieved in any model. The working simulation is a
 
 | component | source | what it does in the simulation |
 |---|---|---|
-| W matrix | FlyWire (default) or MaleCNS (`FLYSIM_DATA=malecns`) | wiring of every model; never changed on disk |
-| Photoreceptors, lamina, medulla | W | in the spiking LIF: fire, but carry almost no motion signal |
-| T4 / T5 (direction-selective cells) | W; graded model adds fruit-fly-brain's fitted parameters | spiking LIF: **not** direction selective without injected current (index 0.00). Graded model: direction selective (mean index +0.46 in the layered network, +0.67 on fruit-fly-brain's own graph) |
-| LPLC2, LC4 (looming projection neurons) | W; graded model adds fitted parameters | spiking LIF: not loom-selective (loom/recede 0.7–1.1). Graded model: loom-selective (+0.84 to +0.99) |
-| **Graded DNp01** (giant fibre) | MaleCNS W + graded model; its own inputs are not fitted | fires only for a loom on its own side (12/12 variants), 0 for recede, translation, grating, grey and light. **Side looms only**: a loom straight ahead stays below threshold until about 360 ms |
-| AOTU019, DNa01, DNa02 (steering route) | W | do not track the light's side in any model (section 3) |
-| All 1,305 DNs | W | their joint firing is what the phototaxis decoder reads |
+| W matrix | MaleCNS (default since item 37) or FlyWire (`FLYSIM_DATA=flywire`, 139,255 neurons) | wiring of every model; never changed on disk |
+| T4 / T5, LPLC2, LC4 | W + fruit-fly-brain's fitted parameters (graded model) | graded model: direction-selective (T4/T5) and loom-selective (LPLC2/LC4). Spiking LIF: neither (item 25) |
+| **Graded DNp01** (giant fibre) | MaleCNS W + graded model; its own inputs are not fitted | fires for a loom on its own side; 0 for recede, translation, grating, grey and light. Side looms only: a centred loom stays below threshold until about 360 ms |
+| VNC (in W) | MaleCNS W | no decision role. It keeps DNp01 quiet at rest through indirect paths and does not carry loom information (items 41–44) |
+| AOTU019, DNa01, DNa02 (steering route) | W | do not track the light's side in any model |
+| Descending neurons | W | their joint firing is what the phototaxis decoder reads |
 
 ### 2.2 Hand-crafted
 
 | component | what it does |
 |---|---|
-| Camera / light bearing | simulation: FlyGym's rendered eyes → bearing via a calibration table. Live camera: brightest-region detector. The network gets a bearing, not raw images |
-| Retinotopy (`flysim/retinotopy.py`) | turns the bearing into input current on R7/R8 cells at that angle (gain 20) |
-| 72-column mapping | azimuth columns used by the radial front-end's edge drive |
-| Ridge decoder (`flysim/decoder.py`) | linear map trained on 1,305 DN rates → turn command |
-| Radial front-end (`flysim/looming.py`) | edge drive in 72 columns → 7 outward opponent Reichardt detectors → leaky average → calibrated threshold → escape trigger. No neuron of W is involved. (There is no Sobel filter: the edge drive is analytic in simulation and comes from per-ommatidium luminance in camera replay) |
-| Python Reichardt correlator (`flysim/looming_brain.py`) | diagnostic only: injects a motion signal into T4/T5 as current |
-| HC-SR04 sensor (`flysim/hcsr04.py`, hardware option) | distance → loom score → current into LPLC2/LC4 → DNp01 relays it. The sensor score makes the decision. Tested only on simulated sensor data |
-| Graded DNp01 tuning | DNp01's inhibitory inputs × 0.15 and its LPLC2/LC4 inputs × 2, hand-tuned for latency (not fitted) |
-| Freeze + Jump escape (`flysim/sim_hybrid.py`) | 100 ms freeze, then the body is given a 0.15 m/s velocity away from the threat for 100 ms. A physics shortcut, not a motor circuit |
+| Light bearing | simulation: FlyGym's rendered eyes → bearing via a calibration table; live camera: brightest-region detector. The network gets a bearing, not raw images |
+| Retinotopy (`flysim/retinotopy.py`) | turns the bearing into input current on R7/R8 cells at that angle |
+| Ridge decoder (`flysim/decoder.py`) | linear map from the descending-neuron rates to a turn command |
+| Radial front-end (`flysim/looming_radial.py`) | outward opponent motion detectors on 72 azimuth columns → threshold → escape trigger. No neuron of W is involved |
+| Graded DNp01 tuning | DNp01's inhibitory inputs × 0.15 and its LPLC2/LC4 inputs × 8, hand-tuned (item 39), in memory |
+| Graded model topology | 1.13 M weak optic edges added and central-brain feedback onto the optic lobe removed, in memory (item 25) |
+| Freeze + Jump escape (`flysim/sim_hybrid.py`) | 100 ms freeze, then the body is pushed away at 150 mm/s, 15° up, for 100 ms. A physics shortcut, not a motor circuit (item 40) |
 
 ### 2.3 Hybrid
 
-**The hybrid trigger** (`trigger="graded_hybrid"`, opt-in): when the threat is within ±15° of the heading, the radial front-end decides; otherwise the graded DNp01 decides. In closed loop it gave 0/24 collisions and 0/8 false triggers, with DNp01 deciding 10 of 16 side looms and 4 of 8 centred looms. The threat's azimuth comes from the simulation's geometry, and the graded model is fed simulated luminance, not camera frames.
+- **Looming trigger** (`graded_hybrid`): inside ±15° of the heading the radial front-end decides, outside it the graded DNp01 decides. The threat's azimuth comes from the simulation's geometry, and the graded model sees simulated luminance, not camera frames.
+- **Phototaxis:** real photoreceptors and real wiring, read out by the trained decoder.
 
-**Phototaxis** is hybrid as well: real photoreceptors and real wiring, read out by a trained decoder (section 3).
+## 3. Final Defaults
 
-## 3. Phototaxis Flow (Final State)
+| part | default | numbers |
+|---|---|---|
+| Connectome | MaleCNS (`FLYSIM_DATA=flywire` for FlyWire; Demos 1–5 stay on FlyWire) | item 37 |
+| Phototaxis | MaleCNS spiking LIF + ridge decoder (gain 30) | R² 0.751, sign correct 0.90, 8/8 start headings reach the light (item 37) |
+| Looming | `graded_hybrid`, LPLC2/LC4 × 8, band ±15° | 3 runs: min side clearance 0.50 / 0.33 / 0.20, DNp01 decides 11 / 11 / 9 of 16 side looms, 0/72 collisions; 0/8 false triggers while walking, none on the receding / static / sideways disc set (item 39) |
+| Escape | Freeze + Jump | item 40 |
 
-**Biological path:** camera → bearing → retinotopy (R7/R8) → medulla → AOTU019 → DNa01/DNa02.
+The 0.35 clearance bar set for lc × 8 was not met. It was kept because the previous lc × 2 setting was worse on every measure: 3/72 collisions and negative clearance (item 39). The pure radial front-end alone gives more clearance (0.94 on side looms, item 39) but uses no connectome neuron.
 
-**The break:**
-- **AOTU019 is inhibited and does not track the light's side**, in FlyWire or in MaleCNS.
-  - FlyWire, old current-based model: its left − right difference follows the bearing only weakly (wrong sign at +20°), and steering with it reached the light from 3 of 8 headings.
-  - FlyWire, default research preset: it fires more on the left at every bearing.
-  - MaleCNS: 0 Hz, held down by LT52, LT51, LAL046 and others. Scaling those inhibitors down makes it fire, but its left − right is negative at every bearing, including with no light.
-  - Graded MaleCNS model: 0 in all 30 conditions.
-- **DNa01/DNa02 don't steer.** DNa01 is silent. DNa02 either fires on one side only, whatever the bearing, or shows a fixed bias.
+## 4. What the Connectome Decides vs. What Python Decides
 
-**The hybrid bridge:** the ridge decoder reads all 1,305 DNs and gives the turn command: R² 0.741, sign correct 0.95, 8/8 start headings reach the light (default research preset). A decoder limited to the turning DNs reaches only R² 0.244 and fails in closed loop. The decoder is a statistical readout, not a model of a known circuit.
+- **Connectome:** whether a side loom triggers an escape, and when. The graded DNp01 crosses its threshold on its own, from luminance passed through the fitted optic lobe.
+- **Python:**
+  - Whether the threat is inside ±15°, and so who decides (geometry, not vision).
+  - Centred looms (radial front-end).
+  - The turn toward the light (ridge decoder on DN rates).
+  - The light's bearing (calibration table or camera detector).
+  - The escape movement itself (Freeze + Jump).
+- **Neither:** steering through AOTU019 / DNa01 / DNa02, and any role for the VNC.
 
-**Verdict:** phototaxis remains a hybrid. The biological input path fails to carry the light's side to a decision neuron, and the hand-crafted decoder makes the decision.
+## 5. Open Issues
 
-## 4. Looming Flow (Final State)
+- **Jump tilt (item 40):** the jump tilts the fly 41–46° in 2–3 of 24 trials and flipped it once (178°). This also happens with the pure radial trigger, so it comes from the jump, not from DNp01. The untested fixes are a lower speed, a steeper angle or a shorter dash.
+- **Real camera not integrated:** the graded looming model is fed simulated luminance. Turning camera frames into its column input has not been built. Live-camera phototaxis exists (Demo 5) but runs on FlyWire and is open loop.
 
-**Biological path:** scene → lamina columns → T4/T5 → LPLC2/LC4 → graded DNp01. In the graded model the scene is simulated luminance (grey background, dark disc), not camera frames; converting camera frames into its column input has not been built.
+## 6. File Map
 
-**The success:** in the graded model with fruit-fly-brain's fitted optic-lobe parameters, DNp01 is loom-selective for side looms with no injected current. Conditions:
-- **Topology changed in memory:** 1.13 M weak (2–4 synapse) optic edges added and 423,406 central-brain feedback edges onto the optic lobe removed. On our W unchanged it fails.
-- **Too slow as fitted:** first trigger at 500–525 ms in open loop, and 11/16 collisions in closed loop. Hand-tuned scales on DNp01's inputs (inhibition × 0.15, LPLC2/LC4 × 2) bring side looms to 190–250 ms and closed loop to 3/16 collisions with 0/8 false triggers.
-- **Onset response:** a large dark disc (60° or more) appearing suddenly makes DNp01 fire briefly. With 600 ms of adaptation to the first frame, recede triggers nothing.
-- **Narrow stimulus set:** tested only on dark discs on grey.
-
-**The limit:** looms straight ahead fail. Each eye sees half the disc, so neither DNp01 is driven far enough. Before about 300 ms their summed membrane stays inside the range grey alone produces (−79 to −65, against −96 to −65 for grey), so no threshold separates a centred loom from the background in time. Cross-excitation between the two DNp01 and a sum readout were both tested; neither helped. This holds for this model with these scales; it was not shown to hold for every model.
-
-**The hybrid bridge:** the radial front-end handles centred looms, the graded DNp01 handles side looms.
-
-| trigger (closed loop, standard escape) | collisions | false triggers | first trigger (mean) | closest pass |
-|---|---|---|---|---|
-| graded DNp01, as fitted | 11/16 | — | 423 ms | — |
-| graded DNp01, tuned | 3/16 | 0/8 | 273 ms | — |
-| **hybrid trigger** | **0/24** | **0/8** | 212 ms (sides 220) | 0.16 |
-| radial front-end (default) | 0/16 | — | 183 ms | 0.85 |
-
-**Verdict:** looming is a hybrid: biological side looms plus hand-crafted centred looms. The radial front-end alone is still faster and passes the threat with a wider margin.
-
-## 5. Final Verdict
-
-"The project successfully proved that biological looming is possible with a graded rate model and real connectome weights. However, due to the split-eye limitation, the radial front-end remains the most robust engineering solution. Biological phototaxis is closed. The hybrid architecture is the final, honest state."
-
-**Scope of that claim:**
-- "Real connectome weights" means MaleCNS wiring with fruit-fly-brain's task-fitted parameters, plus their weak optic edges and with central-brain feedback removed. It does not mean raw synapse counts.
-- The usable latency needs two hand-tuned scales on DNp01's inputs.
-- It was shown in simulation, on simulated dark discs, in one deterministic model.
-
-**What failed without injected current (spiking LIF, both connectomes):**
-
-| what was tried | result |
-|---|---|
-| slow synapses Mi9 → T4, Tm9 → T5; transient or inverted retina drive | T4/T5 direction index ≤ 0.15; LPC1 silent |
-| medulla inhibition (L1 → Mi1, CT1 → T5) scaled to 0.01–0.0001 | T5 fires but untuned; DNp01 not selective |
-| flyvis trained weights on the spiking optic lobe | T4 untuned, T5 silent; LPLC2/LC4/LPC1 silent |
-| flyvis as a graded optic lobe, bridged by spikes into the LIF | spiking LPLC2 and DNp01 prefer recede over loom |
-| fruit-fly-brain fitted parameters on the spiking LIF | direction index ≤ 0.22; LPLC2 prefers recede |
-| conductance synapses, two-compartment DNs, DNp01 threshold / resistance / resting potential | DNp01 and DNa not selective |
-| MaleCNS VNC attached (Option A), whole pipeline on MaleCNS (Option B) | DNp01 and DNa not selective |
-| AOTU019 disinhibition (MaleCNS) | fires, but doesn't track the light's side |
-| whole-network sweep of 139,255 neurons; l-LNv, C3, LPC1 | no replicable looming cell type |
-
-Every looming result in the spiking LIF involved injected current, into T4/T5 or into LC4/LPLC2. Those results show that the network can relay a signal it is given, not that it computes one.
-
-**What this does not show:** that the real fly's circuit is wrong. Uniform weights per synapse, point neurons, no synaptic delays, no neuromodulation and no VNC dynamics are known simplifications. A multicompartment model from EM morphology, or a central-brain model trained on the task, was not attempted.
-
-**Final architecture:**
-- **Phototaxis:** spiking FlyWire LIF + ridge decoder (R² 0.741, 8/8 headings).
-- **Looming:** the radial front-end is the default. The hybrid trigger (graded DNp01 for side looms, radial front-end for centred looms) is opt-in, for scientific demonstration. HC-SR04 is the hardware option.
+- `flysim/`: models and simulation: `graded_brain.py` and `dual_brain.py` (graded looming), `brain.py`, `retinotopy.py` and `decoder.py` (phototaxis), `looming_radial.py` (radial front-end), `sim_hybrid.py` (closed loop, triggers, escape), `config.py` (defaults and switches).
+- `scripts/`: tests and sweeps, for example `clearance_sweep.py`, `test_graded_fp.py`, `vnc_readout*.py` and `vnc_gate.py`.
+- `outputs/`: every result file, for example `clearance/`, `vnc_readout/`, `vnc_readout_rep/`, `vnc_gate/` and `malecns/`.
+- `PROJECT_STATE.md` (English) / `PROJECT_STATE_tr.md` (Turkish): the full record, items 1–44 in §16.

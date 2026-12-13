@@ -8,6 +8,7 @@ background) fires on the wall's own brightness gradient (0.07-0.08 in 96-100% of
 Left: input frame. Middle: R1-6 edge drive over azimuth x the last 3 s (an expanding object draws a V). Right: freeze state, cumulative (LPLC2-like) and rate (LC4-like, 120 ms)
 channels against their thresholds (tick = threshold), a 3 s history and the turn command.
 """
+import os; os.environ.setdefault("FLYSIM_DATA", "flywire")   # Demos 1-5 stay on FlyWire (PROJECT_STATE 16.37)
 import argparse, subprocess, sys
 from collections import deque
 from pathlib import Path

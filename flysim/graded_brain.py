@@ -128,7 +128,7 @@ def ffb_graph_brain(stem, params, dev="cuda", keep=None):
     return b, g
 
 
-def malecns_brain(data_dir, stem, params, dev="cuda", add_optic_edges=False, restrict=False, feedforward=False, r78_xlsx=None, r78_gain=1.0):
+def malecns_brain(data_dir, stem, params, dev="cuda", add_optic_edges=False, restrict=False, feedforward=False, r78_xlsx=None, r78_gain=1.0, drop_vnc=False):
     """Our MaleCNS W (data_malecns) with types / roles / columns / signs taken from their graph by body id.
     add_optic_edges: also add their edges with 2-4 synapses between graph units (absent from our W, which keeps
     >= 5); this changes the topology and is a diagnostic only.
@@ -168,6 +168,13 @@ def malecns_brain(data_dir, stem, params, dev="cuda", add_optic_edges=False, res
              (g.role == g.roles.index("input")) | np.char.startswith(g.type.astype(str), "LPi")
         k = np.zeros(len(cls), bool); k[m[gk[ok]]] = True
         W, types, pool, col, side = W[k][:, k], types[k], pool[k], col[k], side[k]
+    vnc_stats = {}
+    if drop_vnc:   # 16.43 diagnostic: remove VNC neurons (super_class vnc_*) and their edges, in memory; W on disk unchanged
+        assert not restrict
+        k = ~cls.super_class.astype(str).str.startswith("vnc_").to_numpy()
+        vnc_stats = dict(N_before=W.shape[0], nnz_before=W.nnz)
+        W, types, pool, col, side = W[k][:, k].tocsr(), types[k], pool[k], col[k], side[k]
+        vnc_stats.update(N_after=W.shape[0], nnz_after=W.nnz)
     b = GradedRateBrain(W, types.astype(str), pool, col, params, dev)
     b.side = side
     b.col_az, b.col_el = g.col_az, g.col_el
@@ -186,9 +193,10 @@ def malecns_brain(data_dir, stem, params, dev="cuda", add_optic_edges=False, res
                 for bid, (a, c) in zip(d[t].values, pq):
                     if bid > 0 and bid in rid.index and (S, a, c) in key:
                         ids.append(int(rid[bid])); cols.append(key[(S, a, c)])
-        if restrict:
-            raise ValueError("r78_xlsx needs the whole CNS (restrict=False)")
+        if restrict or drop_vnc:
+            raise ValueError("r78_xlsx needs the whole CNS (restrict=False, drop_vnc=False)")
         b.r78 = (torch.as_tensor(ids, device=dev), torch.as_tensor(cols, device=dev), float(r78_gain))
         b.stats["r78_driven"] = len(ids)
     b.stats["removed_feedback_edges"] = b_removed if feedforward else 0
+    b.stats.update(vnc_stats)
     return b

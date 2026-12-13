@@ -6,6 +6,7 @@ Why ridge and not an MLP: with neighbouring bearings in both train and validatio
 reports R2~0.98, but held out by 60-degree bearing blocks it is worse than the mean
 (R2 ~ -1), i.e. it memorises noise. Ridge holds up (see `cross_validate`).
 """
+import os
 import pickle
 import time
 
@@ -17,7 +18,8 @@ from .brain import LIFBrain
 from .config import MALECNS, MODELS_DIR, RESEARCH, WARMUP_STEPS
 from .retinotopy import Retinotopy
 
-RETINO_PATH = MODELS_DIR / ("decoder_malecns.pkl" if MALECNS          # MaleCNS connectome: own file
+RETINO_PATH = MODELS_DIR / (os.environ.get("FLYSIM_DECODER") or     # opt-in, MaleCNS only: e.g. decoder_malecns_g80.pkl
+                            "decoder_malecns.pkl" if MALECNS          # MaleCNS connectome: own file
                             else "decoder_research.pkl" if RESEARCH    # research preset: own file
                             else "decoder_retinotopic_ridge_warmup30.pkl")
 

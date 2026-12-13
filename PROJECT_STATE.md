@@ -377,6 +377,206 @@ DNp01's synaptic input is more excitatory than in FlyWire (+9,942 / -5,601 and +
 
 **36. Hybrid trigger: final result (12 Dec; standard FlyGym Freeze + Jump escape; data as item 35).** Hybrid trigger (graded DNp01 outside +-15 deg, radial front-end within +-15 deg of the heading): 0/24 collisions, 0/8 false triggers with no threat. DNp01 decided 62.5% of side looms (10/16) and 50% of centred looms (4/8). On the 16 side trials the pure radial front-end is still faster (mean first trigger 183 ms vs 220 ms) and passes the threat wider (closest pass 0.85 vs 0.16). Conclusion: the radial front-end remains the default for engineering; the hybrid trigger (`trigger="graded_hybrid"`) is opt-in, for scientific demonstration. Its threat azimuth comes from the simulation geometry, and the graded model receives simulated luminance, not camera frames.
 
+**37. MaleCNS is the default connectome (13 Dec; architectural decision; `flysim/config.py`).** Before: FlyWire, research preset (`FLYSIM_RESEARCH` defaults to 1 for FlyWire), `models/decoder_research.pkl`, gain 20: R2 0.741, sign correct 0.95 (`outputs/research_decoder_onset.txt`), 8/8 headings, bearing error near the light 1.1-27.5 deg (`outputs/research_eval_v_head_*.txt`). (The R2 0.852 often quoted is the older current-based FlyWire model, `FLYSIM_RESEARCH=0`.) After: MaleCNS, current-based LIF (`FLYSIM_RESEARCH` defaults to 0 for MaleCNS), `models/decoder_malecns.pkl`, gain 30, 30-step warm-up: R2 0.751, sign correct 0.90 (`outputs/malecns/decoder.txt`, reproduced as draw 0 of `outputs/malecns/decoder_sweep_retrain.csv`); re-run with no environment variables set: 8/8 headings, bearing error 1.1-24.9 deg (`outputs/malecns_default/v_head_*.txt`). Delta: R2 +0.010, sign correct -0.05, 8/8 unchanged, maximum bearing error -2.6 deg; neither a clear improvement nor a clear regression. In the 24-trial hybrid collision test MaleCNS phototaxis gave 1, 0 and 2 collisions in three runs (`outputs/collision_malecns*/`) against 0/24 in one FlyWire run (`outputs/collision_dual_hyb/`); not statistically established, and the two use different neuron models. Decoder choice: gain 30, not gain 80. Gain 80 has a higher mean R2 over 3 angle draws (0.805, `outputs/malecns/decoder_sweep_retrain.csv`) but its deployable decoder scores 0.791 (`outputs/malecns/decoder_g80.txt`), sign 0.90 like gain 30, and a larger bearing error (1.9-27.8 deg, `outputs/malecns_g80/`); R2 also moves by up to 0.19 when the training angles shift by under 1 deg, so the R2 gap is within that spread. Changes: `MALECNS` now defaults to true (`FLYSIM_DATA=flywire` selects FlyWire, unchanged; W and annotations kept); the scripts behind Demos 1-5 (`brain_viz.py`, `make_demo_video.py`, `make_flygym_demo.py`, `collision_test.py`, `realtime_webcam.py`, `webcam_phototaxis.py`, `live_light.py`) set `FLYSIM_DATA=flywire` unless it is already set, so they run as before (FlyWire research preset; the presentation videos in `outputs/demo_for_advisor/` were rendered earlier with `FLYSIM_RESEARCH=0` and are unchanged); opt-in overrides `FLYSIM_MALECNS_GAIN` and `FLYSIM_DECODER` (MaleCNS only). Looming is unchanged: `run_hybrid` defaults to the radial front-end for all looms (`trigger="hybrid_b"`); the hybrid trigger (graded MaleCNS DNp01 for side looms, radial front-end within +-15 deg) stays opt-in (items 35-36). The graded model already used MaleCNS. Dependencies: `data_malecns/` and `models/*.pkl` are git-ignored, so a fresh clone needs `scripts/malecns_build_data.py` (2.7 GB release) and `scripts/malecns_train_decoder.py` before the default runs.
+
+**38. Clearance sweep for the graded_hybrid default: IN PROGRESS, interrupted 13 Dec 03:13 (`scripts/clearance_sweep.py`, `outputs/clearance/`).**
+
+*What was attempted.* `graded_hybrid` (graded MaleCNS DNp01 outside +-15 deg, radial front-end inside) was made the default looming trigger (architectural decision; this supersedes "radial front-end is the default" in items 36-37). Goal: raise its minimum clearance (0.16 in item 36, against 0.85 for the pure radial front-end) while DNp01 still decides side looms. Plan: Step 1 baseline, Step 2 diagnosis, Step 3 DNp01 scale grid (inhibition x {0.15, 0.13, 0.12, 0.11}, LPLC2/LC4 x {2, 3, 4}), Step 4 band sweep, Step 5 compete arbitration, Step 6 escape-physics fallback (physics shortcut, not biology), Step 7 choose and document. All runs use MaleCNS phototaxis, the standard Freeze + Jump escape, and one run per trial (24 threat trials = 8 light bearings x threat left/centre/right; 8 no-threat trials).
+
+*What completed.* Full 24 + 8 trials unless marked. Numbers from `outputs/clearance/summary.txt` (built by `scripts/clearance_summary.py` from each `outputs/clearance/<config>/trials.csv`); the baseline rows from the per-trial CSVs in `outputs/collision_malecns*/`; the partial rows from the per-trial lines in `outputs/clearance/w3.log`, `w4.log`, `w5.log`.
+
+| config | collisions | min clearance (side) | mean first trigger (side) | DNp01 decides side / centre | false triggers |
+|---|---|---|---|---|---|
+| baseline inh 0.15, LPLC2/LC4 x2, run 1 (`collision_malecns/`) | 1/24 | -0.04 | 231 ms | 11/16, 4/8 | 0/8 (`collision_malecns_nothreat/`) |
+| baseline run 2 (`collision_malecns_rep2/`) | 0/24 | 0.09 | 239 ms | 10/16, 4/8 | - |
+| baseline run 3 (`collision_malecns_rep3/`) | 2/24 | -0.48 | 221 ms | 11/16, 5/8 | - |
+| inh 0.15, x3 | 0/24 | 0.20 | 230 ms | 11/16, 3/8 | 0/8 |
+| inh 0.15, x4 | 0/24 | 0.02 | 216 ms | 10/16, 3/8 | 0/8 |
+| inh 0.13, x2 | 0/24 | 0.13 | 221 ms | 9/16, 3/8 | 0/8 |
+| inh 0.13, x3 | 1/24 | -0.24 | 224 ms | 10/16, 4/8 | 0/8 |
+| inh 0.13, x4 | 0/24 | 0.20 | 219 ms | 9/16, 3/8 | 0/8 |
+| inh 0.12, x2 | 1/24 | -0.07 | 227 ms | 9/16, 4/8 | 0/8 |
+| inh 0.12, x3 | 0/24 | 0.12 | 211 ms | 9/16, 3/8 | 0/8 |
+| inh 0.12, x4 (killed at trial 25/32: threat set 24/24 complete, no-threat 1/8; log `w3.log`) | 0/24 | 0.09 | 214 ms | 11/16, 4/8 | 0/1 (`inh012_lc4/0_-.csv`); other 7 killed before completion |
+| inh 0.11, x3 (killed at trial 25/32: threat set 24/24 complete, no-threat 1/8; log `w4.log`) | 0/24 | 0.36 | 209 ms | 10/16, 5/8 | 0/1 (`inh011_lc3/0_-.csv`); other 7 killed before completion |
+| compete, inh 0.15, x2 = default scales (killed at trial 24/32: threat set 24/24 complete, no-threat 0/8; log `w5.log`) | 0/24 | 0.88 | 189 ms | 2/16, 0/8 | killed before completion |
+| pure radial, run 1 (`radial/`) | 0/24 | 0.94 | 176 ms | 0/16, 0/8 | 0/8 |
+| pure radial, run 2 (`radial_rep2/`) | 0/24 | 0.89 | 187 ms | 0/16, 0/8 | - |
+| pure radial, run 3 (`radial_rep3/`) | 0/24 | 0.37 | 189 ms | 0/16, 0/8 | - |
+
+One trial flipped the fly (max tilt 160 deg; inh 0.15 x4, light -135, threat left; it still cleared 1.65). No config produced an error row.
+
+*Diagnosis so far (Step 2, from the `trials.csv` files above).* The gap is mostly timing plus run-to-run noise, not a different escape. The escape costs a near-constant 0.6 of clearance after the trigger in both triggers (clearance at trigger minus final clearance: 0.61 +- 0.10 graded, 0.60 +- 0.13 radial), and final clearance tracks clearance at the trigger moment (correlation 0.99 graded, 0.98 radial). Within the same trial, final clearance falls by a median 9.9 units per second of trigger delay (16 trials), so 37 ms of extra delay accounts for about 0.37. The minimum over 24 trials is noisy: the pure radial front-end alone gave 0.94, 0.89 and 0.37 in three identical runs (trigger times for the same trial differ by up to 140 ms). The worst graded trials are light at +-90 deg or 0 deg with a side threat. No grid config clearly beats the baseline: their side minimum clearances span -0.24 to 0.36, against -0.48 to 0.09 for the baseline's three runs and 0.37 to 0.94 for the pure radial front-end's; with one run each, none separates from this noise and none reaches 0.5. Compete reaches radial-level clearance (0.88) but DNp01 decides only 2 of 16 side looms, so in this run the hybrid is close to decorative.
+
+*What was killed by the terminal close.* The terminal was closed (Ctrl+X) at about 03:13 on 13 Dec. This killed two in-flight tasks; neither completed. (a) "Wait for the remaining grid configs to finish": workers `w3` (`inh012_lc4`) and `w4` (`inh011_lc3`), each killed after trial 25 of 32 (last log line `0 -`, the first no-threat trial). (b) "Run compete arbitration at the default DNp01 scales" (`compete` = `graded_compete`, inh 0.15, LPLC2/LC4 x2): worker `w5`, killed after trial 24 of 32 (last log line `-45 R`, the last threat trial). Each config is one run of 32 trials (24 threat, then 8 no-threat) and `trials.csv` is written only at the end, so none of the three has a `trials.csv`. Every per-trial CSV on disk is complete (threat CSVs 121 rows = 0.6 s; the two `0_-.csv` 241 rows = 1.2 s, no trigger), so the threat columns in the table above are usable results (from the `w3`/`w4`/`w5` log lines; per-trial logs in each folder). The false-trigger counts are killed before completion (0/1 for `inh012_lc4` and `inh011_lc3`, 0/8 run for `compete`). No file under `outputs/clearance/` is newer than 03:14. `inh011_lc2` and `inh011_lc4` never started (an earlier worker for them died silently with an empty log).
+
+*What remains, in priority order.* (1) 8 no-threat trials for compete, inh 0.12 x4 and inh 0.11 x3. (2) inh 0.11 x2 and inh 0.11 x4 (Step 3). (3) Band sweep +-10/20/30/45 deg with the chosen scales (Step 4). (4) Compete at the chosen scales, if they differ from 0.15/x2 (Step 5). (5) Step 6 escape physics (jump 0.20/0.25 m/s, angle 20/25 deg, freeze 50/0 ms) only if Steps 3-5 cannot reach 0.5; flag it as a physics shortcut. (6) Because single-run minima are this noisy, repeat the best 2-3 candidates before choosing. (7) Step 7: pick the config, set the defaults, finish this item (EN + TR).
+
+*Code state (uncommitted, branch `graded-hybrid-trigger`).* `flysim/sim_hybrid.py`: `run_hybrid` default `trigger="graded_hybrid"` (was `"hybrid_b"`); `HybridParams` defaults `graded_inh_scale=0.15`, `graded_lc_scale=2.0` (were 1.0); new opt-in trigger `"graded_compete"` (both detectors every step, first to fire wins). `scripts/collision_dual.py`: the older cases now pass their original scales (1.0) explicitly, so their meaning is unchanged. New: `scripts/clearance_sweep.py`, `scripts/clearance_summary.py`. W topology, Demos 1-5 (their scripts pin `FLYSIM_DATA=flywire` and pass `trigger=` explicitly) and the MaleCNS phototaxis default are not touched.
+
+*How to resume.* Skip the configs that already have a `trials.csv` (inh015_lc3/lc4, inh013_lc2/lc3/lc4, inh012_lc2/lc3, radial, radial_rep2, radial_rep3). `clearance_sweep.py` reruns a whole config, so the partial folders are redone. At most two or three processes at once (16 GB RAM):
+`python scripts/clearance_sweep.py --configs compete,inh012_lc4` ;
+`python scripts/clearance_sweep.py --configs inh011_lc3,inh011_lc2,inh011_lc4` ;
+then `python scripts/clearance_summary.py > outputs/clearance/summary.txt`, then Step 4: `python scripts/clearance_sweep.py --configs band10,band20,band30,band45 --inh <i> --lc <l>`.
+
+**39. DNp01 as the side-loom decider: excitation and band-width sweep (13 Dec; closed, default changed to lc x8 band 15; `scripts/clearance_sweep.py`, `scripts/clearance_summary.py`, `scripts/test_graded_fp.py`).** Goal: make the graded DNp01 decide more side looms (threat L / R) than the default graded_hybrid's 10-11/16, with the radial front-end only as the fallback inside the band, without first-to-fire arbitration. Same scenario as item 38 (24 threat trials, 8 of them centred, plus 8 no-threat trials; one run per config; inhibition x0.15 in all rows). Numbers from `outputs/clearance/summary.txt` (per-config `trials.csv`); strict false positives from `outputs/clearance/strict_fp.txt`.
+
+*Ceiling.* In graded_hybrid nothing competes with DNp01 outside the band; a side loom is decided by the front-end only when the threat bearing is inside the band at the trigger. Winnable = side looms whose threat is outside the band at some logged step between 180 ms (the fastest DNp01 side trigger in any config) and that trial's own trigger; gap = winnable - DNp01 decided. Across all graded configs on disk the gap is 0-1, so DNp01 already wins every side loom it can reach: a faster DNp01 does not raise the share, only the band width does.
+
+| config | DNp01 side / winnable / gap | DNp01 centre | min clearance side / centre | mean trigger side / centre | collisions | false triggers walking / strict | max tilt (median) |
+|---|---|---|---|---|---|---|---|
+| lc x2, band 15 = current default (`collision_malecns*/`, 3 runs) | 11, 10, 11 /16 | 4-5/8 | -0.48 to 0.09 | 221-239 ms side | 1, 0, 2 /24 | 0/8 / none | - |
+| lc x4, band 15 (`inh015_lc4/`, item 38) | 10/16 / 10 / 0 | 3/8 | 0.02 / 1.14 | 216 / 175 ms | 0/24 | 0/8 / not run | 160 (one flip) |
+| lc x6, band 15 (`inh015_lc6/`) | 9/16 / 9 / 0 | 3/8 | 0.22 / 0.61 | 201 / 176 ms | 0/24 | 0/8 / none | 45 (14) |
+| **lc x8, band 15 (`inh015_lc8/`)** | **11/16 / 11 / 0** | 3/8 | **0.50** / 0.72 | 203 / 173 ms | 0/24 | 0/8 / none | 44 (15) |
+| lc x8, band 10 (`inh015_lc8_band10/`) | 11/16 / 11 / 0 | 4/8 | 0.31 / 1.05 | 213 / 176 ms | 0/24 | 0/8 / none | 43 (15) |
+| lc x8, band 5 (`inh015_lc8_band05/`) | 13/16 / 13 / 0 | 4/8 | 0.04 / 1.21 | 225 / 177 ms | 0/24 | 0/8 / none | 46 (15) |
+| lc x6, band 10 (`inh015_lc6_band10/`) | 12/16 / 12 / 0 | 4/8 | 0.28 / 0.49 | 222 / 177 ms | 0/24 | 0/8 / none | 44 (15) |
+| compete, lc x2 (`compete/`, item 38, killed) | 2/16 | 0/8 | 0.88 | 189 ms side | 0/24 | killed before completion / not run | - |
+| pure radial (`radial/`) | 0/16 / 4 / 4 | 0/8 | 0.94 / 1.03 | 176 / 166 ms | 0/24 | 0/8 / - | 45 (14) |
+
+*Strict false-positive test* (`scripts/test_graded_fp.py`, item 31 stimuli; band does not affect DNp01, so one run per lc): lc x2, x6 and x8 fire on none of receding, static or sideways-moving disc or grey; loom +-45 deg triggers at 190 / 250, 165 / 205 and 160 / 200 ms.
+
+*Findings.* (1) Narrowing the band raises the ceiling (lc x8: 11 -> 11 -> 13 /16 at 15 / 10 / 5 deg; lc x6 band 10: 12/16) and DNp01 takes all of it (gap 0). (2) Each side loom DNp01 takes over costs clearance: on side looms DNp01 triggers at 212-229 ms, the front-end at 174-217 ms, so min side clearance falls 0.50 -> 0.31 -> 0.04 for lc x8. (3) Centre looms stay safe at band 5 (0 collisions, min 1.21); the 8 straight-ahead trials are part of the 24, no separate set was added. (4) Tilt: see item 40 (jump escape, not the trigger); lc x8 band 10 is not systematically above 40 deg, so lc x6 was not needed as a tilt fallback. (5) Each row is one run; item 38 showed the min clearance of one config moving 0.37-0.94 (radial) and -0.48-0.09 (default) between runs, so 0.50 vs 0.31 is inside that noise.
+
+*Dropped.* Targeted PVLP010 -> DNp01 inhibition (opt-in `graded_pvlp010_scale`, compounding on `inh_scale`): PVLP010 is one edge per DNp01, about 6% of its inhibitory input weight (-1.24 of -21.1); the three runs (x0.1, x0.05, x0.02 at lc x8) were killed by Claude Code for low memory at trial 12 of 32 (`p2_pv*.log`, partial folders `inh015_lc8_pv0*/`, no `trials.csv`) and showed no gain in those 12 trials (side 4-6/8 against 6/8 for lc x8); the phase was skipped.
+
+*Repeat runs of lc x8, band 15* (24 threat trials each; no-threat and strict tests not repeated: 0/8 and none above; `inh015_lc8/`, `inh015_lc8_rep2/`, `inh015_lc8_rep3/`):
+
+| run | min clearance side / centre | mean trigger side / centre | DNp01 side / winnable / gap | DNp01 centre | collisions | max tilt |
+|---|---|---|---|---|---|---|
+| 1 (`inh015_lc8/`) | 0.50 / 0.72 | 203 / 173 ms | 11 / 11 / 0 | 3/8 | 0/24 | 44 |
+| 2 (`inh015_lc8_rep2/`) | 0.33 / 0.47 | 216 / 193 ms | 11 / 11 / 0 | 4/8 | 0/24 | 43 |
+| 3 (`inh015_lc8_rep3/`) | 0.20 / 1.32 | 200 / 168 ms | 9 / 9 / 0 | 3/8 | 0/24 | 178 (one flip, light -135 threat left; see item 40) |
+| 3-run min / mean / max | 0.20 / 0.34 / 0.50 (side) | - | 9 / 10.3 / 11 | - | 0/72 | - |
+
+The worst side trial is always a DNp01-decided loom at light +-90 (clearance 0.50 / 0.33 / 0.20); the spread between runs is 0.30, at the edge of the "> 0.3: one more repeat" rule.
+
+*Decision (13 Dec): default changed to lc x8, band 15* (`HybridParams.graded_lc_scale` 2.0 -> 8.0 in `flysim/sim_hybrid.py`; inhibition x0.15 and band 15 unchanged; in-memory scaling, W unchanged). The pre-set bar (3-run min side clearance >= 0.35) was NOT met: 0.20 / 0.33 / 0.50, DNp01 9-11/16. It was a heuristic, and the alternative is worse on every metric: lc x2 (item 38, `collision_malecns*/`) gave min clearance -0.04 / 0.09 / -0.48 and 3/72 collisions (1 + 0 + 2), lc x8 gave 0.20 / 0.33 / 0.50 and 0/72; lc x8 also triggers earlier on side looms (200-216 ms against 221-239 ms) and has the same false-trigger result (0/8 walking, none of the strict set). Keeping lc x2 would keep the colliding setting. Band width stays 15: narrower bands raise DNp01's share only by giving up clearance (table above). No config reaches DNp01 >= 12/16 with min clearance >= 0.5. Callers that pass their own scales (`scripts/collision_dual.py`, `scripts/clearance_sweep.py`, `scripts/test_graded_*.py`) keep their meaning; Demos 1-5 pass their own `trigger=` and are unchanged.
+
+*Code state (uncommitted).* `flysim/dual_brain.py` / `flysim/sim_hybrid.py`: opt-in `pvlp010_scale` / `HybridParams.graded_pvlp010_scale` (default 1.0, no effect). `scripts/clearance_sweep.py`: configs `inh<i>_lc{6,8}`, `_pv{010,005,002}`, `_band{10,05}`, `band5`. `scripts/clearance_summary.py`: winnable / gap, centre metrics, tilt > 45 and NaN counts. New `scripts/test_graded_fp.py`. Defaults (graded_hybrid, lc x2, band 15, MaleCNS phototaxis), W and Demos 1-5 unchanged.
+
+*Next.* Side-loom clearance >= 0.35 in every run needs a different lever: DNp01 is 10-50 ms slower than the front-end on the looms it takes over, so the escape after the trigger (item 40) or the trigger time itself must change.
+
+**40. Jump-escape tilt (13 Dec; DRAFT note, no experiments).** The standard Freeze + Jump escape tilts the fly to 41-46 deg in 2-3 of 24 threat trials per run (median 14-15 deg), in the pure radial front-end runs as well (`radial*/`: 2 of 24 each, max 44.6-45.5) as in every graded config (`outputs/clearance/summary.txt`), so it does not depend on the trigger or on lc x8. The same trials recur (light 180 centre, -135 left, 135 right). In one run the fly flipped (`inh015_lc8_rep3/`, light -135 threat left, 178 deg; `inh015_lc4/` had 160 deg in the same trial), although the tumble cutoff (`TUMBLE_DEG` 30 deg, `flysim/sim_hybrid.py`) stops the impulse once the tilt passes 30 deg. Cause: jump-escape geometry (take-off 150 mm/s at 15 deg elevation for `JUMP_S` 100 ms), not DNp01. Untested fixes: lower take-off speed (0.15 -> 0.12 m/s), different launch angle (15 -> 20 deg), shorter dash (100 -> 60 ms). To be measured in a separate session. The switch to lc x8 (item 39) is not blocked by it: the same trial flips with lc x4 (160 deg) and the 41-46 deg trials occur with the pure radial front-end, so the flip is a property of the escape in that trial, not of the lc x8 trigger. Also a physics shortcut (dash = shortcut, section 11).
+
+**41. VNC readout: does VNC activity carry information beyond the DNs? (13 Dec; closed, negative; diagnostic only, no pipeline change).**
+- **Setup:** `scripts/vnc_readout.py` runs the graded MaleCNS model at the current default (inh ×0.15, LPLC2/LC4 ×8). The full 164,789-neuron matrix includes the VNC: vnc_motor 708, vnc_intrinsic 13,151, ascending 1,846, DN 1,314. CPG types are not annotated, so they are not tested.
+- **Stimuli:** 11 conditions × 3 runs, with luminance noise sd 0.02 per run, 500 ms each.
+  - Phototaxis: light at +60, +20, −20 and −60°.
+  - Loom: +45, −45 and 0°.
+  - Neither: grey, a static 30° disc at +45, a receding disc at +45, and a translating disc.
+- **Adaptation:** each condition is pre-adapted to its own first frame (item 31). Lights adapt to grey and switch on at t = 0. The 200 ms before onset is discarded.
+- **Rejected first run:** it adapted the discs to grey. The static and receding discs then appeared abruptly and fired DNp01, so that run was discarded.
+- **Data:** rates per condition in `outputs/vnc_readout/rates_*.npz`, shape runs × 140 steps of 5 ms × neurons. Report in `outputs/vnc_readout/report.txt`. Section 6 of that report is incomplete: the process ended without an error during the slow L1 fits.
+
+*Populations* (`report.txt` §1):
+
+| population | active / n | saturated |
+|---|---|---|
+| vnc_motor | 484 / 708 | 15 |
+| vnc_intrinsic | 7,873 / 13,151 | 69 |
+| ascending | 883 / 1,846 | 38 |
+| DN | 748 / 1,314 | 35 |
+
+- No population is silent or saturated as a whole.
+- 11–13 PCA components explain 80% of the variance in each population.
+- Family separation (distance between family centres ÷ run-to-run spread) stays at 0.7–1.2 in every 50 ms bin and every population. It never reaches 2, so no population separates the three families on its own.
+
+*Decoders.* The test is leave-one-condition-out: each condition's 3 runs are held out once and the decoder never sees it in training. Each cell gives L1 / L2 accuracy. Data from `outputs/vnc_readout/report_binary.txt` (`scripts/vnc_readout_binary.py`).
+- The three-way task in `report.txt` §5 can't be read cleanly. DNp01 alone scores 0.00 there because it can't tell light from "neither", and holding out one condition then pushes it to the wrong answer.
+- So the binary tasks below are the result.
+
+| loom vs rest (chance 0.73) | 0-50 | 0-100 | 0-150 | 0-200 | 150-350 | 300-500 |
+|---|---|---|---|---|---|---|
+| DNp01 only (2 neurons) | 0.73/0.73 | 0.73/0.73 | 0.73/0.73 | 0.73/0.73 | 0.91/0.91 | **1.00/1.00** |
+| DN without DNp01 | 0.82/0.61 | 0.82/0.61 | 0.64/0.76 | 0.55/0.61 | 0.64/0.88 | 0.82/0.79 |
+| VNC (motor + intrinsic + ascending) | 0.61/0.55 | 0.61/0.61 | 0.45/0.45 | 0.67/0.58 | 0.55/0.64 | 0.82/0.67 |
+| VNC + DN | 0.48/0.58 | 0.61/0.55 | 0.42/0.42 | 0.67/0.58 | 0.64/0.64 | 0.91/0.67 |
+| vnc_motor | 0.73/0.55 | 0.82/0.64 | 0.91/0.73 | 0.79/0.55 | 0.70/0.42 | 0.58/0.64 |
+
+| phototaxis vs loom (chance 0.57) | 0-50 | 0-100 | 0-150 | 0-200 | 150-350 | 300-500 |
+|---|---|---|---|---|---|---|
+| DNp01 only | 0.57/0.57 | 0.57/0.57 | 0.57/0.57 | 0.57/0.57 | 0.86/0.86 | **1.00/1.00** |
+| DN | 0.71/0.67 | 0.48/0.43 | 0.57/0.48 | 0.57/0.43 | 0.81/0.67 | 0.86/0.71 |
+| VNC | 0.67/0.48 | 0.81/0.57 | 0.67/0.62 | 0.67/0.57 | 0.67/0.52 | 0.86/0.67 |
+| VNC + DN | 0.67/0.48 | 0.67/0.48 | 0.48/0.48 | 0.67/0.62 | 0.86/0.57 | 0.86/0.67 |
+
+*Findings:*
+1. **DNp01 alone is the best readout.** It is perfect at 300–500 ms and 0.86–0.91 at 150–350 ms. It is at chance before about 150 ms, which matches its 160–200 ms trigger times (item 39).
+2. **No VNC set reaches 0.8 consistently** in any window. Adding VNC to the DN inputs does not raise accuracy; it often lowers it, because there are 33 samples for about 16,000 inputs.
+3. **One possible early signal, not confirmed.** vnc_motor L1 scores 0.91 on loom vs rest at 0–150 ms, before DNp01 fires. It is a single cell out of 96: its neighbouring windows score 0.79–0.82 and its L2 score is 0.73. Re-tested below: it does not replicate.
+
+*Recommendation:* **no VNC readout.** The DN readout is enough, and for looming DNp01 alone is. This agrees with the 11 Dec test below, which found VNC targets don't fix DN selectivity.
+- **Limits:** a single stimulus set; 33 samples, so the tests have low power; open-loop and graded only, with no LIF and no body feedback.
+- **Re-test of finding 3 (13 Dec):** `scripts/vnc_readout_rep.py`; data and numbers in `outputs/vnc_readout_rep/` (`rates_*.npz`, `report.txt`).
+  - Setup: the 3 loom and 4 "neither" conditions (lights dropped), 5 runs each, same model, adaptation and noise. Loom vs rest, 5 held-out (loom, rest) condition pairs, chance 0.50; mean ± sd over the 5 splits.
+  - **vnc_motor at 0–150 ms: 0.40 ± 0.20 (L1), 0.32 ± 0.22 (L2), below chance.** The rule for "real" was ≥ 0.85 with sd ≤ 0.05, so the lead was chance. Its best window, 0–200 ms L1, is 0.70 ± 0.24.
+  - DNp01 at 0–150 ms: 0.50 ± 0.00, silent as expected. At 150–350 ms: 0.90 ± 0.20. At 300–500 ms: 1.00 ± 0.00. All DNs: 0.48 ± 0.16, 0.70 ± 0.24 and 0.98 ± 0.04 (L1).
+  - Per condition (held out one at a time), vnc_motor at 0–150 ms is not loom-specific. It calls loom ±45 loom but misses loom 0, calls the receding disc correctly, and calls grey, the static disc and the translating disc loom.
+  - **The VNC chapter is closed as negative:** no VNC population carries early or extra loom information beyond DNp01 in this model.
+- **Files:** new `scripts/vnc_readout.py` and `scripts/vnc_readout_binary.py`. Production code, W topology and Demos 1–5 are unchanged.
+
+*§42 is not used: the item after §41 was numbered §43 when it was written, and the numbering continues at §43.*
+
+**43. Graded model without the VNC (13 Dec; closed, negative; diagnostic only, default unchanged).** Question: removing the VNC from the graded model in memory, does DNp01 trigger earlier, decide more side looms and give more clearance? (Premise from item 12: the VNC adds net inhibition onto DNp01.) Files: `outputs/clearance/vnc_off/`.
+- **Switch:** `FLYSIM_NO_VNC=1` (opt-in, read by `GradedLoom`; `malecns_brain(drop_vnc=True)`). It removes the neurons of super_class `vnc_*` and their edges in memory; W on disk is unchanged. Ascending and descending neurons are kept.
+- **Size:** neurons 164,789 → 144,453 (−20,336, −12.3%); edges 6,956,772 → 5,906,866 (−1,049,906, −15.1%) (`bench.txt`).
+- **Speed and memory:** graded step 0.623 → 0.548 ms (batch 1, mean of 1,000 steps, −12%). GPU memory after build 84 → 72 MiB; peak 128 → 109 MiB (`bench.txt`).
+- **The premise doesn't hold in the graded model.** DNp01 gets only 39 (L) / 42 (R) of its 508 / 441 input edges directly from VNC neurons, summing to +0.33 / −0.52. Its total inhibitory input is −21.1 / −16.9 (`bench.txt`). The −914 of item 12 is from the FlyWire spiking model.
+- **Collision test** (24 threat trials, lc ×8, band 15, Freeze + Jump, one run; `trials.csv`, `run.log`): no physics errors, no NaN, 0/24 collisions. But **all 16 side trials trigger at 0 ms**, decided by DNp01. The fly jumps before the loom has grown, so side clearance is 4.18–4.22 in every trial.
+  - Centre trials: first trigger 100–175 ms (mean 132), min clearance 1.43, DNp01 decides 5/8.
+  - Max tilt is 43° (light 180, centre); the 178° flip of `inh015_lc8_rep3` does not appear.
+- **Cause: without the VNC, DNp01 L fires with no stimulus.** On a uniform grey field with no disc, DNp01 L is 0.00 at 205 ms, 8.85 at 600 ms (the end of the warm-up) and 3.13 at 1,100 ms; the trigger threshold is 0.5. DNp01 R stays at 0.00. With the VNC present both stay at 0.00 (`dnp01_grey.txt`).
+  - So the VNC, through indirect paths, keeps DNp01 L below threshold at rest. The side "triggers" are false triggers, not faster loom detection.
+  - The 8 no-threat trials were not run, but the grey check shows they would trigger.
+
+| | VNC on (`inh015_lc8`, `_rep2`, `_rep3`) | VNC off (`vnc_off`) |
+|---|---|---|
+| min clearance, side | 0.50 / 0.33 / 0.20 | 4.18 (escape at t = 0) |
+| mean first trigger, side | 203 / 216 / 200 ms | 0 ms (false trigger) |
+| DNp01 decides, side | 11 / 11 / 9 of 16 | 16/16 (tonic firing) |
+| collisions | 0/72 | 0/24 |
+| max tilt | 44 / 43 / 178 | 43 |
+| DNp01 L on grey (600 ms) | 0.00 | 8.85 |
+
+*Decision:* **removing the VNC does not help. The VNC stays in the active set** and no repeat is needed. It saves 12% step time and 15% of edges, but it breaks DNp01's resting state. Code: the opt-in switch in `flysim/graded_brain.py` / `flysim/dual_brain.py`, the `vnc_off` config in `scripts/clearance_sweep.py`, and new `scripts/bench_vnc_off.py` and `scripts/check_vnc_off_dnp01.py`. The default is off.
+
+**44. The VNC gate on DNp01: does it change during a loom? (13 Dec; closed, negative; diagnostic only, default unchanged).** Follow-up to item 43. `scripts/vnc_gate.py`; all numbers in `outputs/vnc_gate/report.txt` (raw data `on.npz` / `off.npz`).
+- **Setup:** loom +45, loom −45, loom 0 and grey, 5 runs each, with the VNC on and with it off (`FLYSIM_NO_VNC=1`, in memory). Same model and adaptation as item 41, noise sd 0.02.
+  - Both settings use the same noise per run, so run i with and without the VNC differ only by the VNC.
+- **Recorded per 5 ms step:** DNp01 L/R membrane x, its synaptic input (W·r, split into excitatory, inhibitory and direct-from-VNC), and the vnc_motor mean rate.
+- **Gate** = DNp01's input with the VNC − without it. It is measured in the same units as x and does not change W.
+- In this model's frame a loom at +45 drives DNp01 R first, and a loom at −45 drives L. No NaN appeared. This is open-loop only, with no body and no collision test.
+
+*The gate at rest* (pre-onset, mean ± sd over 5 runs):
+- DNp01 L: **−60 ± 0.02**. Without the VNC, L's input is +22, so its x sits at +19 (above 0), which is why L fires on grey in item 43.
+- DNp01 R: −14 ± 0.02. R's input without the VNC is still negative (−11), so R stays silent.
+- The direct VNC→DNp01 input is only −3 to −5 throughout, so the gate is almost entirely indirect.
+- vnc_motor's mean rate barely moves: 1.9–2.4 in every bin, loom or grey.
+
+*Trigger times* (first DNp01 rate > 0.5, per run; x > 0 gives the same within 5 ms):
+
+| loom, side that fires first | VNC on | VNC off | VNC delay |
+|---|---|---|---|
+| +45, DNp01 R | 165 ms (5/5 runs) | 150 ms (5/5) | **15 ms** |
+| −45, DNp01 L | 195–200 ms | already firing before onset | not comparable |
+| 0, DNp01 R | 325 ms | 315 ms | 10 ms |
+| −45, DNp01 R (second side) | 380–390 ms | 375–380 ms | 5–10 ms |
+
+*Does the gate open during the loom?* No.
+- Before DNp01 fires, the gate on the side that fires first stays at its resting level or becomes slightly more negative. For loom +45, DNp01 R: −14 pre-onset → −24 / −30 / −27 in the 0–150 ms bins. On grey over the same bins it is −21 / −20 / −16.
+- That 5–15-unit extra closing is the 10–15 ms delay in the table.
+- After DNp01 fires, the on/off difference swings widely (−175 for R at loom +45, −693 for L at loom −45, both at 300–500 ms). Those swings follow the trigger and reflect how the two networks diverge once DNp01's input is in the hundreds to thousands. They are not an early signal.
+- Scale: the loom drives DNp01's input to +100…+3,000, against a gate of −14 to −60. lc ×8 is not there to compensate for the gate.
+
+*Partial trace* (within the 10-minute budget). On grey at 495 ms, the largest on/off differences in DNp01 L's inputs are:
+- Excitatory central CB1498 (0 → +12 and 0 → +10) and ascending AN_AVLP_GNG_21 (0 → +6.7 and 0 → +4.7): both are silent with the VNC and active without it.
+- Inhibitory central CB0010 (−7.7 → 0): active with the VNC, silent without it.
+- So the VNC keeps DNp01 quiet through a few intermediate neurons (central CB1498 and CB0010, ascending AN_AVLP_GNG_21), not through its direct edges. I did not trace the exact circuit further.
+
+*Decision:* **the VNC gate holds DNp01 L below threshold at rest and does not carry loom information.** It doesn't open before the trigger, and its slight closing costs 10–15 ms. Removing it isn't possible either, because L then fires with no stimulus (item 43). **No lever here.** Code: the opt-in `FLYSIM_NO_VNC` switch from item 43 and the new `scripts/vnc_gate.py`; the default is unchanged.
+
 **Chapter closed (11 Dec).** The VNC hypothesis was tested (Option A, narrow) and failed. VNC targets alone do not make DNp01 or DNa selective. The brain-side inhibition that blocks them in §16 is still there with a VNC attached. A full MaleCNS switch (Option B) rests on the same premise; it was run anyway (item 13) and gave the same answer: the decoder steers 8/8, but DNp01 and DNa are not selective. FlyWire stays the default.
 
 **MaleCNS (11 Dec).** MaleCNS was tested (Option B, full switch). It gives the same answer as FlyWire: DNp01 stays silent, DNa does not follow the light. DNa02 now fires (430-480 Hz) but with no direction information, because AOTU019 is silent (0 Hz vs 440/295 in FlyWire). The visual input is weaker in MaleCNS (3,246 photoreceptors placed vs 8,177 in FlyWire), so LC4 fires at 10-13 Hz vs 103-138. The MaleCNS hypothesis is closed. The problem is not the connectome; it is the point-neuron LIF model itself.

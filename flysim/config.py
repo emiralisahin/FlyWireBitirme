@@ -17,9 +17,10 @@ COLORS = {
 }
 
 ROOT = Path(__file__).resolve().parent.parent
-# Connectome (off by default): FLYSIM_DATA=malecns runs everything on data_malecns/ (MaleCNS v1.0,
-# scripts/malecns_build_data.py) with its own decoder file and outputs/malecns/. PROJECT_STATE 16.13.
-MALECNS = os.environ.get("FLYSIM_DATA", "flywire") == "malecns"
+# Connectome: MaleCNS is the default since 13 Dec (PROJECT_STATE 16.37): data_malecns/ (MaleCNS v1.0, built by
+# scripts/malecns_build_data.py from the 2.7 GB release), decoder_malecns.pkl (gain 30), outputs/malecns/.
+# FLYSIM_DATA=flywire selects FlyWire (data/, research preset). Demos 1-5 pin FlyWire (16.13, 16.37).
+MALECNS = os.environ.get("FLYSIM_DATA", "malecns") == "malecns"
 DATA_DIR = ROOT / ("data_malecns" if MALECNS else "data")
 MODELS_DIR = ROOT / "models"
 OUTPUT_DIR = ROOT / "outputs" / "malecns" if MALECNS else ROOT / "outputs"
@@ -34,7 +35,7 @@ if MALECNS:
 # already on by default in flysim/looming_brain.py. PROJECT_STATE section 16.
 RESEARCH = os.environ.get("FLYSIM_RESEARCH", "0" if MALECNS else "1") == "1"
 RESEARCH_GAIN = 20.0   # best retinotopic gain for the preset (outputs/research_gain_scores.txt; R2 0.741 with warm-up 0)
-MALECNS_GAIN = 30.0    # MaleCNS gain sweep: R2 -0.19 / 0.36 / 0.73 / 0.75 / 0.64 / 0.79 at 6 / 12 / 20 / 30 / 50 / 80
+MALECNS_GAIN = float(os.environ.get("FLYSIM_MALECNS_GAIN", "30"))    # env override is opt-in; MaleCNS gain sweep: R2 -0.19 / 0.36 / 0.73 / 0.75 / 0.64 / 0.79 at 6 / 12 / 20 / 30 / 50 / 80
 
 # LIF steps discarded before rates are measured. Training and inference MUST use the same value.
 # Research preset: 0 = onset-transient readout. A readout timing choice, not a tuned parameter:
